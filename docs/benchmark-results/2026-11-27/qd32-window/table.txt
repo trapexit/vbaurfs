@@ -1,0 +1,9 @@
+vb-default n=5 iops_median=48544 iops_min=41322 iops_max=52910 p50_us=586 p95_us=1004 p99_us=1843
+vb-w32     n=5 iops_median=53476 iops_min=52083 iops_max=54945 p50_us=553 p95_us=831 p99_us=1663 paired_vs_vb_default=1.132 favorable=5/5
+vb-w64     n=5 iops_median=52910 iops_min=47619 iops_max=53191 p50_us=545 p95_us=831 p99_us=1745 paired_vs_vb_default=1.027 favorable=3/5
+ssh373     n=5 iops_median=14493 iops_min=3975 iops_max=18248 p50_us=326 p95_us=10682 p99_us=32113 paired_vs_vb_default=0.342 favorable=0/5
+ssh377x4   n=5 iops_median=13680 iops_min=10764 iops_max=14265 p50_us=326 p95_us=11207 p99_us=35389 paired_vs_vb_default=0.264 favorable=0/5
+vb-default median_counters window_wait.count=169 window_wait.bytes=0 window_wait.range=0 window_wait.other=0 inflight_depth.le_8=2597 inflight_depth.le_16=7201 inflight_depth.le_32=0 inflight_depth.le_64=0
+vb-w32     median_counters window_wait.count=1 window_wait.bytes=0 window_wait.range=0 window_wait.other=0 inflight_depth.le_8=2655 inflight_depth.le_16=6635 inflight_depth.le_32=468 inflight_depth.le_64=0
+vb-w64     median_counters window_wait.count=0 window_wait.bytes=0 window_wait.range=0 window_wait.other=0 inflight_depth.le_8=2468 inflight_depth.le_16=6772 inflight_depth.le_32=508 inflight_depth.le_64=18
+server_load_start min=17.22 max=22.63

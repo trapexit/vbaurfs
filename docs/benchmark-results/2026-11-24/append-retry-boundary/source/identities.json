@@ -1,0 +1,76 @@
+{
+  "baseline_source": {
+    "archive": "source/baseline-source.tar",
+    "archive_sha256": "9d7382fdad9333694a786ad7d838f1920498d9cf96bfd3296f56c900d453fb02",
+    "client_cpp_sha256": "ce0a694cfe6973153871b6bbf145f9217470433928e61be2d090ff627f99a02f",
+    "source_file_count": 149,
+    "source_manifest": "source/baseline-source-files.sha256",
+    "source_manifest_sha256": "0c190b6126fd776e52f9b845e7c6be014a0d2904b4445c1dd0f53a0d1bfde5aa"
+  },
+  "binaries": {
+    "vbaurfs-client-baseline": {
+      "path": "binaries/vbaurfs-client-baseline",
+      "sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749"
+    },
+    "vbaurfs-client-candidate": {
+      "path": "binaries/vbaurfs-client-candidate",
+      "sha256": "b91dde79ed72b0f19780561e2bdc307732fe6350c9b01284c52d4facc16ee4ca"
+    },
+    "vbaurfs-server-frozen": {
+      "path": "binaries/vbaurfs-server-frozen",
+      "sha256": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+    }
+  },
+  "build_logs": {
+    "candidate-build.log": {
+      "path": "build-logs/candidate-build.log",
+      "sha256": "be45fc48c9a7df1f5bc6a99e3ccd2f1cf75c91a2ce16c0a9040751dd98ebfb2c"
+    },
+    "control-client-build-lab.log": {
+      "path": "build-logs/control-client-build-lab.log",
+      "sha256": "788060e54103d1c0b18aaed695d03dc68e2432b627568d14a21b39b78306e753"
+    }
+  },
+  "candidate_source": {
+    "append_retry_microseconds_50_line_count": 1,
+    "changed_paths_against_baseline": [
+      "src/client.cpp"
+    ],
+    "client_cpp": "source/candidate-client.cpp",
+    "client_cpp_sha256": "24d7c63b96a5c8284a4da6c4ac2d6a0cb7da6824ec2e9630eba1d6cfb0702d0e",
+    "normalized_diff": "source/candidate-client.diff",
+    "normalized_diff_sha256": "b03a1c95c3a02198c5358a76f8f53b4ddf691f614f4ad6fe19669e2482eeaea3",
+    "ordinary_write_retry_milliseconds_1_preserved": true,
+    "source_file_count": 149,
+    "source_manifest": "source/candidate-source-files.sha256",
+    "source_manifest_sha256": "a2519938a0fc9db39f28a15eac3590f0b7b321aeb8477cf805a3c7d620780036"
+  },
+  "harness": {
+    "analyze-paired-results.py": {
+      "path": "harness/analyze-paired-results.py",
+      "sha256": "5c9f1fa363dbc41eceb4722e39ea1faf6f4e0f1d2ec32c32f131e28aaad884fd"
+    },
+    "append-probe.cpp": {
+      "path": "harness/append-probe.cpp",
+      "sha256": "77b979b32a141c3df4d7085d4141b860923d54fbcf20ec38594a2b079a6dbf40"
+    },
+    "run-baseline.sh": {
+      "path": "harness/run-baseline.sh",
+      "sha256": "2398a25c0ce8767bb9594938aaa0590f79bbbaf6303b5e0d7e853d19b7eee8c2"
+    },
+    "run-mount-phase.sh": {
+      "path": "harness/run-mount-phase.sh",
+      "sha256": "8cc2e3fdc1f110a2e1fb58bbce7231c6b62d7569d782f390d90059b7096b86ca"
+    },
+    "run-paired-confirmation.sh": {
+      "path": "harness/run-paired-confirmation.sh",
+      "sha256": "d49126e9ee10c68fca61c394adc424490092f286c19ef6feb925c7e35f3c15d4"
+    }
+  },
+  "input_server_byte_identity": {
+    "baseline_and_control_cmp_identical": true,
+    "baseline_server_sha256": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979",
+    "control_server_sha256": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+  },
+  "schema_version": 1
+}

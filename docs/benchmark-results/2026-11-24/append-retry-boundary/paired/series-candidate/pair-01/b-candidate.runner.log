@@ -1,0 +1,134 @@
+b91dde79ed72b0f19780561e2bdc307732fe6350c9b01284c52d4facc16ee4ca  /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/control-client-build/build/vbaurfs-client
+ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979  /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/control-client-build/build/vbaurfs-server
+SERVER_READY pid=1225541 port=39743 owned_listener=yes
+1ddfef40433c11ad648b8a41057630adcf0b39d1838c3b23db840a6f90dfe13b  /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.server/append-probe
+ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979  /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.server/vbaurfs-server
+21.03 19.35 19.35 17/10599 1225894
+PHASE_START shared
++ set -euo pipefail
++ '[' 10 '!=' 10 ']'
++ client=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client
++ probe=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe
++ host=iml39.nyp-lab.ms.com
++ port=39743
++ work=/dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared
++ out=/dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/results
++ token=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token
++ mode=shared
++ records=1024
++ reps=4
++ mkdir -p /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/results
++ mount_a=/dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-a
++ mount_b=/dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-b
++ mkdir -p /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-a /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-b
++ pid_a=
++ pid_b=
++ cleaned=0
++ trap cleanup EXIT
++ trap 'exit 129' HUP
++ trap 'exit 130' INT
++ trap 'exit 143' TERM
++ pid_a=1569863
++ VBAURFS_METRICS=1
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:39743 --mount /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-a --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ pid_b=1569864
++ wait_count=0
++ mountpoint -q /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-a
++ VBAURFS_METRICS=1
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:39743 --mount /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-b --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ kill -0 1569863
++ kill -0 1569864
++ wait_count=1
++ '[' 1 = 200 ']'
++ sleep 0.1
++ mountpoint -q /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-a
++ mountpoint -q /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-b
++ stat -c %d /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-a
++ stat -c %d /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-b
++ mountpoint -q /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-a
++ mountpoint -q /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-b
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-a /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-b vbaurfs-probe-shared-warm 1024 shared --keep
++ :
++ (( rep=0 ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-a /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-b vbaurfs-probe-shared-0 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 0 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":217715757,"mib_per_second":146.980634}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-a /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-b vbaurfs-probe-shared-1 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 1 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":217050967,"mib_per_second":147.430811}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-a /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-b vbaurfs-probe-shared-2 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 2 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":233118887,"mib_per_second":137.269015}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-a /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-b vbaurfs-probe-shared-3 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 3 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":204784327,"mib_per_second":156.261958}'
++ (( ++rep ))
++ (( rep<reps ))
++ rm -f /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/results/trial.json
+++ wc -l
++ '[' 4 = 4 ']'
++ cleaned=1
++ timeout 60 fusermount3 -u /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-b
++ reap_client 1569864
++ local pid=1569864
++ local ticks
++ local wait_rc=0
++ '[' -n 1569864 ']'
++ for ticks in {1..50}
++ kill -0 1569864
++ sleep 0.1
++ for ticks in {1..50}
++ kill -0 1569864
++ break
++ kill -0 1569864
++ kill -0 1569864
++ wait 1569864
++ return 0
++ pid_b=
++ timeout 60 fusermount3 -u /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared/mount-a
++ reap_client 1569863
++ local pid=1569863
++ local ticks
++ local wait_rc=0
++ '[' -n 1569863 ']'
++ for ticks in {1..50}
++ kill -0 1569863
++ break
++ kill -0 1569863
++ kill -0 1569863
++ wait 1569863
++ return 0
++ pid_a=
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/results/shared-client-a.log
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/results/shared-client-b.log
++ find /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared -mindepth 1 -maxdepth 1 -type d -empty -delete
++ rmdir /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared
+PHASE_COMPLETE shared
++ echo 'PHASE_COMPLETE shared'
++ cleanup
++ local rc=0
++ local mount pid
++ trap - EXIT
++ '[' 1 = 0 ']'
++ '[' 0 = 0 ']'
++ '[' -e /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.client/mounts-shared ']'
++ exit 0
+VERIFY_OK /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.server/export/vbaurfs-probe-shared-warm
+VERIFY_OK /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.server/export/vbaurfs-probe-shared-0
+VERIFY_OK /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.server/export/vbaurfs-probe-shared-1
+VERIFY_OK /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.server/export/vbaurfs-probe-shared-2
+VERIFY_OK /dev/shm/paired-confirmation.20261124T073148Z.1073743101.7831.series-candidate.pair-01.b.server/export/vbaurfs-probe-shared-3
+NEGATIVE_CONTROL_REJECTED expected payload-byte mismatch
+counter,client.append.retry_before_write,1,336,336,336
+counter,client.append.retry_before_write,1,356,356,356
+RETRY_TOTALS mode=shared retries=692
+CONCURRENT_BASELINE_COMPLETE root=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i

@@ -1,0 +1,7 @@
+mkdir -p build/.objs
+mkdir -p build/.objs/tests
+g++  -D_FILE_OFFSET_BITS=64 -DVBAURFS_VERSION=\"2.0.0\" -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe -Isrc -Ivendored -Ivendored/libfuse/include -c src/common.cpp -o build/.objs/common.o
+g++  -D_FILE_OFFSET_BITS=64 -DVBAURFS_VERSION=\"2.0.0\" -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe -Isrc -Ivendored -Ivendored/libfuse/include -c src/connection_pool.cpp -o build/.objs/connection_pool.o
+g++  -D_FILE_OFFSET_BITS=64 -DVBAURFS_VERSION=\"2.0.0\" -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe -Isrc -Ivendored -Ivendored/libfuse/include -c src/metrics.cpp -o build/.objs/metrics.o
+g++  -D_FILE_OFFSET_BITS=64 -DVBAURFS_VERSION=\"2.0.0\" -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe -Isrc -Ivendored -Ivendored/libfuse/include -c src/server.cpp -o build/.objs/server.o
+g++ -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe build/.objs/common.o build/.objs/connection_pool.o build/.objs/metrics.o build/.objs/server.o -o build/vbaurfs-server  -Wl,-O1 -Wl,--as-needed -Wl,--gc-sections -lrt -pthread

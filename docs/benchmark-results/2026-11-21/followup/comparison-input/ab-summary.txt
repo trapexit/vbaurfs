@@ -1,0 +1,48 @@
+
+G01-C1
+  server=/dev/shm/vbaurfs-perf.dGC8pEjy/candidates/NOOP01/build/vbaurfs-server
+  create_write_close: mean_us per rep=802.654, 740.551, 756.500, 822.315, 829.517
+  open_read_close: mean_us per rep=321.865, 303.054, 399.805, 399.467, 512.913
+  unlink: mean_us per rep=506.066, 507.858, 506.408, 518.420, 516.230
+  Release.worker_ns cumulative: calls=20209; mean_us=362.205; max_us=2329.114
+
+G01-F1
+  server=/dev/shm/vbaurfs-perf.dGC8pEjy/candidates/GATE-IDLE-01/build/vbaurfs-server
+  create_write_close: mean_us per rep=716.419, 767.002, 751.178, 749.970, 773.842
+  open_read_close: mean_us per rep=277.949, 308.100, 297.557, 318.294, 310.374
+  unlink: mean_us per rep=524.501, 512.876, 507.493, 518.842, 505.825
+  Release.worker_ns cumulative: calls=20209; mean_us=18.179; max_us=839.707
+
+G01-F2
+  server=/dev/shm/vbaurfs-perf.dGC8pEjy/candidates/GATE-IDLE-01/build/vbaurfs-server
+  create_write_close: mean_us per rep=769.250, 785.048, 797.333, 766.746, 725.703
+  open_read_close: mean_us per rep=304.992, 317.392, 315.188, 304.283, 279.833
+  unlink: mean_us per rep=525.209, 545.266, 522.481, 522.564, 499.616
+  Release.worker_ns cumulative: calls=20209; mean_us=18.552; max_us=56.793
+
+G01-C2
+  server=/dev/shm/vbaurfs-perf.dGC8pEjy/candidates/NOOP01/build/vbaurfs-server
+  create_write_close: mean_us per rep=799.255, 789.479, 794.485, 846.299, 928.266
+  open_read_close: mean_us per rep=332.598, 329.950, 342.508, 404.220, 496.333
+  unlink: mean_us per rep=540.188, 544.206, 514.907, 522.006, 542.196
+  Release.worker_ns cumulative: calls=20209; mean_us=383.060; max_us=2727.738
+
+Aggregate: median of ten per-repetition means; each mean covers 2000 operations.
+create_write_close
+  control: median_of_means_us=800.954; median_of_medians_us=783.555; mean_range_us=740.551..928.266
+  fixed: median_of_means_us=766.874; median_of_medians_us=770.553; mean_range_us=716.419..797.333
+  control/fixed=1.0444x; latency change=-4.255%
+open_read_close
+  control: median_of_means_us=370.988; median_of_medians_us=382.510; mean_range_us=303.054..512.913
+  fixed: median_of_means_us=306.546; median_of_medians_us=373.540; mean_range_us=277.949..318.294
+  control/fixed=1.2102x; latency change=-17.370%
+unlink
+  control: median_of_means_us=517.325; median_of_medians_us=517.972; mean_range_us=506.066..544.206
+  fixed: median_of_means_us=520.661; median_of_medians_us=519.828; mean_range_us=499.616..545.266
+  control/fixed=0.9936x; latency change=+0.645%
+
+Metric snapshots per case:
+  G01-C1: 1 snapshots; payload verification failures: 0
+  G01-F1: 1 snapshots; payload verification failures: 0
+  G01-F2: 1 snapshots; payload verification failures: 0
+  G01-C2: 1 snapshots; payload verification failures: 0

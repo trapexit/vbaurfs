@@ -1,0 +1,883 @@
+{
+  "snapshots": [
+    {
+      "counters": {
+        "client.fuse.async_dio_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.async_read_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.big_writes_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.direct_io_allow_mmap_unsupported": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.handle_killpriv_v2_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.parallel_dirops_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.posix_locks_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.readdir_plus_auto_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.writeback_cache_disabled_by_direct_write": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.metadata_cache.disabled_misses": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.metadata_negative_cache.disabled_misses": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.rpc.GetAttr.requests": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.rpc.Hello.requests": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.xattr.restricted_local": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "transport.acquire.idle": {
+          "count": 1,
+          "max": 2,
+          "min": 2,
+          "total": 2
+        },
+        "transport.send.direct": {
+          "count": 1,
+          "max": 2,
+          "min": 2,
+          "total": 2
+        }
+      },
+      "summaries": {
+        "client.fuse.getattr.latency_ns": {
+          "count": 1,
+          "max": 249241,
+          "min": 249241,
+          "total": 249241
+        },
+        "client.fuse.getxattr.latency_ns": {
+          "count": 1,
+          "max": 321,
+          "min": 321,
+          "total": 321
+        },
+        "client.fuse.max_pages_requested": {
+          "count": 1,
+          "max": 512,
+          "min": 512,
+          "total": 512
+        },
+        "client.rpc.GetAttr.latency_ns": {
+          "count": 1,
+          "max": 238761,
+          "min": 238761,
+          "total": 238761
+        },
+        "client.rpc.GetAttr.request_bytes": {
+          "count": 1,
+          "max": 4,
+          "min": 4,
+          "total": 4
+        },
+        "client.rpc.GetAttr.response_bytes": {
+          "count": 1,
+          "max": 88,
+          "min": 88,
+          "total": 88
+        },
+        "client.rpc.Hello.latency_ns": {
+          "count": 1,
+          "max": 317102,
+          "min": 317102,
+          "total": 317102
+        },
+        "client.rpc.Hello.request_bytes": {
+          "count": 1,
+          "max": 0,
+          "min": 0,
+          "total": 0
+        },
+        "client.rpc.Hello.response_bytes": {
+          "count": 1,
+          "max": 17,
+          "min": 17,
+          "total": 17
+        },
+        "transport.acquire.mutex_wait_ns": {
+          "count": 2,
+          "max": 351,
+          "min": 59,
+          "total": 410
+        },
+        "transport.acquire.selected_load": {
+          "count": 2,
+          "max": 0,
+          "min": 0,
+          "total": 0
+        },
+        "transport.pending.size": {
+          "count": 4,
+          "max": 1,
+          "min": 0,
+          "total": 2
+        },
+        "transport.request.GetAttr.latency_ns": {
+          "count": 1,
+          "max": 205492,
+          "min": 205492,
+          "total": 205492
+        },
+        "transport.request.GetAttr.payload_bytes": {
+          "count": 1,
+          "max": 88,
+          "min": 88,
+          "total": 88
+        },
+        "transport.request.Hello.latency_ns": {
+          "count": 1,
+          "max": 201630,
+          "min": 201630,
+          "total": 201630
+        },
+        "transport.request.Hello.payload_bytes": {
+          "count": 1,
+          "max": 17,
+          "min": 17,
+          "total": 17
+        },
+        "transport.request.publish_to_resume_ns": {
+          "count": 2,
+          "max": 12477,
+          "min": 10454,
+          "total": 22931
+        },
+        "transport.response.read_to_publish_ns": {
+          "count": 2,
+          "max": 3174,
+          "min": 2410,
+          "total": 5584
+        },
+        "transport.start_request.latency_ns": {
+          "count": 2,
+          "max": 28432,
+          "min": 9962,
+          "total": 38394
+        }
+      },
+      "unix_ns": 1795296535358514403
+    },
+    {
+      "counters": {
+        "client.fuse.async_dio_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.async_read_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.big_writes_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.direct_io_allow_mmap_unsupported": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.handle_killpriv_v2_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.parallel_dirops_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.posix_locks_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.readdir_plus_auto_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.writeback_cache_disabled_by_direct_write": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.metadata_cache.disabled_misses": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.metadata_negative_cache.disabled_misses": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.rpc.GetAttr.requests": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.rpc.Hello.requests": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.xattr.restricted_local": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "transport.acquire.idle": {
+          "count": 1,
+          "max": 2,
+          "min": 2,
+          "total": 2
+        },
+        "transport.send.direct": {
+          "count": 1,
+          "max": 2,
+          "min": 2,
+          "total": 2
+        }
+      },
+      "summaries": {
+        "client.fuse.getattr.latency_ns": {
+          "count": 1,
+          "max": 249241,
+          "min": 249241,
+          "total": 249241
+        },
+        "client.fuse.getxattr.latency_ns": {
+          "count": 1,
+          "max": 321,
+          "min": 321,
+          "total": 321
+        },
+        "client.fuse.max_pages_requested": {
+          "count": 1,
+          "max": 512,
+          "min": 512,
+          "total": 512
+        },
+        "client.rpc.GetAttr.latency_ns": {
+          "count": 1,
+          "max": 238761,
+          "min": 238761,
+          "total": 238761
+        },
+        "client.rpc.GetAttr.request_bytes": {
+          "count": 1,
+          "max": 4,
+          "min": 4,
+          "total": 4
+        },
+        "client.rpc.GetAttr.response_bytes": {
+          "count": 1,
+          "max": 88,
+          "min": 88,
+          "total": 88
+        },
+        "client.rpc.Hello.latency_ns": {
+          "count": 1,
+          "max": 317102,
+          "min": 317102,
+          "total": 317102
+        },
+        "client.rpc.Hello.request_bytes": {
+          "count": 1,
+          "max": 0,
+          "min": 0,
+          "total": 0
+        },
+        "client.rpc.Hello.response_bytes": {
+          "count": 1,
+          "max": 17,
+          "min": 17,
+          "total": 17
+        },
+        "transport.acquire.mutex_wait_ns": {
+          "count": 2,
+          "max": 351,
+          "min": 59,
+          "total": 410
+        },
+        "transport.acquire.selected_load": {
+          "count": 2,
+          "max": 0,
+          "min": 0,
+          "total": 0
+        },
+        "transport.pending.size": {
+          "count": 4,
+          "max": 1,
+          "min": 0,
+          "total": 2
+        },
+        "transport.request.GetAttr.latency_ns": {
+          "count": 1,
+          "max": 205492,
+          "min": 205492,
+          "total": 205492
+        },
+        "transport.request.GetAttr.payload_bytes": {
+          "count": 1,
+          "max": 88,
+          "min": 88,
+          "total": 88
+        },
+        "transport.request.Hello.latency_ns": {
+          "count": 1,
+          "max": 201630,
+          "min": 201630,
+          "total": 201630
+        },
+        "transport.request.Hello.payload_bytes": {
+          "count": 1,
+          "max": 17,
+          "min": 17,
+          "total": 17
+        },
+        "transport.request.publish_to_resume_ns": {
+          "count": 2,
+          "max": 12477,
+          "min": 10454,
+          "total": 22931
+        },
+        "transport.response.read_to_publish_ns": {
+          "count": 2,
+          "max": 3174,
+          "min": 2410,
+          "total": 5584
+        },
+        "transport.start_request.latency_ns": {
+          "count": 2,
+          "max": 28432,
+          "min": 9962,
+          "total": 38394
+        }
+      },
+      "unix_ns": 1795296536358637407
+    },
+    {
+      "counters": {
+        "client.fuse.async_dio_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.async_read_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.big_writes_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.direct_io_allow_mmap_unsupported": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.direct_write_handles": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.handle_killpriv_v2_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.noop_unlock_suppressed": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.parallel_dirops_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.posix_locks_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.readdir_plus_auto_requested": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.fuse.writeback_cache_disabled_by_direct_write": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.metadata_cache.disabled_misses": {
+          "count": 1,
+          "max": 5,
+          "min": 5,
+          "total": 5
+        },
+        "client.metadata_negative_cache.disabled_misses": {
+          "count": 1,
+          "max": 5,
+          "min": 5,
+          "total": 5
+        },
+        "client.rpc.FSync.requests": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.rpc.GetAttr.requests": {
+          "count": 1,
+          "max": 5,
+          "min": 5,
+          "total": 5
+        },
+        "client.rpc.Hello.requests": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.rpc.Open.requests": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.rpc.Release.requests": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        },
+        "client.rpc.WriteFH.requests": {
+          "count": 1,
+          "max": 4096,
+          "min": 4096,
+          "total": 4096
+        },
+        "client.xattr.restricted_local": {
+          "count": 1,
+          "max": 6,
+          "min": 6,
+          "total": 6
+        },
+        "transport.acquire.idle": {
+          "count": 1,
+          "max": 3,
+          "min": 3,
+          "total": 3
+        },
+        "transport.acquire.tl_reuse": {
+          "count": 1,
+          "max": 4102,
+          "min": 4102,
+          "total": 4102
+        },
+        "transport.send.direct": {
+          "count": 1,
+          "max": 9,
+          "min": 9,
+          "total": 9
+        }
+      },
+      "summaries": {
+        "client.fuse.flush.latency_ns": {
+          "count": 1,
+          "max": 103,
+          "min": 103,
+          "total": 103
+        },
+        "client.fuse.fsync.latency_ns": {
+          "count": 1,
+          "max": 133122,
+          "min": 133122,
+          "total": 133122
+        },
+        "client.fuse.getattr.latency_ns": {
+          "count": 5,
+          "max": 318667,
+          "min": 205390,
+          "total": 1216493
+        },
+        "client.fuse.getxattr.latency_ns": {
+          "count": 6,
+          "max": 1155,
+          "min": 21,
+          "total": 2408
+        },
+        "client.fuse.lock.latency_ns": {
+          "count": 1,
+          "max": 1320,
+          "min": 1320,
+          "total": 1320
+        },
+        "client.fuse.max_pages_requested": {
+          "count": 1,
+          "max": 512,
+          "min": 512,
+          "total": 512
+        },
+        "client.fuse.open.latency_ns": {
+          "count": 1,
+          "max": 272076,
+          "min": 272076,
+          "total": 272076
+        },
+        "client.fuse.release.latency_ns": {
+          "count": 1,
+          "max": 8695,
+          "min": 8695,
+          "total": 8695
+        },
+        "client.fuse.write.accepted_bytes": {
+          "count": 4096,
+          "max": 16384,
+          "min": 16384,
+          "total": 67108864
+        },
+        "client.fuse.write.latency_ns": {
+          "count": 4096,
+          "max": 906063,
+          "min": 156633,
+          "total": 772887717
+        },
+        "client.fuse.write.requested_bytes": {
+          "count": 4096,
+          "max": 16384,
+          "min": 16384,
+          "total": 67108864
+        },
+        "client.rpc.FSync.latency_ns": {
+          "count": 1,
+          "max": 129895,
+          "min": 129895,
+          "total": 129895
+        },
+        "client.rpc.FSync.request_bytes": {
+          "count": 1,
+          "max": 12,
+          "min": 12,
+          "total": 12
+        },
+        "client.rpc.FSync.response_bytes": {
+          "count": 1,
+          "max": 0,
+          "min": 0,
+          "total": 0
+        },
+        "client.rpc.GetAttr.latency_ns": {
+          "count": 5,
+          "max": 305162,
+          "min": 204580,
+          "total": 1189343
+        },
+        "client.rpc.GetAttr.request_bytes": {
+          "count": 5,
+          "max": 57,
+          "min": 4,
+          "total": 132
+        },
+        "client.rpc.GetAttr.response_bytes": {
+          "count": 5,
+          "max": 88,
+          "min": 88,
+          "total": 440
+        },
+        "client.rpc.Hello.latency_ns": {
+          "count": 1,
+          "max": 317102,
+          "min": 317102,
+          "total": 317102
+        },
+        "client.rpc.Hello.request_bytes": {
+          "count": 1,
+          "max": 0,
+          "min": 0,
+          "total": 0
+        },
+        "client.rpc.Hello.response_bytes": {
+          "count": 1,
+          "max": 17,
+          "min": 17,
+          "total": 17
+        },
+        "client.rpc.Open.latency_ns": {
+          "count": 1,
+          "max": 266818,
+          "min": 266818,
+          "total": 266818
+        },
+        "client.rpc.Open.request_bytes": {
+          "count": 1,
+          "max": 61,
+          "min": 61,
+          "total": 61
+        },
+        "client.rpc.Open.response_bytes": {
+          "count": 1,
+          "max": 8,
+          "min": 8,
+          "total": 8
+        },
+        "client.rpc.Release.request_bytes": {
+          "count": 1,
+          "max": 8,
+          "min": 8,
+          "total": 8
+        },
+        "client.rpc.WriteFH.latency_ns": {
+          "count": 4096,
+          "max": 904671,
+          "min": 155400,
+          "total": 767584033
+        },
+        "client.rpc.WriteFH.request_bytes": {
+          "count": 4096,
+          "max": 16424,
+          "min": 16424,
+          "total": 67272704
+        },
+        "client.rpc.WriteFH.response_bytes": {
+          "count": 4096,
+          "max": 8,
+          "min": 8,
+          "total": 32768
+        },
+        "transport.acquire.mutex_wait_ns": {
+          "count": 4105,
+          "max": 351,
+          "min": 0,
+          "total": 727
+        },
+        "transport.acquire.selected_load": {
+          "count": 4105,
+          "max": 1,
+          "min": 0,
+          "total": 1
+        },
+        "transport.outbox.size": {
+          "count": 4096,
+          "max": 1,
+          "min": 1,
+          "total": 4096
+        },
+        "transport.pending.drained": {
+          "count": 2,
+          "max": 0,
+          "min": 0,
+          "total": 0
+        },
+        "transport.pending.size": {
+          "count": 8210,
+          "max": 2,
+          "min": 0,
+          "total": 4107
+        },
+        "transport.request.FSync.latency_ns": {
+          "count": 1,
+          "max": 117456,
+          "min": 117456,
+          "total": 117456
+        },
+        "transport.request.FSync.payload_bytes": {
+          "count": 1,
+          "max": 0,
+          "min": 0,
+          "total": 0
+        },
+        "transport.request.GetAttr.latency_ns": {
+          "count": 5,
+          "max": 260343,
+          "min": 194019,
+          "total": 1078875
+        },
+        "transport.request.GetAttr.payload_bytes": {
+          "count": 5,
+          "max": 88,
+          "min": 88,
+          "total": 440
+        },
+        "transport.request.Hello.latency_ns": {
+          "count": 1,
+          "max": 201630,
+          "min": 201630,
+          "total": 201630
+        },
+        "transport.request.Hello.payload_bytes": {
+          "count": 1,
+          "max": 17,
+          "min": 17,
+          "total": 17
+        },
+        "transport.request.Open.latency_ns": {
+          "count": 1,
+          "max": 255305,
+          "min": 255305,
+          "total": 255305
+        },
+        "transport.request.Open.payload_bytes": {
+          "count": 1,
+          "max": 8,
+          "min": 8,
+          "total": 8
+        },
+        "transport.request.Release.latency_ns": {
+          "count": 1,
+          "max": 152181,
+          "min": 152181,
+          "total": 152181
+        },
+        "transport.request.Release.payload_bytes": {
+          "count": 1,
+          "max": 0,
+          "min": 0,
+          "total": 0
+        },
+        "transport.request.WriteFH.latency_ns": {
+          "count": 4096,
+          "max": 895060,
+          "min": 150785,
+          "total": 727874772
+        },
+        "transport.request.WriteFH.payload_bytes": {
+          "count": 4096,
+          "max": 8,
+          "min": 8,
+          "total": 32768
+        },
+        "transport.request.publish_to_resume_ns": {
+          "count": 4104,
+          "max": 15751,
+          "min": 4780,
+          "total": 42988845
+        },
+        "transport.response.read_to_publish_ns": {
+          "count": 4105,
+          "max": 6880,
+          "min": 578,
+          "total": 6728030
+        },
+        "transport.sender.batch_size": {
+          "count": 4096,
+          "max": 1,
+          "min": 1,
+          "total": 4096
+        },
+        "transport.sender.bytes": {
+          "count": 4096,
+          "max": 16424,
+          "min": 16424,
+          "total": 67272704
+        },
+        "transport.sender.send_ns": {
+          "count": 4096,
+          "max": 31160,
+          "min": 6264,
+          "total": 48669153
+        },
+        "transport.start_request.latency_ns": {
+          "count": 4105,
+          "max": 28432,
+          "min": 2546,
+          "total": 16432062
+        }
+      },
+      "unix_ns": 1795296537304301893
+    }
+  ]
+}

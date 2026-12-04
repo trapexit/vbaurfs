@@ -1,0 +1,154 @@
+--- control-server.cpp
++++ append-wait-server.cpp
+@@ -1520,6 +1520,10 @@
+     // They register here only so an append transaction cannot start in the
+     // middle of one; the count does not make them exclusive with each other.
+     size_t positioned_in_flight = 0;
++    std::condition_variable released;
++    // Waiting peer transactions keep this gate alive until they finish
++    // waiting. Never let release cleanup erase their condition variable.
++    size_t waiters = 0;
+   };
+ 
+   using AppendGateMap =
+@@ -1533,7 +1537,7 @@
+   AppendGateMap::iterator _reap_idle_append_gate(AppendGateMap::iterator it)
+   {
+     if(it->second.active || it->second.in_flight ||
+-       it->second.positioned_in_flight != 0)
++       it->second.positioned_in_flight != 0 || it->second.waiters != 0)
+       {
+         ++it;
+         return it;
+@@ -1570,6 +1574,8 @@
+       {
+         gate.active = false;
+         gate.abort_requested = false;
++        if(gate.waiters != 0)
++          gate.released.notify_all();
+         (void)_reap_idle_append_gate(it);
+       }
+   }
+@@ -1593,6 +1599,8 @@
+           {
+             gate.active = false;
+             gate.abort_requested = false;
++            if(gate.waiters != 0)
++              gate.released.notify_all();
+           }
+         it = _reap_idle_append_gate(it);
+       }
+@@ -1615,11 +1623,50 @@
+           {
+             gate.active = false;
+             gate.abort_requested = false;
++            if(gate.waiters != 0)
++              gate.released.notify_all();
+           }
+         it = _reap_idle_append_gate(it);
+       }
+   }
+ 
++  // Wait briefly instead of returning a peer's busy response for a new
++  // transaction. The existing owner never waits on itself, and a timeout
++  // retains the ordinary certified-before-write retry contract. `lock` owns
++  // _append_gate_mutex on entry and exit.
++  bool _wait_for_append_begin(AppendGate &gate,
++                              const ClientInstanceID &client,
++                              const uint64_t handle,
++                              const uint64_t txid,
++                              std::unique_lock<std::mutex> &lock)
++  {
++    if(_append_owner_matches(gate,client,handle,txid))
++      return false;
++
++    static constexpr std::chrono::microseconds wait_budget{250};
++    const uint64_t start_ns = metrics_enabled() ? metric_now_ns() : 0;
++    ++gate.waiters;
++    bool waiting = true;
++    SCOPE_EXIT {
++      if(waiting)
++        --gate.waiters;
++    };
++    // The nonzero waiter count prevents reclamation of this gate reference
++    // while the condition-variable wait temporarily drops the mutex. Refresh
++    // the map iterator after this helper before using it again.
++    const bool available = gate.released.wait_for(lock,wait_budget,[&gate] {
++      return !gate.active && !gate.in_flight && gate.positioned_in_flight == 0;
++    });
++    waiting = false;
++    --gate.waiters;
++    metric_count("server.write.append_gate.waits");
++    if(start_ns != 0)
++      metric_observe("server.write.append_gate.wait_ns",metric_now_ns() - start_ns);
++    if(!available)
++      metric_count("server.write.append_gate.timeouts");
++    return available;
++  }
++
+   WriteResult write_handle(const uint64_t handle,
+                            const off_t offset,
+                            const uint8_t *data,
+@@ -1664,21 +1711,28 @@
+            it->second.owner.txid != 0)
+           return retry_before_write();
+         if(it == _append_gates.end())
+-          it = _append_gates.emplace(key,AppendGate{}).first;
++          it = _append_gates.try_emplace(key).first;
+         ++it->second.positioned_in_flight;
+         positioned_registered = true;
+       }
+     if(!positioned_write)
+       {
+-      std::lock_guard<std::mutex> lock(_append_gate_mutex);
++      std::unique_lock<std::mutex> lock(_append_gate_mutex);
+       auto it = _append_gates.end();
+       if(!has_tx || begin)
+         {
+           it = _append_gates.find(key);
+           if(it == _append_gates.end())
+-            it = _append_gates.emplace(key,AppendGate{}).first;
++            it = _append_gates.try_emplace(key).first;
+           if(it->second.active || it->second.positioned_in_flight != 0)
+-            return retry_before_write();
++            {
++              if(!has_tx || !begin || abort ||
++                 !_wait_for_append_begin(it->second,owner,handle,append_tx_id,lock))
++                return retry_before_write();
++              it = _append_gates.find(key);
++              if(it == _append_gates.end())
++                throw std::logic_error("live append gate disappeared after bounded wait");
++            }
+           auto &gate = it->second;
+           if(offset < 0)
+             throw RpcError(EINVAL,"negative write offset");
+@@ -1716,6 +1770,9 @@
+                 {
+                   gate.active = false;
+                   gate.abort_requested = false;
++                  if(gate.waiters != 0)
++                    gate.released.notify_all();
++                  (void)_reap_idle_append_gate(it);
+                 }
+               return WriteResult{0,false};
+             }
+@@ -1734,6 +1791,9 @@
+         {
+           it->second.active = false;
+           it->second.in_flight = false;
++          if(it->second.waiters != 0)
++            it->second.released.notify_all();
++          (void)_reap_idle_append_gate(it);
+           throw RpcError(EINVAL,"single RPC append size mismatch");
+         }
+       if(has_tx && !abort && end && !begin)
+@@ -1755,6 +1815,9 @@
+         {
+           if(it->second.positioned_in_flight > 0)
+             --it->second.positioned_in_flight;
++          if(it->second.waiters != 0 && !it->second.active &&
++             !it->second.in_flight && it->second.positioned_in_flight == 0)
++            it->second.released.notify_all();
+           (void)_reap_idle_append_gate(it);
+         }
+     };

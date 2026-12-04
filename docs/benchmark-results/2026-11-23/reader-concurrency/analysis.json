@@ -1,0 +1,306 @@
+{
+  "bandwidth_basis": "FIO read.io_bytes divided by FIO read.runtime",
+  "bandwidth_unit": "bytes_per_second",
+  "cases": {
+    "followup1-gauge-reader32": {
+      "callback_peaks": {
+        "vb": 16,
+        "vb-b": 32
+      },
+      "client_sha256": "22e4c3e62e6ce9ec30fde3f2b5a365cd1ea229bb7ba12267517d301e3a0db345",
+      "kind": "direct",
+      "required_settings": {
+        "vb": {
+          "direct-read": "true",
+          "fuse-read-threads": "16",
+          "read-prefetch-depth": "2"
+        },
+        "vb-b": {
+          "direct-read": "true",
+          "fuse-read-threads": "32",
+          "read-prefetch-depth": "2"
+        }
+      },
+      "workloads": {
+        "randread-4k-qd1": {
+          "ssh377": 17504273.504273504,
+          "ssh377x4": 17712432.43243243,
+          "vb": 32251968.50393701,
+          "vb-b": 33165991.90283401,
+          "vb_b_over_vb_median_paired_ratio": 1.0211946050096339
+        },
+        "randread-4k-qd32": {
+          "ssh377": 161897233.20158103,
+          "ssh377x4": 161897233.20158103,
+          "vb": 405544554.4554455,
+          "vb-b": 512000000.0,
+          "vb_b_over_vb_median_paired_ratio": 1.2658227848101267
+        },
+        "read-direct-128k": {
+          "ssh377": 197379011.7647059,
+          "ssh377x4": 195083906.97674417,
+          "vb": 808540530.120482,
+          "vb-b": 789516047.0588236,
+          "vb_b_over_vb_median_paired_ratio": 0.9886363636363636
+        }
+      }
+    },
+    "followup1-reader32": {
+      "callback_peaks": null,
+      "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+      "kind": "direct",
+      "required_settings": {
+        "vb": {
+          "direct-read": "true",
+          "fuse-read-threads": "16",
+          "read-prefetch-depth": "2"
+        },
+        "vb-b": {
+          "direct-read": "true",
+          "fuse-read-threads": "32",
+          "read-prefetch-depth": "2"
+        }
+      },
+      "workloads": {
+        "randread-4k-qd1": {
+          "ssh377": 18063947.078280043,
+          "ssh377x4": 18044052.86343612,
+          "vb": 33991701.24481328,
+          "vb-b": 32507936.507936507,
+          "vb_b_over_vb_median_paired_ratio": 0.9525691699604744
+        },
+        "randread-4k-qd32": {
+          "ssh377": 163187250.99601594,
+          "ssh377x4": 160627450.98039216,
+          "vb": 431157894.7368421,
+          "vb-b": 546133333.3333334,
+          "vb_b_over_vb_median_paired_ratio": 1.2631578947368418
+        },
+        "read-direct-128k": {
+          "ssh377": 203978310.03039515,
+          "ssh377x4": 190110096.31728044,
+          "vb": 828504493.8271605,
+          "vb-b": 828504493.8271605,
+          "vb_b_over_vb_median_paired_ratio": 0.9885057471264368
+        }
+      }
+    },
+    "pair8-aa-buffered": {
+      "callback_peaks": null,
+      "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+      "kind": "buffered",
+      "required_settings": {
+        "vb": {
+          "direct-read": "false",
+          "fuse-read-threads": "8",
+          "read-prefetch-depth": "2"
+        },
+        "vb-b": {
+          "direct-read": "false",
+          "fuse-read-threads": "8",
+          "read-prefetch-depth": "2"
+        }
+      },
+      "workloads": {
+        "read-buffered-128k": {
+          "ssh377": 438620026.14379084,
+          "ssh377x4": 441505684.2105263,
+          "vb": 737460043.956044,
+          "vb-b": 762600727.2727273,
+          "vb_b_over_vb_median_paired_ratio": 1.010989010989011
+        }
+      }
+    },
+    "pair8-aa-direct": {
+      "callback_peaks": null,
+      "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+      "kind": "direct",
+      "required_settings": {
+        "vb": {
+          "direct-read": "true",
+          "fuse-read-threads": "8",
+          "read-prefetch-depth": "2"
+        },
+        "vb-b": {
+          "direct-read": "true",
+          "fuse-read-threads": "8",
+          "read-prefetch-depth": "2"
+        }
+      },
+      "workloads": {
+        "randread-4k-qd1": {
+          "ssh377": 18063947.078280043,
+          "ssh377x4": 18004395.604395606,
+          "vb": 32637450.199203186,
+          "vb-b": 35540130.151843816,
+          "vb_b_over_vb_median_paired_ratio": 1.026258205689278
+        },
+        "randread-4k-qd32": {
+          "ssh377": 164497991.9678715,
+          "ssh377x4": 166504065.0406504,
+          "vb": 239532163.74269006,
+          "vb-b": 251288343.5582822,
+          "vb_b_over_vb_median_paired_ratio": 1.036144578313253
+        },
+        "read-direct-128k": {
+          "ssh377": 197961250.73746312,
+          "ssh377x4": 195652664.72303206,
+          "vb": 838860800.0,
+          "vb-b": 849479291.1392405,
+          "vb_b_over_vb_median_paired_ratio": 1.0379746835443038
+        }
+      }
+    },
+    "pair8-ab-prefetch": {
+      "callback_peaks": null,
+      "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+      "kind": "buffered",
+      "required_settings": {
+        "vb": {
+          "direct-read": "false",
+          "fuse-read-threads": "8",
+          "read-prefetch-depth": "2"
+        },
+        "vb-b": {
+          "direct-read": "false",
+          "fuse-read-threads": "8",
+          "read-prefetch-depth": "4"
+        }
+      },
+      "workloads": {
+        "read-buffered-128k": {
+          "ssh377": 432960412.9032258,
+          "ssh377x4": 432960412.9032258,
+          "vb": 789516047.0588236,
+          "vb-b": 798915047.6190476,
+          "vb_b_over_vb_median_paired_ratio": 1.0119047619047619
+        }
+      }
+    },
+    "pair8-ab-threads": {
+      "callback_peaks": null,
+      "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+      "kind": "direct",
+      "required_settings": {
+        "vb": {
+          "direct-read": "true",
+          "fuse-read-threads": "8",
+          "read-prefetch-depth": "2"
+        },
+        "vb-b": {
+          "direct-read": "true",
+          "fuse-read-threads": "16",
+          "read-prefetch-depth": "2"
+        }
+      },
+      "workloads": {
+        "randread-4k-qd1": {
+          "ssh377": 18044052.86343612,
+          "ssh377x4": 18204444.444444444,
+          "vb": 33165991.90283401,
+          "vb-b": 32768000.0,
+          "vb_b_over_vb_median_paired_ratio": 0.9740000000000001
+        },
+        "randread-4k-qd32": {
+          "ssh377": 160627450.98039216,
+          "ssh377x4": 167183673.46938777,
+          "vb": 236763005.7803468,
+          "vb-b": 393846153.84615386,
+          "vb_b_over_vb_median_paired_ratio": 1.6730769230769231
+        },
+        "read-direct-128k": {
+          "ssh377": 195083906.97674417,
+          "ssh377x4": 193397302.59365994,
+          "vb": 789516047.0588236,
+          "vb-b": 808540530.120482,
+          "vb_b_over_vb_median_paired_ratio": 1.0120481927710843
+        }
+      }
+    },
+    "pair8-gauge-prefetch": {
+      "callback_peaks": {
+        "vb": 2,
+        "vb-b": 2
+      },
+      "client_sha256": "22e4c3e62e6ce9ec30fde3f2b5a365cd1ea229bb7ba12267517d301e3a0db345",
+      "kind": "buffered",
+      "required_settings": {
+        "vb": {
+          "direct-read": "false",
+          "fuse-read-threads": "8",
+          "read-prefetch-depth": "2"
+        },
+        "vb-b": {
+          "direct-read": "false",
+          "fuse-read-threads": "8",
+          "read-prefetch-depth": "4"
+        }
+      },
+      "workloads": {
+        "read-buffered-128k": {
+          "ssh377": 441505684.2105263,
+          "ssh377x4": 444429562.9139073,
+          "vb": 754032179.775281,
+          "vb-b": 691843958.7628866,
+          "vb_b_over_vb_median_paired_ratio": 0.9081632653061223
+        }
+      }
+    },
+    "pair8-gauge-threads": {
+      "callback_peaks": {
+        "vb": 8,
+        "vb-b": 16
+      },
+      "client_sha256": "22e4c3e62e6ce9ec30fde3f2b5a365cd1ea229bb7ba12267517d301e3a0db345",
+      "kind": "direct",
+      "required_settings": {
+        "vb": {
+          "direct-read": "true",
+          "fuse-read-threads": "8",
+          "read-prefetch-depth": "2"
+        },
+        "vb-b": {
+          "direct-read": "true",
+          "fuse-read-threads": "16",
+          "read-prefetch-depth": "2"
+        }
+      },
+      "workloads": {
+        "randread-4k-qd1": {
+          "ssh377": 18103867.40331492,
+          "ssh377x4": 20327543.424317617,
+          "vb": 31386973.18007663,
+          "vb-b": 31751937.984496124,
+          "vb_b_over_vb_median_paired_ratio": 1.0155038759689923
+        },
+        "randread-4k-qd32": {
+          "ssh377": 167183673.46938777,
+          "ssh377x4": 162539682.53968254,
+          "vb": 245269461.07784432,
+          "vb-b": 390095238.0952381,
+          "vb_b_over_vb_median_paired_ratio": 1.5871559633027523
+        },
+        "read-direct-128k": {
+          "ssh377": 197961250.73746312,
+          "ssh377x4": 195083906.97674417,
+          "vb": 828504493.8271605,
+          "vb-b": 828504493.8271605,
+          "vb_b_over_vb_median_paired_ratio": 0.9875
+        }
+      }
+    }
+  },
+  "fixtures": {
+    "profile-read-a.bin": "0c73eacdba808529d5202debc7511d653ad7a132952acb3b76d2504bb03f4481",
+    "profile-read-b-r1.bin": "163111ca0577bba2e80727e73edcff36eb8ffad0c96a823d4be30e4a5b8684a3",
+    "profile-read-b-r2.bin": "e32d1a96d4b133c79a03a5eda5b6daea172a297efc5df3b4afacd638a562de3b",
+    "profile-read-b-r3.bin": "14031a637707a77f04855fc0d30676ba2ffb49e8a87664227c568e28d1e3c82d",
+    "profile-read-b-r4.bin": "b728f681d0cf4c0c3fd5df87f26fa994ced1efbe5592b5b6b95d285b7d4fa56e",
+    "profile-read-b-r5.bin": "b08d981ed70dfd7170de170eb498dc910575468be99ae18c15d5dee015544282"
+  },
+  "receipts": {
+    "cases": 8,
+    "timed_trials": 360,
+    "warmup_trials": 32
+  }
+}

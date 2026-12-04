@@ -1,0 +1,10 @@
+Scope: four explicitly owned fixture prefixes on each lab host.
+BEGIN host=iml39.nyp-lab.ms.com
+BEGIN host=iml310.nyp-lab.ms.com
+BEGIN host=iml39.nyp-lab.ms.com input=script-on-stdin
+CLEANUP_OK host=iml39.nyp-lab.ms.com uid=340883 roots_removed=4 process_matches=0 mount_matches=0
+BEGIN host=iml310.nyp-lab.ms.com input=script-on-stdin
+BEGIN host=iml39.nyp-lab.ms.com scope=complete-owned-fixture-set
+CLEANUP_OK host=iml39.nyp-lab.ms.com uid=340883 roots_removed=0 process_matches=0 mount_matches=0
+BEGIN host=iml310.nyp-lab.ms.com scope=complete-owned-fixture-set
+CLEANUP_OK host=iml310.nyp-lab.ms.com uid=340883 roots_removed=1 process_matches=0 mount_matches=0

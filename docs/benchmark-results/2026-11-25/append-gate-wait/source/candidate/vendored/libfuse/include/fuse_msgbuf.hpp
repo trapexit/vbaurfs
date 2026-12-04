@@ -1,0 +1,40 @@
+/*
+  ISC License
+
+  Copyright (c) 2022, Antonio SJ Musumeci <trapexit@spawn.link>
+
+  Permission to use, copy, modify, and/or distribute this software for any
+  purpose with or without fee is hereby granted, provided that the above
+  copyright notice and this permission notice appear in all copies.
+
+  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+*/
+
+#pragma once
+
+#include "base_types.h"
+#include "fuse_msgbuf_t.h"
+
+u32  msgbuf_get_pagesize();
+void msgbuf_set_bufsize(const u64 size);
+u64  msgbuf_get_bufsize();
+
+fuse_msgbuf_t *msgbuf_alloc();
+fuse_msgbuf_t *msgbuf_alloc_page_aligned();
+void           msgbuf_free(fuse_msgbuf_t *msgbuf);
+/* Per-thread cached page-aligned buffer for read replies: the same worker
+   reuses the same (cache-hot, local-node) pages instead of cycling through
+   the shared pool. Pair every alloc with msgbuf_free_local(). */
+fuse_msgbuf_t *msgbuf_alloc_page_aligned_local();
+void           msgbuf_free_local(fuse_msgbuf_t *msgbuf);
+
+void msgbuf_clear();
+void msgbuf_gc();
+
+u64 msgbuf_alloc_count();

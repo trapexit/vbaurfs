@@ -1,0 +1,13 @@
+{
+  "applies_to": "randlow-final-qd32-20261126T051725Z-fb00b843fce2",
+  "interpretation": "Absolute vbaurfs results only; QD32 peer parity is unproven pending a clean same-run peer comparison.",
+  "vbaurfs_absolute_results": {
+    "vb-default": {"write_iops": 64102.6, "p50_clat_ms": 0.444, "p95_clat_ms": 0.823, "p99_clat_ms": 1.106},
+    "vb-d32": {"write_iops": 75188.0, "p50_clat_ms": 0.375, "p95_clat_ms": 0.700, "p99_clat_ms": 0.963},
+    "vb-d32-t4": {"write_iops": 81300.8, "p50_clat_ms": 0.367, "p95_clat_ms": 0.553, "p99_clat_ms": 0.733},
+    "vb-d32-t1": {"write_iops": 87719.3, "p50_clat_ms": 0.342, "p95_clat_ms": 0.545, "p99_clat_ms": 0.725}
+  },
+  "peer_qualification": "The same-run SSHFS samples had sharply worse tails and throughput than earlier measurements (ssh-default p95/p99 5.997/21.103 ms; ssh-x4 12.255/27.918 ms). Their cause was not isolated. Do not use paired IOPS/rate deltas from this run as evidence of a general vbaurfs advantage or of peer parity; the peer absolute values remain raw observations.",
+  "unchanged_evidence": "The vbaurfs absolute measurements, actual job-level QD32 distributions, positive per-trial completion counts, and full CRC32C mounted readbacks remain valid. The t4-versus-t1 qualification is based on vbaurfs absolute write IOPS and CRC-inclusive pipeline rates, not on the anomalous SSHFS comparisons.",
+  "new_measurements": 0
+}

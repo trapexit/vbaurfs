@@ -1,0 +1,10 @@
+SELF_TEST_PASS exact_computation wall_ns=2000000000 rate=16 median=114/5 adopt=true
+SELF_TEST_PASS reject_existing_output
+SELF_TEST_PASS reject_missing_completion reason=CONCURRENT_BASELINE_COMPLETE
+SELF_TEST_PASS reject_wrong_side_server_hash reason=frozen-binary
+SELF_TEST_PASS reject_missing_payload_proof reason=VERIFY_OK
+SELF_TEST_PASS reject_missing_negative_control reason=negative-control
+SELF_TEST_PASS reject_absent_wait_engagement reason=append_gate.waits did not engage
+SELF_TEST_PASS reject_duplicate_metric reason=duplicate metric
+SELF_TEST_PASS failed_adoption_gates adopt=false helper_rate_ignored=true
+SELF_TEST_OK cases=9 scratch_removed=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/parent-selftest-scratch/analyze-append-wait-selftest.akt0q4hd

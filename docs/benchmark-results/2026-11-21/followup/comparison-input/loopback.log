@@ -1,0 +1,11 @@
+1f3b4c0d165a4ff5b3703d5868bc13fbb2d184e3079b14d8eeb956497206501b  /dev/shm/vbaurfs-perf.dGC8pEjy/candidates/GATE-IDLE-01/build/vbaurfs-server
+375151327c37c05f0b8e2f0877d742468c59a3f38eb38e496cf286714143bfd7  /dev/shm/vbaurfs-perf.dGC8pEjy/candidates/GATE-IDLE-01/build/vbaurfs-client
+PASS: errno translation (ENOENT, EEXIST, ENOTEMPTY observed via mount)
+PASS: 9 MiB write+read round trip md5-identical (read+write split loops)
+   flock round trip via /usr/bin/flock
+PASS: CT-035 handler families (symlink/readlink, link, mkfifo/Mknod, chmod, chown, utimens, setxattr/getxattr/removexattr, statfs, truncate, flock, cp round trip - StatX*/CopyFileRange NOT dispatched)
+PASS: concurrent positioned writes completed with intact disjoint regions
+PASS: loopback integration (mount, write/readback md5, mkdir, create, unlink, rmdir, rename, getattr, delete)
+PASS: concurrent positioned writes and active append-transaction exclusion
+PASS: clean unmount and exit 0 on both processes
+PASS: CT-035 server-side dispatch counters nonzero for every driven opcode (measured set; no directory-listing or StatX* opcode reached the server - see the MEASURED note)

@@ -1,0 +1,19 @@
+--- /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-write-cause.pGQ5UvOk/legacy/src/client.cpp	2026-11-21 18:18:45.000000000 -0500
++++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-write-cause.pGQ5UvOk/legacy-big-write-only/src/client.cpp	2026-11-23 02:17:04.116116000 -0500
+@@ -6063,6 +6063,16 @@
+   else
+     metric_count("client.fuse.max_pages_unsupported");
+ 
++  // Large requests avoid splitting buffered writes into per-page FUSE
++  // callbacks. Existing RPC chunking and deferred error handling are unchanged.
++  if(conn->capable & FUSE_CAP_BIG_WRITES)
++    {
++      conn->want |= FUSE_CAP_BIG_WRITES;
++      metric_count("client.fuse.big_writes_requested");
++    }
++  else
++    metric_count("client.fuse.big_writes_unsupported");
++
+   if(g_kernel_writeback_cache)
+     {
+       if(conn->capable & FUSE_CAP_WRITEBACK_CACHE)

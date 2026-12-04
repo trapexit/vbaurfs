@@ -1,0 +1,20 @@
+--- a/src/server.cpp
++++ b/src/server.cpp
+@@ -5381,8 +5381,16 @@
+ 
+     rollback_guard.armed = false;
+ 
+-    if(_waiting_workers.load(std::memory_order_relaxed) > 0)
++    // A coalesced burst should not execute serially while other workers in
++    // this shard are parked. Bound wakeups by both admitted requests and
++    // waiting workers: QD1 keeps the single-wake behavior, and busy workers
++    // receive no extra eventfd traffic.
++    const size_t wake_workers = std::min(
++      items.size(),_waiting_workers.load(std::memory_order_relaxed));
++    for(size_t i = 0; i < wake_workers; ++i)
+       _work_queue.notify_if_needed();
++    if(metrics)
++      metric_observe("server.scheduler.wake_workers",wake_workers);
+ 
+     if(metrics)
+       {

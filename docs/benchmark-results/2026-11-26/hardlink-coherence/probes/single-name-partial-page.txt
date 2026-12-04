@@ -1,0 +1,20 @@
+== base default
+wronly-append: len=4096 mismatch=byte 4093: expected 0x80 got 0x00
+rdwr-append: len=4096 mismatch=None
+wronly-pos: len=4096 mismatch=byte 4093: expected 0x80 got 0x00
+rc=1
+== base --no-direct-write --no-direct-read
+wronly-append: len=4096 mismatch=byte 4093: expected 0x80 got 0x00
+rdwr-append: len=4096 mismatch=byte 4093: expected 0x80 got 0x00
+wronly-pos: len=4096 mismatch=None
+rc=1
+== candidate default
+wronly-append: len=4096 mismatch=None
+rdwr-append: len=4096 mismatch=None
+wronly-pos: len=4096 mismatch=None
+rc=0
+== candidate --no-direct-write --no-direct-read
+wronly-append: len=4096 mismatch=byte 4093: expected 0x80 got 0x00
+rdwr-append: len=4096 mismatch=byte 4093: expected 0x80 got 0x00
+wronly-pos: len=4096 mismatch=None
+rc=1

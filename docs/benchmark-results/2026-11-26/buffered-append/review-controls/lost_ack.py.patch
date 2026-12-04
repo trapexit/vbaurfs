@@ -1,0 +1,56 @@
+--- a/lost_ack.py
++++ b/lost_ack.py
+@@ -1,5 +1,6 @@
+ #!/usr/bin/env python3
+ """Private mount, real backend commit, injected loss of the first WriteFH reply."""
++import csv
+ import errno
+ import hashlib
+ import os
+@@ -21,7 +22,10 @@
+     with socket.socket() as sock:
+         sock.bind(('127.0.0.1', 0)); address = f'127.0.0.1:{sock.getsockname()[1]}'
+     with (root / 'server.log').open('w+') as sl, (root / 'client.log').open('w+') as cl:
+-        srv = subprocess.Popen([server, '--listen', address, '--export', exp, '--auth-token-file', key], stdout=sl, stderr=sl)
++        clean = {k: v for k, v in os.environ.items() if not k.startswith('VBAURFS_')}
++        metrics = root / 'server-metrics.csv'
++        srv = subprocess.Popen([server, '--listen', address, '--export', exp, '--auth-token-file', key], stdout=sl, stderr=sl,
++                               env={**clean, 'VBAURFS_METRICS': '1', 'VBAURFS_METRICS_FILE': str(metrics)})
+         cli = None
+         try:
+             for i in range(120):
+@@ -30,7 +34,7 @@
+                 time.sleep(.05)
+             else: raise TimeoutError('server not ready')
+             args = [client, '--server', address, '--mount', mnt, '--auth-token-file', key, '--foreground', '--buffered-append', '--min-connections', '2', '--max-connections', '2', '--io-timeout-ms', '5000']
+-            cli = subprocess.Popen(args, stdout=cl, stderr=cl)
++            cli = subprocess.Popen(args, stdout=cl, stderr=cl, env=clean)
+             for i in range(120):
+                 if os.path.ismount(mnt): break
+                 if cli.poll() is not None: raise RuntimeError((root / 'client.log').read_text())
+@@ -56,7 +60,13 @@
+             sl.flush(); trace=(root/'server.log').read_text(); assert trace.count('TEST_DROP_COMMITTED_WRITE 16384')==1,trace
+             expected=b'lost reply must not duplicate this record'.ljust(16384,b'.'); got=(exp/'data').read_bytes()
+             assert got==expected, 'wrong final backend extent or bytes'
+-            print('backend_bytes=%d sha256=%s committed_reply_drop=1 duplicate=0'%(len(got),hashlib.sha256(got).hexdigest()))
++            # Keep both daemons live after close. A GetAttr on a fresh file
++            # demonstrates that a working server connection is still available.
++            (exp/'witness').write_bytes(b'up')
++            subprocess.run([sys.executable,'-c',"import os,sys; assert os.stat(sys.argv[1]).st_size == 2",mnt/'witness'],check=True,timeout=8)
++            time.sleep(2)
++            assert srv.poll() is None and cli.poll() is None and os.path.ismount(mnt)
++            assert (exp/'data').read_bytes()==expected, 'wrong bytes after live post-close window'
+         finally:
+             try:
+                 if os.path.ismount(mnt):
+@@ -69,4 +79,10 @@
+                         try: proc.wait(timeout=8)
+                         except subprocess.TimeoutExpired: proc.kill();proc.wait(timeout=5)
+             assert not os.path.ismount(mnt)
++        assert srv.returncode == 0, 'missing graceful server shutdown'
++        with metrics.open() as stream:
++            totals = [int(r[3]) for r in csv.reader(stream) if r[:2] == ['counter','server.dispatch.WriteFH.requests']]
++        assert totals and totals[-1] == 1, ('unexpected count of dispatched WriteFH requests',totals)
++        assert (exp/'data').read_bytes() == expected, 'wrong bytes after client and server exit'
++        print(f'writefh_dispatches_through_shutdown={totals[-1]} live_window_seconds=2 backend_bytes={len(expected)} sha256={hashlib.sha256(expected).hexdigest()}')
+ print('LOST_ACK_GATE_PASS')

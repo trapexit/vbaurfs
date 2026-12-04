@@ -1,0 +1,21 @@
+--- a/src/client.cpp
++++ b/src/client.cpp
+@@ -1694,6 +1694,7 @@
+                             const uint32_t tx_flags,
+                             const RequestCredentials &credentials)
+   {
++    bool retry_immediately = true;
+     for(;;)
+       {
+         BufferWriter writer;
+@@ -1718,7 +1719,9 @@
+         if(wrote != 0)
+           throw RpcError(EIO,"busy append response reported committed data");
+         metric_count("client.append.retry_before_write",1);
+-        std::this_thread::sleep_for(std::chrono::milliseconds(1));
++        if(std::exchange(retry_immediately,false))
++          continue;
++        std::this_thread::sleep_for(std::chrono::microseconds(50));
+       }
+   }
+ 

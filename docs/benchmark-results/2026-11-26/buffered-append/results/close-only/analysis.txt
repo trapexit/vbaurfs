@@ -1,0 +1,15 @@
+mode=close-only rounds=7 status=COMPLETE
+candidate_client=7b2cfaa6150b79bd56d890d84e60ccc8ef307f1b0b43e63c2f5906cc4b3039d4
+v16_client=57db1de6a75bd13c7cace2a86ab7e5bce9c4233b694a31360a6f4a37cad548ca v16_server=00a2613a09a497e0c0c094ff2bddba6833a7cc9017fd408c10d489b2ebe79b0d
+64MiB candidate-off       n=7 full=  103.022 MiB/s loop=  103.190 MiB/s p50=   0.151ms p95=   0.166ms p99=   0.174ms fsync=n/a close=   0.020ms valid=7/7
+64MiB candidate-buffered  n=7 full=  410.923 MiB/s loop=  418.006 MiB/s p50=   0.016ms p95=   0.332ms p99=   0.386ms fsync=n/a close=   0.935ms valid=7/7
+64MiB ssh-cached          n=7 full=  340.462 MiB/s loop=  343.353 MiB/s p50=   0.040ms p95=   0.064ms p99=   0.125ms fsync=n/a close=   0.216ms valid=7/7
+128MiB candidate-off       n=7 full=  101.735 MiB/s loop=  101.807 MiB/s p50=   0.154ms p95=   0.168ms p99=   0.179ms fsync=n/a close=   0.020ms valid=7/7
+128MiB candidate-buffered  n=7 full=  410.653 MiB/s loop=  412.916 MiB/s p50=   0.017ms p95=   0.336ms p99=   0.389ms fsync=n/a close=   0.932ms valid=7/7
+128MiB ssh-cached          n=7 full=  359.737 MiB/s loop=  360.995 MiB/s p50=   0.040ms p95=   0.049ms p99=   0.108ms fsync=n/a close=   0.185ms valid=7/7
+paired 64MiB primary_same_binary_buffered_over_off       n=7 median_rate_ratio=3.952841 pairs>1=7/7 pairs>=1.20=7/7
+paired 64MiB buffered_over_default_cached_sshfs          n=7 median_rate_ratio=1.209031 pairs>1=7/7 pairs>=1.20=5/7
+paired 128MiB primary_same_binary_buffered_over_off       n=7 median_rate_ratio=4.031239 pairs>1=7/7 pairs>=1.20=7/7
+paired 128MiB buffered_over_default_cached_sshfs          n=7 median_rate_ratio=1.152577 pairs>1=7/7 pairs>=1.20=1/7
+integrity_pass=True cleanup_pass=True options_engaged=True metrics_off=True complete_valid_run=True
+performance_pass=None

@@ -1,0 +1,328 @@
+--- /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-perf-ops.j5HAfd/control-final/src/server.cpp	2026-11-23 03:31:40.000000000 -0500
++++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-perf-ops.j5HAfd/candidate-inline/src/server.cpp	2026-11-23 11:54:09.624704000 -0500
+@@ -4972,6 +4972,19 @@
+       }
+   }
+ 
++  // Pair a delayed wake handoff with an enqueue that previously sampled a
++  // suppressed wake budget. The response-queue tail counts as pending work.
++  void notify_if_pending() noexcept
++  {
++    {
++      std::lock_guard<std::mutex> lock(_mutex);
++      if(_queue.empty() &&
++         !_direct_response_tail_pending.load(std::memory_order_relaxed))
++        return;
++    }
++    notify_if_needed();
++  }
++
+   void notify_always() noexcept
+   {
+     const uint64_t value = 1;
+@@ -5385,8 +5398,12 @@
+     // this shard are parked. Bound wakeups by both admitted requests and
+     // waiting workers: QD1 keeps the single-wake behavior, and busy workers
+     // receive no extra eventfd traffic.
++    const size_t waiting_workers =
++      _waiting_workers.load(std::memory_order_relaxed);
++    const size_t reserved_workers =
++      _inline_reserved.load(std::memory_order_acquire);
+     const size_t wake_workers = std::min(
+-      items.size(),_waiting_workers.load(std::memory_order_relaxed));
++      items.size(),waiting_workers - std::min(waiting_workers,reserved_workers));
+     for(size_t i = 0; i < wake_workers; ++i)
+       _work_queue.notify_if_needed();
+     if(metrics)
+@@ -5405,11 +5422,160 @@
+       }
+   }
+ 
+-private:
+   using TaggedResponses =
+     std::vector<std::pair<std::shared_ptr<ClientSession>,ResponseItem>>;
+   using SessionWorkerCounts = std::vector<std::pair<ClientSession *,size_t>>;
+ 
++  // Per-client storage for the serial small-write fast path. Reserving every
++  // vector once keeps a completed inline request from allocating scheduler
++  // scratch on each RPC.
++  struct InlineScratch
++  {
++    InlineScratch()
++    {
++      batch.reserve(1);
++      tagged.reserve(1);
++      session_batch.reserve(1);
++      session_counts.reserve(1);
++    }
++
++    std::vector<WorkItem> batch;
++    TaggedResponses tagged;
++    std::vector<ResponseItem> session_batch;
++    SessionWorkerCounts session_counts;
++  };
++
++  // Execute one small WriteFH on the receive thread only when there is no
++  // same-session work and this shard is completely idle. A rejected attempt
++  // returns before moving the payload or changing either scheduler counter.
++  bool try_inline_single_write(const std::shared_ptr<ClientSession> &session,
++                               std::vector<std::pair<MessageHeader,PooledByteBuffer>> &items,
++                               InlineScratch &scratch,
++                               const uint64_t read_complete_ns,
++                               size_t *handled_out)
++  {
++    *handled_out = 0;
++    constexpr size_t kMaxInlineFrameBytes = 128U * 1024U;
++
++    if((items.size() != 1) ||
++       (items[0].first.opcode != Opcode::WriteFH) ||
++       (items[0].second.size() >
++        (kMaxInlineFrameBytes - kWireMessageHeaderSize)) ||
++       __builtin_expect(_stopping.load(std::memory_order_acquire),0) ||
++       (session->active_workers.load(std::memory_order_acquire) != 1) ||
++       (session->scheduler_queued.load(std::memory_order_acquire) != 0) ||
++       (_work_queue.size() != 0) ||
++       (_waiting_workers.load(std::memory_order_acquire) != _workers.size()))
++      return false;
++
++    // At most one receive thread executes inline work in this shard. Reserve
++    // before revalidating the queue, so a concurrent normal submission sees
++    // the reservation in its wake budget before this thread starts work.
++    size_t no_reservation = 0;
++
++    if(!_inline_reserved.compare_exchange_strong(no_reservation,1,
++                                                std::memory_order_acq_rel,
++                                                std::memory_order_acquire))
++      return false;
++
++    struct InlineReservationGuard
++    {
++      RequestExecutorShard *self;
++      bool armed = true;
++
++      ~InlineReservationGuard() noexcept
++      {
++        release();
++      }
++
++      void release() noexcept
++      {
++        if(armed)
++          {
++            armed = false;
++            self->_inline_reserved.fetch_sub(1,std::memory_order_release);
++            // Producers that sampled the old reservation may have sent no
++            // wakeup. Clear first, then pair this locked pending check with
++            // their enqueue: either they wake now, or this handoff does.
++            self->_work_queue.notify_if_pending();
++          }
++      }
++    } reservation_guard{this};
++
++    if((_work_queue.size() != 0) ||
++       (_waiting_workers.load(std::memory_order_acquire) != _workers.size()))
++      return false;
++
++    const bool metrics = metrics_enabled();
++
++    // The receive loop has already charged one active worker. Tell its
++    // exception rollback that this request is owned by the inline path, then
++    // use an independent guard so active_workers is finished even if dispatch
++    // or response publication throws. No scheduler slot was charged here.
++    *handled_out = 1;
++    struct InlineActiveGuard
++    {
++      RequestExecutorShard *self;
++      ClientSession *session;
++      bool metrics;
++
++      ~InlineActiveGuard() noexcept
++      {
++        finish();
++      }
++
++      void finish() noexcept
++      {
++        if(!armed)
++          return;
++        // Disarm first: finish_session_worker performs the atomic decrement
++        // before any fallible metrics or condition-variable operations.
++        armed = false;
++        try
++          {
++            self->finish_session_worker(session,1,metrics);
++          }
++        catch(...)
++          {
++            // The decrement precedes every fallible operation in the helper.
++          }
++      }
++
++      bool armed = true;
++    } active_guard{this,session.get(),metrics};
++
++    {
++      scratch.batch.clear();
++      scratch.tagged.clear();
++      scratch.session_batch.clear();
++      scratch.session_counts.clear();
++      scratch.batch.emplace_back(WorkItem{session,items[0].first,
++                                          std::move(items[0].second)});
++
++      size_t bulk_count = 0;
++      dispatch_batch_requests(scratch.batch,scratch.tagged,
++                              scratch.session_counts,bulk_count,metrics);
++      // Deliberately no release_scheduler_slots(): neither scheduler_queued
++      // nor _bulk_queued was incremented for this request.
++      enqueue_tagged_responses(scratch.tagged,scratch.session_batch,metrics);
++    }
++
++    // Finish the active count before recording completion. The guard also
++    // remains the sole completion owner on every exceptional exit.
++    active_guard.finish();
++    if(metrics)
++      {
++        metric_count("server.frontend.inline_requests");
++        const uint64_t completed_ns = metric_now_ns();
++        if((read_complete_ns != 0) && (completed_ns >= read_complete_ns))
++          metric_observe("server.frontend.read_to_inline_complete_ns",
++                         completed_ns - read_complete_ns);
++      }
++    return true;
++  }
++
++private:
++
+   static void record_session_worker(SessionWorkerCounts &session_counts,
+                                     ClientSession *session)
+   {
+@@ -5578,6 +5744,23 @@
+       }
+   }
+ 
++  void finish_session_worker(ClientSession *session,
++                             const size_t count,
++                             const bool metrics)
++  {
++    const size_t active_after_decrement =
++      session->active_workers.fetch_sub(count,std::memory_order_acq_rel) - count;
++    if(metrics)
++      metric_observe("server.session.active_workers",active_after_decrement);
++    if(active_after_decrement == 0 &&
++       (session->_workers_waiting.load(std::memory_order_acquire) > 0))
++      {
++        std::lock_guard<std::mutex> lock(session->workers_mutex);
++        (void)lock;
++        session->workers_cv.notify_one();
++      }
++  }
++
+   void finish_session_workers(const SessionWorkerCounts &session_counts,
+                               const bool metrics)
+   {
+@@ -5587,19 +5770,7 @@
+     // counter before closing the sender; publishing completion earlier could
+     // let the sender exit while a worker still has a response to write.
+     for(auto &sc : session_counts)
+-      {
+-        const size_t count = sc.second;
+-        const size_t active_after_decrement =
+-          sc.first->active_workers.fetch_sub(count,std::memory_order_acq_rel) - count;
+-        if(metrics)
+-          metric_observe("server.session.active_workers",active_after_decrement);
+-        if(active_after_decrement == 0 && sc.first->_workers_waiting.load(std::memory_order_acquire) > 0)
+-          {
+-            std::lock_guard<std::mutex> lock(sc.first->workers_mutex);
+-            (void)lock;
+-            sc.first->workers_cv.notify_one();
+-          }
+-      }
++      finish_session_worker(sc.first,sc.second,metrics);
+   }
+ 
+   void serve_request_batch(std::vector<WorkItem> &batch,
+@@ -5712,6 +5883,9 @@
+   std::atomic<size_t> _bulk_queued{0};
+   std::atomic<bool> _stopping{false};
+   std::atomic<size_t> _waiting_workers{0};
++  // One inline receive-thread reservation; deducted from the wake budget.
++  // Unlike _waiting_workers, this never tracks physically sleeping threads.
++  std::atomic<size_t> _inline_reserved{0};
+ };
+ 
+ class RequestExecutor
+@@ -5746,6 +5920,17 @@
+     _shards[idx]->submit_batch(session,items,enqueued_out);
+   }
+ 
++  bool try_inline_single_write(const std::shared_ptr<ClientSession> &session,
++                               std::vector<std::pair<MessageHeader,PooledByteBuffer>> &items,
++                               RequestExecutorShard::InlineScratch &scratch,
++                               const uint64_t read_complete_ns,
++                               size_t *handled_out)
++  {
++    const size_t idx = std::hash<ClientSession*>{}(session.get()) % _shards.size();
++    return _shards[idx]->try_inline_single_write(session,items,scratch,
++                                                  read_complete_ns,handled_out);
++  }
++
+   size_t max_batch_messages() const noexcept
+   {
+     return _max_submit_batch_messages;
+@@ -6189,6 +6374,7 @@
+                                                        max_queued_responses_per_session());
+   BufferedSocketReader socket_reader(client_fd);
+   const size_t max_receive_batch_messages = executor->max_batch_messages();
++  RequestExecutorShard::InlineScratch inline_scratch;
+   ClientSenderThread sender(session);
+ 
+   try
+@@ -6226,10 +6412,10 @@
+             batch.emplace_back(std::move(recv_header),std::move(recv_payload));
+ 
+           // Lock-free increment: workers_mutex no longer protects this
+-          // counter. The dispatcher (serve_request) does the matching
+-          // fetch_sub and notify_all on the hit-zero path; the receive loop
+-          // here just bumps the count. The metric histogram has its own
+-          // atomic, so we observe the post-increment value directly.
++          // counter. serve_request_batch or the inline completion guard does
++          // the matching fetch_sub and notification on the hit-zero path;
++          // the receive loop here just bumps the count. The metric histogram
++          // has its own atomic, so we observe the post-increment value directly.
+           const size_t batch_size = batch.size();
+           const size_t active_after_increment =
+             session->active_workers.fetch_add(batch_size,std::memory_order_acq_rel)
+@@ -6244,17 +6430,25 @@
+           // deadlocks. submit_batch updates *enqueued_out after each admitted
+           // item and before any throw, so enqueued_count holds the admitted
+           // count even on the throwing path; only the not-admitted remainder
+-          // rolls back here. The call happens exactly once (inside the try) -
+-          // no retry that could re-enqueue moved-from items.
++          // rolls back here. An accepted inline request sets enqueued to one
++          // and its guard owns completion, including exceptional exits. Both
++          // paths are entered at most once, so no retry can re-enqueue a
++          // moved-from item.
+           size_t enqueued = 0;
+           try
+             {
+-              executor->submit_batch(session,batch,&enqueued);
+-              const uint64_t submitted_ns =
+-                (read_complete_ns != 0) ? metric_now_ns() : 0;
+-              if((submitted_ns != 0) && (submitted_ns >= read_complete_ns))
+-                metric_observe("server.frontend.read_to_submit_ns",
+-                               submitted_ns - read_complete_ns);
++              const bool inline_completed =
++                executor->try_inline_single_write(session,batch,inline_scratch,
++                                                  read_complete_ns,&enqueued);
++              if(!inline_completed)
++                {
++                  executor->submit_batch(session,batch,&enqueued);
++                  const uint64_t submitted_ns =
++                    (read_complete_ns != 0) ? metric_now_ns() : 0;
++                  if((submitted_ns != 0) && (submitted_ns >= read_complete_ns))
++                    metric_observe("server.frontend.read_to_submit_ns",
++                                   submitted_ns - read_complete_ns);
++                }
+             }
+           catch(...)
+             {

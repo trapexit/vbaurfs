@@ -1,0 +1,25 @@
+mode=fsync-close rounds=7 status=COMPLETE
+candidate_client=7b2cfaa6150b79bd56d890d84e60ccc8ef307f1b0b43e63c2f5906cc4b3039d4
+v16_client=57db1de6a75bd13c7cace2a86ab7e5bce9c4233b694a31360a6f4a37cad548ca v16_server=00a2613a09a497e0c0c094ff2bddba6833a7cc9017fd408c10d489b2ebe79b0d
+64MiB v16-strict          n=7 full=  100.703 MiB/s loop=  100.886 MiB/s p50=   0.155ms p95=   0.168ms p99=   0.179ms fsync=0.141ms close=   0.017ms valid=7/7
+64MiB candidate-off       n=7 full=  101.655 MiB/s loop=  101.870 MiB/s p50=   0.151ms p95=   0.166ms p99=   0.179ms fsync=0.180ms close=   0.019ms valid=7/7
+64MiB candidate-buffered  n=7 full=  405.255 MiB/s loop=  410.930 MiB/s p50=   0.015ms p95=   0.351ms p99=   0.436ms fsync=1.112ms close=   0.014ms valid=7/7
+64MiB ssh-cached          n=7 full=  339.878 MiB/s loop=  343.030 MiB/s p50=   0.039ms p95=   0.064ms p99=   0.126ms fsync=0.357ms close=   0.032ms valid=7/7
+64MiB ssh-strict          n=7 full=   48.566 MiB/s loop=   48.632 MiB/s p50=   0.319ms p95=   0.339ms p99=   0.358ms fsync=0.220ms close=   0.030ms valid=7/7
+128MiB v16-strict          n=7 full=  103.636 MiB/s loop=  103.748 MiB/s p50=   0.149ms p95=   0.165ms p99=   0.176ms fsync=0.182ms close=   0.025ms valid=7/7
+128MiB candidate-off       n=7 full=  102.142 MiB/s loop=  102.246 MiB/s p50=   0.150ms p95=   0.165ms p99=   0.176ms fsync=0.171ms close=   0.018ms valid=7/7
+128MiB candidate-buffered  n=7 full=  413.914 MiB/s loop=  416.856 MiB/s p50=   0.016ms p95=   0.336ms p99=   0.377ms fsync=1.132ms close=   0.015ms valid=7/7
+128MiB ssh-cached          n=7 full=  365.487 MiB/s loop=  367.188 MiB/s p50=   0.039ms p95=   0.049ms p99=   0.105ms fsync=0.327ms close=   0.033ms valid=7/7
+128MiB ssh-strict          n=7 full=   49.377 MiB/s loop=   49.406 MiB/s p50=   0.314ms p95=   0.337ms p99=   0.351ms fsync=0.215ms close=   0.033ms valid=7/7
+paired 64MiB primary_same_binary_buffered_over_off       n=7 median_rate_ratio=3.986573 pairs>1=7/7 pairs>=1.20=7/7
+paired 64MiB buffered_over_frozen_v16                    n=7 median_rate_ratio=3.955208 pairs>1=7/7 pairs>=1.20=7/7
+paired 64MiB buffered_over_default_cached_sshfs          n=7 median_rate_ratio=1.177444 pairs>1=7/7 pairs>=1.20=3/7
+paired 64MiB buffered_over_synchronous_sshfs             n=7 median_rate_ratio=8.356771 pairs>1=7/7 pairs>=1.20=7/7
+paired 64MiB synchronous_peer_observation                n=7 median_rate_ratio=0.485803 pairs>1=0/7 pairs>=1.20=0/7
+paired 128MiB primary_same_binary_buffered_over_off       n=7 median_rate_ratio=3.923552 pairs>1=7/7 pairs>=1.20=7/7
+paired 128MiB buffered_over_frozen_v16                    n=7 median_rate_ratio=3.976689 pairs>1=7/7 pairs>=1.20=7/7
+paired 128MiB buffered_over_default_cached_sshfs          n=7 median_rate_ratio=1.132501 pairs>1=7/7 pairs>=1.20=1/7
+paired 128MiB buffered_over_synchronous_sshfs             n=7 median_rate_ratio=8.461117 pairs>1=7/7 pairs>=1.20=7/7
+paired 128MiB synchronous_peer_observation                n=7 median_rate_ratio=0.472031 pairs>1=0/7 pairs>=1.20=0/7
+integrity_pass=True cleanup_pass=True options_engaged=True metrics_off=True complete_valid_run=True
+performance_pass=True

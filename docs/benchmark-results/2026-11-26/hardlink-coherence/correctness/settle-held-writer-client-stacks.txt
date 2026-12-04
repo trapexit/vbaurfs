@@ -1,0 +1,182 @@
+[New LWP 2327795]
+[New LWP 2327796]
+[New LWP 2327798]
+[New LWP 2327800]
+[New LWP 2327803]
+[New LWP 2327804]
+[New LWP 2327805]
+[New LWP 2327806]
+[New LWP 2327807]
+[New LWP 2327808]
+[New LWP 2327809]
+[New LWP 2327810]
+[New LWP 2327811]
+[New LWP 2327875]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+0x00007fc6bdc8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+
+Thread 15 (Thread 0x7fc6a0fd8640 (LWP 2327875) "fuse.read"):
+#0  0x00007fc6bdc8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fc6bdc8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000004c8150 in std::condition_variable::wait(std::unique_lock<std::mutex>&) ()
+#3  0x000000000042fc0c in vbaurfs::(anonymous namespace)::_wait_for_request_completion(std::shared_ptr<vbaurfs::ClientRequestState> const&) [clone .lto_priv.0] ()
+#4  0x00000000004c6239 in decltype ({parm#3}()) vbaurfs::RemoteFilesystem::with_rpc_metrics<vbaurfs::RemoteFilesystem::request(vbaurfs::Opcode, std::vector<unsigned char, std::allocator<unsigned char> >, unsigned char const*, unsigned long, vbaurfs::RequestCredentials const&, std::shared_ptr<void>)::{lambda()#1}, vbaurfs::RemoteFilesystem::request(vbaurfs::Opcode, std::vector<unsigned char, std::allocator<unsigned char> >, unsigned char const*, unsigned long, vbaurfs::RequestCredentials const&, std::shared_ptr<void>)::{lambda(vbaurfs::RawByteBuffer const&)#1}>(bool, vbaurfs::Opcode, vbaurfs::RemoteFilesystem::request(vbaurfs::Opcode, std::vector<unsigned char, std::allocator<unsigned char> >, unsigned char const*, unsigned long, vbaurfs::RequestCredentials const&, std::shared_ptr<void>)::{lambda()#1}&&, vbaurfs::RemoteFilesystem::request(vbaurfs::Opcode, std::vector<unsigned char, std::allocator<unsigned char> >, unsigned char const*, unsigned long, vbaurfs::RequestCredentials const&, std::shared_ptr<void>)::{lambda(vbaurfs::RawByteBuffer const&)#1}&&) [clone .isra.0] ()
+#5  0x000000000045f411 in vbaurfs::RemoteFilesystem::append_write_rpc(unsigned long, char const*, unsigned long, long, unsigned long, unsigned long, unsigned int, vbaurfs::RequestCredentials const&, std::shared_ptr<vbaurfs::RawByteBuffer>) ()
+#6  0x000000000045f76d in vbaurfs::RemoteFilesystem::append_write_fh_payload(vbaurfs::RemoteHandle*, unsigned long, char const*, unsigned long, long, vbaurfs::RequestCredentials const&, std::shared_ptr<vbaurfs::RawByteBuffer>) ()
+#7  0x00000000004b6de7 in vbaurfs::RemoteFilesystem::deliver_staged_buffered_append_locked(vbaurfs::RemoteHandle*, std::unique_lock<std::mutex>*, std::__exception_ptr::exception_ptr*) [clone .constprop.0] ()
+#8  0x00000000004898b2 in std::thread::_State_impl<std::thread::_Invoker<std::tuple<vbaurfs::RemoteFilesystem::start_buffered_append_worker_locked(vbaurfs::RemoteHandle*)::{lambda()#1}> > >::_M_run() ()
+#9  0x00007fc6be0dbae4 in execute_native_thread_routine () from /lib64/libstdc++.so.6
+#10 0x00007fc6bdc8b529 in start_thread () from /lib64/libc.so.6
+#11 0x00007fc6bdd10710 in clone3 () from /lib64/libc.so.6
+
+Thread 14 (Thread 0x7fc6a2ffd640 (LWP 2327811) "fuse.read"):
+#0  0x00007fc6bdc8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fc6bdc8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000004c8150 in std::condition_variable::wait(std::unique_lock<std::mutex>&) ()
+#3  0x00000000004663cc in vbaurfs::RemoteFilesystem::flush_pending_writes_and_invalidate_attr_locked(vbaurfs::RemoteHandle*, std::unique_lock<std::mutex>*) ()
+#4  0x0000000000466df6 in vbaurfs::RemoteFilesystem::settle_deferred_writes() ()
+#5  0x000000000046a128 in vbaurfs::fuse_getattr_cb(fuse_req_ctx_t const*, char const*, stat*, fuse_timeouts_s*) ()
+#6  0x00000000004a0b48 in verify_path_identity(fuse_req_ctx_t const*, char const*, unsigned long, unsigned long, stat*, fuse_timeouts_s*) ()
+#7  0x00000000004a9650 in resolve_shared_node_path(fuse_req_ctx_t const*, unsigned long, char**, unsigned long*, stat*, fuse_timeouts_s*, bool*, int) ()
+#8  0x00000000004a9f27 in fuse_lib_getattr(fuse_req_t*, fuse_in_header*) [clone .lto_priv.0] ()
+#9  0x00000000004abb3a in ofats::any_detail::handler_traits<void>::large_handler<SyncWorker>::call(ofats::any_detail::storage const&) ()
+#10 0x00000000004a70c3 in ThreadPool::start_routine(void*) ()
+#11 0x00007fc6bdc8b529 in start_thread () from /lib64/libc.so.6
+#12 0x00007fc6bdd10710 in clone3 () from /lib64/libc.so.6
+
+Thread 13 (Thread 0x7fc6a37fe640 (LWP 2327810) "fuse.read"):
+#0  0x00007fc6bdc8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fc6bdc8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000004c8150 in std::condition_variable::wait(std::unique_lock<std::mutex>&) ()
+#3  0x00000000004663cc in vbaurfs::RemoteFilesystem::flush_pending_writes_and_invalidate_attr_locked(vbaurfs::RemoteHandle*, std::unique_lock<std::mutex>*) ()
+#4  0x0000000000466df6 in vbaurfs::RemoteFilesystem::settle_deferred_writes() ()
+#5  0x0000000000471335 in vbaurfs::fuse_open_cb(fuse_req_ctx_t const*, char const*, fuse_file_info_t*) ()
+#6  0x00000000004aacb6 in fuse_lib_open(fuse_req_t*, fuse_in_header*) [clone .lto_priv.0] ()
+#7  0x00000000004abb3a in ofats::any_detail::handler_traits<void>::large_handler<SyncWorker>::call(ofats::any_detail::storage const&) ()
+#8  0x00000000004a70c3 in ThreadPool::start_routine(void*) ()
+#9  0x00007fc6bdc8b529 in start_thread () from /lib64/libc.so.6
+#10 0x00007fc6bdd10710 in clone3 () from /lib64/libc.so.6
+
+Thread 12 (Thread 0x7fc6a3fff640 (LWP 2327809) "fuse.read"):
+#0  0x00007fc6bdc8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fc6bdc8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000004c8150 in std::condition_variable::wait(std::unique_lock<std::mutex>&) ()
+#3  0x00000000004b6bb4 in vbaurfs::RemoteFilesystem::WriterHandleScope::WriterHandleScope(vbaurfs::RemoteHandle*, std::unique_lock<std::mutex>*) [clone .constprop.0] ()
+#4  0x000000000047f9cf in vbaurfs::fuse_write_cb(fuse_req_ctx_t const*, fuse_file_info_t const*, char const*, unsigned long, long) ()
+#5  0x00000000004a14c7 in fuse_lib_write(fuse_req_t*, fuse_in_header*) [clone .lto_priv.0] ()
+#6  0x00000000004abb3a in ofats::any_detail::handler_traits<void>::large_handler<SyncWorker>::call(ofats::any_detail::storage const&) ()
+#7  0x00000000004a70c3 in ThreadPool::start_routine(void*) ()
+#8  0x00007fc6bdc8b529 in start_thread () from /lib64/libc.so.6
+#9  0x00007fc6bdd10710 in clone3 () from /lib64/libc.so.6
+
+Thread 11 (Thread 0x7fc6b4ff9640 (LWP 2327808) "fuse.read"):
+#0  0x00007fc6bdc8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fc6bdc8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000004c8150 in std::condition_variable::wait(std::unique_lock<std::mutex>&) ()
+#3  0x00000000004663cc in vbaurfs::RemoteFilesystem::flush_pending_writes_and_invalidate_attr_locked(vbaurfs::RemoteHandle*, std::unique_lock<std::mutex>*) ()
+#4  0x0000000000466df6 in vbaurfs::RemoteFilesystem::settle_deferred_writes() ()
+#5  0x0000000000471335 in vbaurfs::fuse_open_cb(fuse_req_ctx_t const*, char const*, fuse_file_info_t*) ()
+#6  0x00000000004aacb6 in fuse_lib_open(fuse_req_t*, fuse_in_header*) [clone .lto_priv.0] ()
+#7  0x00000000004abb3a in ofats::any_detail::handler_traits<void>::large_handler<SyncWorker>::call(ofats::any_detail::storage const&) ()
+#8  0x00000000004a70c3 in ThreadPool::start_routine(void*) ()
+#9  0x00007fc6bdc8b529 in start_thread () from /lib64/libc.so.6
+#10 0x00007fc6bdd10710 in clone3 () from /lib64/libc.so.6
+
+Thread 10 (Thread 0x7fc6b57fa640 (LWP 2327807) "fuse.read"):
+#0  0x00007fc6bdc8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fc6bdc8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000004c8150 in std::condition_variable::wait(std::unique_lock<std::mutex>&) ()
+#3  0x00000000004663cc in vbaurfs::RemoteFilesystem::flush_pending_writes_and_invalidate_attr_locked(vbaurfs::RemoteHandle*, std::unique_lock<std::mutex>*) ()
+#4  0x0000000000466df6 in vbaurfs::RemoteFilesystem::settle_deferred_writes() ()
+#5  0x0000000000471335 in vbaurfs::fuse_open_cb(fuse_req_ctx_t const*, char const*, fuse_file_info_t*) ()
+#6  0x00000000004aacb6 in fuse_lib_open(fuse_req_t*, fuse_in_header*) [clone .lto_priv.0] ()
+#7  0x00000000004abb3a in ofats::any_detail::handler_traits<void>::large_handler<SyncWorker>::call(ofats::any_detail::storage const&) ()
+#8  0x00000000004a70c3 in ThreadPool::start_routine(void*) ()
+#9  0x00007fc6bdc8b529 in start_thread () from /lib64/libc.so.6
+#10 0x00007fc6bdd10710 in clone3 () from /lib64/libc.so.6
+
+Thread 9 (Thread 0x7fc6b5ffb640 (LWP 2327806) "fuse.read"):
+#0  0x00007fc6bdc8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fc6bdc8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000004c8150 in std::condition_variable::wait(std::unique_lock<std::mutex>&) ()
+#3  0x00000000004663cc in vbaurfs::RemoteFilesystem::flush_pending_writes_and_invalidate_attr_locked(vbaurfs::RemoteHandle*, std::unique_lock<std::mutex>*) ()
+#4  0x0000000000466df6 in vbaurfs::RemoteFilesystem::settle_deferred_writes() ()
+#5  0x0000000000471335 in vbaurfs::fuse_open_cb(fuse_req_ctx_t const*, char const*, fuse_file_info_t*) ()
+#6  0x00000000004aacb6 in fuse_lib_open(fuse_req_t*, fuse_in_header*) [clone .lto_priv.0] ()
+#7  0x00000000004abb3a in ofats::any_detail::handler_traits<void>::large_handler<SyncWorker>::call(ofats::any_detail::storage const&) ()
+#8  0x00000000004a70c3 in ThreadPool::start_routine(void*) ()
+#9  0x00007fc6bdc8b529 in start_thread () from /lib64/libc.so.6
+#10 0x00007fc6bdd10710 in clone3 () from /lib64/libc.so.6
+
+Thread 8 (Thread 0x7fc6b67fc640 (LWP 2327805) "fuse.read"):
+#0  0x00007fc6bdc8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fc6bdc8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000004c8150 in std::condition_variable::wait(std::unique_lock<std::mutex>&) ()
+#3  0x00000000004663cc in vbaurfs::RemoteFilesystem::flush_pending_writes_and_invalidate_attr_locked(vbaurfs::RemoteHandle*, std::unique_lock<std::mutex>*) ()
+#4  0x0000000000466df6 in vbaurfs::RemoteFilesystem::settle_deferred_writes() ()
+#5  0x0000000000471335 in vbaurfs::fuse_open_cb(fuse_req_ctx_t const*, char const*, fuse_file_info_t*) ()
+#6  0x00000000004aacb6 in fuse_lib_open(fuse_req_t*, fuse_in_header*) [clone .lto_priv.0] ()
+#7  0x00000000004abb3a in ofats::any_detail::handler_traits<void>::large_handler<SyncWorker>::call(ofats::any_detail::storage const&) ()
+#8  0x00000000004a70c3 in ThreadPool::start_routine(void*) ()
+#9  0x00007fc6bdc8b529 in start_thread () from /lib64/libc.so.6
+#10 0x00007fc6bdd10710 in clone3 () from /lib64/libc.so.6
+
+Thread 7 (Thread 0x7fc6b6ffd640 (LWP 2327804) "fuse.read"):
+#0  0x00007fc6bdc8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fc6bdc8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000004c8150 in std::condition_variable::wait(std::unique_lock<std::mutex>&) ()
+#3  0x00000000004663cc in vbaurfs::RemoteFilesystem::flush_pending_writes_and_invalidate_attr_locked(vbaurfs::RemoteHandle*, std::unique_lock<std::mutex>*) ()
+#4  0x0000000000466df6 in vbaurfs::RemoteFilesystem::settle_deferred_writes() ()
+#5  0x0000000000476945 in vbaurfs::fuse_read_cb(fuse_req_ctx_t const*, fuse_file_info_t const*, char*, unsigned long, long) ()
+#6  0x00000000004a12f2 in fuse_lib_read(fuse_req_t*, fuse_in_header*) [clone .lto_priv.0] ()
+#7  0x00000000004abb3a in ofats::any_detail::handler_traits<void>::large_handler<SyncWorker>::call(ofats::any_detail::storage const&) ()
+#8  0x00000000004a70c3 in ThreadPool::start_routine(void*) ()
+#9  0x00007fc6bdc8b529 in start_thread () from /lib64/libc.so.6
+#10 0x00007fc6bdd10710 in clone3 () from /lib64/libc.so.6
+
+Thread 6 (Thread 0x7fc6b77fe640 (LWP 2327803) "fuse.maint"):
+#0  0x00007fc6bdcd5ae5 in clock_nanosleep@GLIBC_2.2.5 () from /lib64/libc.so.6
+#1  0x00007fc6bdcda597 in nanosleep () from /lib64/libc.so.6
+#2  0x00007fc6bdcda4ce in sleep () from /lib64/libc.so.6
+#3  0x00000000004ac09b in _thread_loop(void*) [clone .lto_priv.0] ()
+#4  0x00007fc6bdc8b529 in start_thread () from /lib64/libc.so.6
+#5  0x00007fc6bdd10710 in clone3 () from /lib64/libc.so.6
+
+Thread 5 (Thread 0x7fc6b7fff640 (LWP 2327800) "vbaurfs-client"):
+#0  0x00007fc6bdc8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fc6bdc8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000004c8150 in std::condition_variable::wait(std::unique_lock<std::mutex>&) ()
+#3  0x0000000000433721 in vbaurfs::ClientConnection::sender_loop() ()
+#4  0x00007fc6be0dbae4 in execute_native_thread_routine () from /lib64/libstdc++.so.6
+#5  0x00007fc6bdc8b529 in start_thread () from /lib64/libc.so.6
+#6  0x00007fc6bdd10710 in clone3 () from /lib64/libc.so.6
+
+Thread 4 (Thread 0x7fc6bcbfd640 (LWP 2327798) "vbaurfs-client"):
+#0  0x00007fc6bdd1113e in recv () from /lib64/libc.so.6
+#1  0x0000000000433fb0 in vbaurfs::ClientConnection::reader_loop() ()
+#2  0x00007fc6be0dbae4 in execute_native_thread_routine () from /lib64/libstdc++.so.6
+#3  0x00007fc6bdc8b529 in start_thread () from /lib64/libc.so.6
+#4  0x00007fc6bdd10710 in clone3 () from /lib64/libc.so.6
+
+Thread 3 (Thread 0x7fc6bd3fe640 (LWP 2327796) "vbaurfs-client"):
+#0  0x00007fc6bdc8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fc6bdc8aaf2 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libc.so.6
+#2  0x00000000004c8150 in std::condition_variable::wait(std::unique_lock<std::mutex>&) ()
+#3  0x0000000000433721 in vbaurfs::ClientConnection::sender_loop() ()
+#4  0x00007fc6be0dbae4 in execute_native_thread_routine () from /lib64/libstdc++.so.6
+#5  0x00007fc6bdc8b529 in start_thread () from /lib64/libc.so.6
+#6  0x00007fc6bdd10710 in clone3 () from /lib64/libc.so.6
+
+Thread 2 (Thread 0x7fc6bdbff640 (LWP 2327795) "vbaurfs-client"):
+#0  0x00007fc6bdd1113e in recv () from /lib64/libc.so.6
+#1  0x0000000000433fb0 in vbaurfs::ClientConnection::reader_loop() ()
+#2  0x00007fc6be0dbae4 in execute_native_thread_routine () from /lib64/libstdc++.so.6
+#3  0x00007fc6bdc8b529 in start_thread () from /lib64/libc.so.6
+#4  0x00007fc6bdd10710 in clone3 () from /lib64/libc.so.6
+
+Thread 1 (Thread 0x7fc6be2e8080 (LWP 2327788) "vbaurfs-client"):
+#0  0x00007fc6bdc8850a in __futex_abstimed_wait_common () from /lib64/libc.so.6
+#1  0x00007fc6bdc93668 in __new_sem_wait_slow64.constprop.0 () from /lib64/libc.so.6
+#2  0x000000000042748d in main ()
+[Inferior 1 (process 2327788) detached]

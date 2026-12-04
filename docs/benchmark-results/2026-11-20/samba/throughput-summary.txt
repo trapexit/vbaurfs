@@ -1,0 +1,26 @@
+Samba smbclient sequential 1 GiB receipts
+MiB/s = bytes / 1048576 / Python monotonic elapsed seconds.
+Measured repetitions exclude one PUT and one GET warmup per arm.
+
+Measured transfers:
+arm       operation  rep  bytes       seconds      MiB/s      rc  hash
+signed    put         1  1073741824  1.165845164     878.333   0   True
+signed    put         2  1073741824  1.174888452     871.572   0   True
+signed    put         3  1073741824  1.154970475     886.603   0   True
+signed    get         1  1073741824  1.529684403     669.419   0   True
+signed    get         2  1073741824  1.499967833     682.681   0   True
+signed    get         3  1073741824  1.594130919     642.356   0   True
+encrypted put         1  1073741824  1.553294530     659.244   0   True
+encrypted put         2  1073741824  1.569126191     652.593   0   True
+encrypted put         3  1073741824  1.288011754     795.024   0   True
+encrypted get         1  1073741824  1.365336758     749.998   0   True
+encrypted get         2  1073741824  1.429112359     716.529   0   True
+encrypted get         3  1073741824  1.493631033     685.578   0   True
+
+Median measured throughput:
+signed    put          878.333 MiB/s
+signed    get          669.419 MiB/s
+encrypted put          659.244 MiB/s
+encrypted get          716.529 MiB/s
+
+Smoke: authenticated 4096-byte PUT and GET both returned 0 and matched SHA-256.

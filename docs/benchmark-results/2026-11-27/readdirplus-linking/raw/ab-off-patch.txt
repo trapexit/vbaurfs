@@ -1,0 +1,9 @@
+The "off" client is the gated source with one change in
+vendored/libfuse/lib/fuse.cpp, fuse_lib_readdir_plus, applied by
+harness/rdp-ab.py's companion command (see README):
+
+-                                   (fuse_mutation_epoch() == dh->fill_epoch),
++                                   false,
+
+With link_ false, link_readdirplus_window writes nodeid 0 into every record,
+which is the delivery behavior before the change.

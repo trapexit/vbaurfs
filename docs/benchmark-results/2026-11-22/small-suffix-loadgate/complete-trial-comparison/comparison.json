@@ -1,0 +1,1274 @@
+{
+  "cached_metadata_count": 9,
+  "counts": {
+    "cached_combined": {
+      "baseline_vb_above_original_baseline_reference": 16,
+      "candidate_vb_above_original_baseline_reference": 16,
+      "candidate_vb_above_strongest_external_cross_leg_cached": 16,
+      "comparisons": 17
+    },
+    "cached_metadata_unchanged": {
+      "baseline_vb_above_original_baseline_reference": 9,
+      "candidate_vb_above_original_baseline_reference": 9,
+      "candidate_vb_above_strongest_external_cross_leg_cached": 9,
+      "comparisons": 9
+    },
+    "fio": {
+      "baseline_vb_above_original_baseline_reference": 7,
+      "candidate_vb_above_original_baseline_reference": 7,
+      "candidate_vb_above_strongest_external_cross_leg_cached": 7,
+      "comparisons": 8
+    }
+  },
+  "derivation_only": true,
+  "fio_workload_count": 8,
+  "legs": [
+    {
+      "label": "baseline-full",
+      "layout": "captured-native",
+      "path": "/v/campus/vi/appl/msml/workspace/data/musumeci/dev/vbaurfs/docs/benchmark-results/2026-11-22/small-suffix-loadgate/baseline-full/artifacts/artifacts/baseline-full",
+      "provenance": {
+        "client_source_sha256": "f0710bd7691e6971d70955dee1002d4ee4e7689917a2a5bbb5d5e744f4927999",
+        "connection_pool_source_sha256": "f5ccb4c51bbc7dfe01b3b3dae195dfdcfa98fc67407768a4ce031e96e5a84a9c",
+        "initial_adapter_exit_status": 1,
+        "layout": "captured-native",
+        "metrics_source_sha256": "9724d7be6c3055e0334579d80ea7326cafec3a5f3892a898a9de6803b1e1f2ab",
+        "original_adapter_all_green": false,
+        "original_harness_exit_status": 0,
+        "runtime_client_sha256": "6ae3b817a772550970778b1e1840365e35ad3fedb8849182cfd68753f3585f2d",
+        "runtime_server_sha256": "a6c76d127a30764c054a9cb1de8018dabdfd6fd419ebe85a7a7f63ad204dead0",
+        "source_archive_sha256": "072e5b70c558392b3b49cd109b20cecd8fe5d95a533be4bf2928b03d8cdfc486",
+        "workloads_rerun": 0
+      },
+      "receipt_counts": {
+        "fio": 205,
+        "fio_job_rows": 370,
+        "metadata": 40,
+        "selected_fio": 200,
+        "selected_metadata": 35,
+        "trial_order_rows": 240,
+        "warmup_fio": 5,
+        "warmup_metadata": 5
+      },
+      "root": "/v/campus/vi/appl/msml/workspace/data/musumeci/dev/vbaurfs/docs/benchmark-results/2026-11-22/small-suffix-loadgate/baseline-full",
+      "runtime_path": "/v/campus/vi/appl/msml/workspace/data/musumeci/dev/vbaurfs/docs/benchmark-results/2026-11-22/small-suffix-loadgate/baseline-full/artifacts/run/baseline-full"
+    },
+    {
+      "label": "loadgate-controlled-full",
+      "layout": "captured-native",
+      "path": "/v/campus/vi/appl/msml/workspace/data/musumeci/dev/vbaurfs/docs/benchmark-results/2026-11-22/small-suffix-loadgate/full-matrix/artifacts/artifacts/loadgate-controlled-full",
+      "provenance": {
+        "client_source_sha256": "f0710bd7691e6971d70955dee1002d4ee4e7689917a2a5bbb5d5e744f4927999",
+        "connection_pool_source_sha256": "7e573ec0c21198970870548c3a946beaa72275173d9cdbb0985b630c286e7754",
+        "initial_adapter_exit_status": 0,
+        "layout": "captured-native",
+        "metrics_source_sha256": "9724d7be6c3055e0334579d80ea7326cafec3a5f3892a898a9de6803b1e1f2ab",
+        "original_adapter_all_green": true,
+        "original_harness_exit_status": 0,
+        "runtime_client_sha256": "d08c2b3682d47c891d9b0b80fb03c245e4dda1922de0faa568d7b4e7b048376a",
+        "runtime_server_sha256": "a6c76d127a30764c054a9cb1de8018dabdfd6fd419ebe85a7a7f63ad204dead0",
+        "source_archive_sha256": "5c573c32040bb5fca16ecc78b1ef4a8b127e8b63c47e9d09fc4802ec38969dc1",
+        "workloads_rerun": 0
+      },
+      "receipt_counts": {
+        "fio": 205,
+        "fio_job_rows": 370,
+        "metadata": 40,
+        "selected_fio": 200,
+        "selected_metadata": 35,
+        "trial_order_rows": 240,
+        "warmup_fio": 5,
+        "warmup_metadata": 5
+      },
+      "root": "/v/campus/vi/appl/msml/workspace/data/musumeci/dev/vbaurfs/docs/benchmark-results/2026-11-22/small-suffix-loadgate/full-matrix",
+      "runtime_path": "/v/campus/vi/appl/msml/workspace/data/musumeci/dev/vbaurfs/docs/benchmark-results/2026-11-22/small-suffix-loadgate/full-matrix/artifacts/run/loadgate-controlled-full"
+    }
+  ],
+  "limits": [
+    "The baseline and candidate arms are chronological full legs, not fresh paired A/B runs.",
+    "These descriptive observations do not establish a universal ranking.",
+    "No source-causal attribution is inferred from either the original or derived metric.",
+    "The complete-trial versus internal-bandwidth difference is not attributed solely to fsync."
+  ],
+  "metric": {
+    "direction_source": "compare-loadgate-controlled.py FIO_SHAPES",
+    "formula": "sum(job[direction].io_bytes) * 1e9 / (end_epoch_ns-start_epoch_ns) / 1048576",
+    "interval": "Whole FIO process wrapper interval, including setup/open/close/fsync and other wrapper work.",
+    "metric_gap_attribution": "The difference from FIO internal bandwidth is not attributed solely to fsync.",
+    "name": "complete-trial throughput",
+    "not_fio_internal_bw": true
+  },
+  "performance_study": false,
+  "primary": [
+    {
+      "baseline_vb": {
+        "max": 830.7981394239969,
+        "median": 808.6388090612738,
+        "min": 789.4042872519859,
+        "values": [
+          830.7981394239969,
+          808.9618787735153,
+          789.4042872519859,
+          808.6388090612738,
+          792.1456904390147
+        ]
+      },
+      "baseline_vb_over_original_baseline_reference": 1.4714836043083954,
+      "cached_sshfs_external": {
+        "ssh373": {
+          "baseline": {
+            "max": 523.8983919380131,
+            "median": 517.0366648446931,
+            "min": 465.9256947057499,
+            "values": [
+              465.9256947057499,
+              502.94911297393196,
+              517.0366648446931,
+              523.8983919380131,
+              521.6780649074177
+            ]
+          },
+          "candidate": {
+            "max": 539.4393771651073,
+            "median": 509.03343825767683,
+            "min": 477.7537828117624,
+            "values": [
+              539.4393771651073,
+              479.6656609302684,
+              513.0085938768799,
+              509.03343825767683,
+              477.7537828117624
+            ]
+          }
+        },
+        "ssh377": {
+          "baseline": {
+            "max": 507.1721034755071,
+            "median": 502.0442128643488,
+            "min": 483.9309753200784,
+            "values": [
+              483.9309753200784,
+              507.1721034755071,
+              502.0442128643488,
+              500.80811527233027,
+              505.8650367811109
+            ]
+          },
+          "candidate": {
+            "max": 573.2864950652904,
+            "median": 529.3575970980809,
+            "min": 509.88662497611875,
+            "values": [
+              509.88662497611875,
+              539.4842287688963,
+              529.3575970980809,
+              528.8867734290247,
+              573.2864950652904
+            ]
+          }
+        },
+        "ssh377x4": {
+          "baseline": {
+            "max": 576.8777896114905,
+            "median": 549.5398023420981,
+            "min": 520.9736613920353,
+            "values": [
+              540.6988626418697,
+              557.6064664450068,
+              576.8777896114905,
+              549.5398023420981,
+              520.9736613920353
+            ]
+          },
+          "candidate": {
+            "max": 571.4689342921565,
+            "median": 545.2088469714911,
+            "min": 508.26320154668525,
+            "values": [
+              571.4689342921565,
+              545.2088469714911,
+              527.2214612903691,
+              557.2305723052673,
+              508.26320154668525
+            ]
+          }
+        }
+      },
+      "candidate_over_original_baseline_reference": 1.4693081277091777,
+      "candidate_over_strongest_external_cross_leg_cached": 1.4693081277091777,
+      "candidate_vb": {
+        "max": 820.6754927967695,
+        "median": 807.4432980809398,
+        "min": 777.4827746944967,
+        "values": [
+          807.4432980809398,
+          777.4827746944967,
+          785.5122555894438,
+          810.5618626558357,
+          820.6754927967695
+        ]
+      },
+      "original_baseline_leg_reference": {
+        "arm": "ssh377x4",
+        "external": {
+          "max": 576.8777896114905,
+          "median": 549.5398023420981,
+          "min": 520.9736613920353,
+          "values": [
+            540.6988626418697,
+            557.6064664450068,
+            576.8777896114905,
+            549.5398023420981,
+            520.9736613920353
+          ]
+        },
+        "internal_metric_median_mib_s": 731.9513931274414,
+        "label": "baseline-full"
+      },
+      "strongest_external_cross_leg_cached": {
+        "arm": "ssh377x4",
+        "external": {
+          "max": 576.8777896114905,
+          "median": 549.5398023420981,
+          "min": 520.9736613920353,
+          "values": [
+            540.6988626418697,
+            557.6064664450068,
+            576.8777896114905,
+            549.5398023420981,
+            520.9736613920353
+          ]
+        },
+        "label": "baseline-full",
+        "median": 549.5398023420981
+      },
+      "unit": "MiB/s complete-trial",
+      "workload": "write-buffered-1m"
+    },
+    {
+      "baseline_vb": {
+        "max": 627.4015085145677,
+        "median": 621.192677322483,
+        "min": 612.9538302003045,
+        "values": [
+          621.192677322483,
+          612.9538302003045,
+          621.8793525500616,
+          615.9822732958256,
+          627.4015085145677
+        ]
+      },
+      "baseline_vb_over_original_baseline_reference": 1.1255678777845144,
+      "cached_sshfs_external": {
+        "ssh373": {
+          "baseline": {
+            "max": 571.524649442324,
+            "median": 551.8926842023897,
+            "min": 536.9806574037456,
+            "values": [
+              571.524649442324,
+              536.9806574037456,
+              566.9714641584429,
+              551.8926842023897,
+              543.2501533836171
+            ]
+          },
+          "candidate": {
+            "max": 560.894314982683,
+            "median": 518.2083994870657,
+            "min": 510.88191143625386,
+            "values": [
+              560.894314982683,
+              522.3020183270734,
+              518.2083994870657,
+              510.88191143625386,
+              513.8422999941639
+            ]
+          }
+        },
+        "ssh377": {
+          "baseline": {
+            "max": 562.1858469355628,
+            "median": 528.0748039041466,
+            "min": 526.8122737583726,
+            "values": [
+              527.1155186211512,
+              526.8122737583726,
+              562.1858469355628,
+              528.0748039041466,
+              544.8081711395714
+            ]
+          },
+          "candidate": {
+            "max": 563.8270806842276,
+            "median": 536.7550566614743,
+            "min": 511.40023121518146,
+            "values": [
+              521.5339254360279,
+              536.7550566614743,
+              563.8270806842276,
+              511.40023121518146,
+              544.6957513899481
+            ]
+          }
+        },
+        "ssh377x4": {
+          "baseline": {
+            "max": 565.2738874796663,
+            "median": 534.2224794552153,
+            "min": 506.38102761924983,
+            "values": [
+              534.2224794552153,
+              557.1186022406993,
+              565.2738874796663,
+              518.3759004613988,
+              506.38102761924983
+            ]
+          },
+          "candidate": {
+            "max": 555.9376669386585,
+            "median": 526.7777065921388,
+            "min": 506.60759554818753,
+            "values": [
+              524.4059639217434,
+              506.60759554818753,
+              555.9376669386585,
+              530.9035843661791,
+              526.7777065921388
+            ]
+          }
+        }
+      },
+      "candidate_over_original_baseline_reference": 1.1164579818832365,
+      "candidate_over_strongest_external_cross_leg_cached": 1.1164579818832365,
+      "candidate_vb": {
+        "max": 628.3689548570486,
+        "median": 616.1649924207223,
+        "min": 612.0330283623756,
+        "values": [
+          614.2243376745563,
+          625.8311430251747,
+          616.1649924207223,
+          628.3689548570486,
+          612.0330283623756
+        ]
+      },
+      "original_baseline_leg_reference": {
+        "arm": "ssh373",
+        "external": {
+          "max": 571.524649442324,
+          "median": 551.8926842023897,
+          "min": 536.9806574037456,
+          "values": [
+            571.524649442324,
+            536.9806574037456,
+            566.9714641584429,
+            551.8926842023897,
+            543.2501533836171
+          ]
+        },
+        "internal_metric_median_mib_s": 719.1011228561401,
+        "label": "baseline-full"
+      },
+      "strongest_external_cross_leg_cached": {
+        "arm": "ssh373",
+        "external": {
+          "max": 571.524649442324,
+          "median": 551.8926842023897,
+          "min": 536.9806574037456,
+          "values": [
+            571.524649442324,
+            536.9806574037456,
+            566.9714641584429,
+            551.8926842023897,
+            543.2501533836171
+          ]
+        },
+        "label": "baseline-full",
+        "median": 551.8926842023897
+      },
+      "unit": "MiB/s complete-trial",
+      "workload": "read-buffered-1m"
+    },
+    {
+      "baseline_vb": {
+        "max": 1069.0752866056687,
+        "median": 940.8224459331701,
+        "min": 906.8940014466491,
+        "values": [
+          1069.0752866056687,
+          940.8224459331701,
+          906.8940014466491,
+          948.125951905088,
+          917.3704892749143
+        ]
+      },
+      "baseline_vb_over_original_baseline_reference": 2.60030220668623,
+      "cached_sshfs_external": {
+        "ssh373": {
+          "baseline": {
+            "max": 370.29359250919566,
+            "median": 359.6491851685768,
+            "min": 325.92225025193005,
+            "values": [
+              337.1714714923644,
+              370.29359250919566,
+              366.46173887646836,
+              359.6491851685768,
+              325.92225025193005
+            ]
+          },
+          "candidate": {
+            "max": 375.9717889509415,
+            "median": 360.1217003996028,
+            "min": 350.35901489267695,
+            "values": [
+              360.1217003996028,
+              375.9717889509415,
+              365.72746026233995,
+              350.35901489267695,
+              355.18294077868404
+            ]
+          }
+        },
+        "ssh377": {
+          "baseline": {
+            "max": 376.4465038246169,
+            "median": 357.0440808206913,
+            "min": 338.5153975632731,
+            "values": [
+              338.5153975632731,
+              354.43956339264406,
+              363.96904627307515,
+              376.4465038246169,
+              357.0440808206913
+            ]
+          },
+          "candidate": {
+            "max": 376.06588016839765,
+            "median": 360.98966051510695,
+            "min": 303.18749716121647,
+            "values": [
+              370.4256736318842,
+              353.2650591833363,
+              376.06588016839765,
+              303.18749716121647,
+              360.98966051510695
+            ]
+          }
+        },
+        "ssh377x4": {
+          "baseline": {
+            "max": 387.61596223275984,
+            "median": 361.81273219474525,
+            "min": 346.7987281777766,
+            "values": [
+              387.61596223275984,
+              381.55747802380023,
+              361.81273219474525,
+              346.7987281777766,
+              355.99466124957934
+            ]
+          },
+          "candidate": {
+            "max": 380.68597568862555,
+            "median": 369.44404021670266,
+            "min": 354.02697812767207,
+            "values": [
+              376.0027882369261,
+              369.44404021670266,
+              368.8665406548441,
+              354.02697812767207,
+              380.68597568862555
+            ]
+          }
+        }
+      },
+      "candidate_over_original_baseline_reference": 2.5438990873194185,
+      "candidate_over_strongest_external_cross_leg_cached": 2.491351812498789,
+      "candidate_vb": {
+        "max": 931.0362954357481,
+        "median": 920.4150792107577,
+        "min": 909.558646637223,
+        "values": [
+          919.4781510732862,
+          920.4150792107577,
+          931.0362954357481,
+          909.558646637223,
+          928.9786816538749
+        ]
+      },
+      "original_baseline_leg_reference": {
+        "arm": "ssh377x4",
+        "external": {
+          "max": 387.61596223275984,
+          "median": 361.81273219474525,
+          "min": 346.7987281777766,
+          "values": [
+            387.61596223275984,
+            381.55747802380023,
+            361.81273219474525,
+            346.7987281777766,
+            355.99466124957934
+          ]
+        },
+        "internal_metric_median_mib_s": 421.83316135406494,
+        "label": "baseline-full"
+      },
+      "strongest_external_cross_leg_cached": {
+        "arm": "ssh377x4",
+        "external": {
+          "max": 380.68597568862555,
+          "median": 369.44404021670266,
+          "min": 354.02697812767207,
+          "values": [
+            376.0027882369261,
+            369.44404021670266,
+            368.8665406548441,
+            354.02697812767207,
+            380.68597568862555
+          ]
+        },
+        "label": "loadgate-controlled-full",
+        "median": 369.44404021670266
+      },
+      "unit": "MiB/s complete-trial",
+      "workload": "read-direct-1m"
+    },
+    {
+      "baseline_vb": {
+        "max": 606.6109906461722,
+        "median": 576.5105719590998,
+        "min": 557.6381072852773,
+        "values": [
+          606.6109906461722,
+          557.6381072852773,
+          591.4495311474157,
+          576.5105719590998,
+          559.7159008897718
+        ]
+      },
+      "baseline_vb_over_original_baseline_reference": 1.3480629138375437,
+      "cached_sshfs_external": {
+        "ssh373": {
+          "baseline": {
+            "max": 443.3741596214087,
+            "median": 427.65850617308473,
+            "min": 400.5959620747775,
+            "values": [
+              400.5959620747775,
+              431.5720723649734,
+              443.3741596214087,
+              427.65850617308473,
+              419.66638980173855
+            ]
+          },
+          "candidate": {
+            "max": 426.19875051695226,
+            "median": 400.2012156997528,
+            "min": 388.3454913403417,
+            "values": [
+              400.2012156997528,
+              398.5488700198236,
+              426.19875051695226,
+              388.3454913403417,
+              413.1756676774037
+            ]
+          }
+        },
+        "ssh377": {
+          "baseline": {
+            "max": 416.0893115943095,
+            "median": 410.7158762642312,
+            "min": 379.65944534405236,
+            "values": [
+              393.6658249191742,
+              410.7158762642312,
+              416.0893115943095,
+              379.65944534405236,
+              412.8716772494138
+            ]
+          },
+          "candidate": {
+            "max": 451.50500843482786,
+            "median": 436.60845661734896,
+            "min": 416.96329084993715,
+            "values": [
+              436.60845661734896,
+              416.96329084993715,
+              451.50500843482786,
+              447.30964482739677,
+              422.29735581347967
+            ]
+          }
+        },
+        "ssh377x4": {
+          "baseline": {
+            "max": 469.50506208712017,
+            "median": 430.27504426273833,
+            "min": 412.67017465169795,
+            "values": [
+              412.67017465169795,
+              415.18301482588623,
+              469.50506208712017,
+              436.44370282884813,
+              430.27504426273833
+            ]
+          },
+          "candidate": {
+            "max": 480.4863875862618,
+            "median": 463.7632630207463,
+            "min": 435.8614516579492,
+            "values": [
+              480.4863875862618,
+              443.4334323854495,
+              469.69305946611087,
+              463.7632630207463,
+              435.8614516579492
+            ]
+          }
+        }
+      },
+      "candidate_over_original_baseline_reference": 1.3582793023223227,
+      "candidate_over_strongest_external_cross_leg_cached": 1.2525349541776853,
+      "candidate_vb": {
+        "max": 597.4991689787254,
+        "median": 580.8796973969843,
+        "min": 551.0460828516814,
+        "values": [
+          580.8796973969843,
+          597.4991689787254,
+          551.0460828516814,
+          565.2777180198694,
+          586.564313301961
+        ]
+      },
+      "original_baseline_leg_reference": {
+        "arm": "ssh373",
+        "external": {
+          "max": 443.3741596214087,
+          "median": 427.65850617308473,
+          "min": 400.5959620747775,
+          "values": [
+            400.5959620747775,
+            431.5720723649734,
+            443.3741596214087,
+            427.65850617308473,
+            419.66638980173855
+          ]
+        },
+        "internal_metric_median_mib_s": 723.1638412475586,
+        "label": "baseline-full"
+      },
+      "strongest_external_cross_leg_cached": {
+        "arm": "ssh377x4",
+        "external": {
+          "max": 480.4863875862618,
+          "median": 463.7632630207463,
+          "min": 435.8614516579492,
+          "values": [
+            480.4863875862618,
+            443.4334323854495,
+            469.69305946611087,
+            463.7632630207463,
+            435.8614516579492
+          ]
+        },
+        "label": "loadgate-controlled-full",
+        "median": 463.7632630207463
+      },
+      "unit": "MiB/s complete-trial",
+      "workload": "write-fsync-1m"
+    },
+    {
+      "baseline_vb": {
+        "max": 19.813467503157543,
+        "median": 18.84362168215722,
+        "min": 18.45668136701432,
+        "values": [
+          18.84362168215722,
+          19.813467503157543,
+          18.45668136701432,
+          18.766009252467665,
+          19.413836987335863
+        ]
+      },
+      "baseline_vb_over_original_baseline_reference": 1.481112215139777,
+      "cached_sshfs_external": {
+        "ssh373": {
+          "baseline": {
+            "max": 15.66944546697145,
+            "median": 12.722615808268714,
+            "min": 12.38540178905121,
+            "values": [
+              15.66944546697145,
+              12.618031163140401,
+              12.38540178905121,
+              12.722615808268714,
+              13.046874346560346
+            ]
+          },
+          "candidate": {
+            "max": 12.882184770441379,
+            "median": 12.15079917782204,
+            "min": 11.900855823544772,
+            "values": [
+              12.882184770441379,
+              11.900855823544772,
+              12.851876503022844,
+              12.15079917782204,
+              12.09807036488466
+            ]
+          }
+        },
+        "ssh377": {
+          "baseline": {
+            "max": 12.630200223608071,
+            "median": 12.260408747894248,
+            "min": 11.782676267935829,
+            "values": [
+              12.630200223608071,
+              12.299264746977988,
+              11.782676267935829,
+              11.974766141285816,
+              12.260408747894248
+            ]
+          },
+          "candidate": {
+            "max": 12.614075348026585,
+            "median": 12.505546760232221,
+            "min": 11.67904076271174,
+            "values": [
+              12.614075348026585,
+              12.566630793816294,
+              11.67904076271174,
+              12.444022018420862,
+              12.505546760232221
+            ]
+          }
+        },
+        "ssh377x4": {
+          "baseline": {
+            "max": 13.302605744926302,
+            "median": 12.517438229456937,
+            "min": 11.960621614569781,
+            "values": [
+              12.517438229456937,
+              12.008667346846602,
+              12.61022397433546,
+              13.302605744926302,
+              11.960621614569781
+            ]
+          },
+          "candidate": {
+            "max": 12.829413535506424,
+            "median": 12.326191789356928,
+            "min": 12.002459378207416,
+            "values": [
+              12.829413535506424,
+              12.326191789356928,
+              12.226987462631262,
+              12.002459378207416,
+              12.47426154280528
+            ]
+          }
+        }
+      },
+      "candidate_over_original_baseline_reference": 1.4532501172947678,
+      "candidate_over_strongest_external_cross_leg_cached": 1.4532501172947678,
+      "candidate_vb": {
+        "max": 18.871632718389744,
+        "median": 18.489142915662775,
+        "min": 18.242405550087117,
+        "values": [
+          18.6778922278843,
+          18.261151034964694,
+          18.489142915662775,
+          18.871632718389744,
+          18.242405550087117
+        ]
+      },
+      "original_baseline_leg_reference": {
+        "arm": "ssh373",
+        "external": {
+          "max": 15.66944546697145,
+          "median": 12.722615808268714,
+          "min": 12.38540178905121,
+          "values": [
+            15.66944546697145,
+            12.618031163140401,
+            12.38540178905121,
+            12.722615808268714,
+            13.046874346560346
+          ]
+        },
+        "internal_metric_median_mib_s": 17.659358024597168,
+        "label": "baseline-full"
+      },
+      "strongest_external_cross_leg_cached": {
+        "arm": "ssh373",
+        "external": {
+          "max": 15.66944546697145,
+          "median": 12.722615808268714,
+          "min": 12.38540178905121,
+          "values": [
+            15.66944546697145,
+            12.618031163140401,
+            12.38540178905121,
+            12.722615808268714,
+            13.046874346560346
+          ]
+        },
+        "label": "baseline-full",
+        "median": 12.722615808268714
+      },
+      "unit": "MiB/s complete-trial",
+      "workload": "randread-4k-qd1"
+    },
+    {
+      "baseline_vb": {
+        "max": 42.055104387976996,
+        "median": 38.92279922317536,
+        "min": 37.04350808459664,
+        "values": [
+          37.82319491594523,
+          42.055104387976996,
+          39.10184815069219,
+          37.04350808459664,
+          38.92279922317536
+        ]
+      },
+      "baseline_vb_over_original_baseline_reference": 1.1175827936589862,
+      "cached_sshfs_external": {
+        "ssh373": {
+          "baseline": {
+            "max": 36.72347211116443,
+            "median": 34.82766506787512,
+            "min": 34.09551647384286,
+            "values": [
+              36.72347211116443,
+              34.09551647384286,
+              34.82766506787512,
+              36.54536370500279,
+              34.68051765124796
+            ]
+          },
+          "candidate": {
+            "max": 36.17850761752336,
+            "median": 34.95928163929185,
+            "min": 34.16482680820082,
+            "values": [
+              36.160025178948736,
+              34.808056041896066,
+              34.16482680820082,
+              36.17850761752336,
+              34.95928163929185
+            ]
+          }
+        },
+        "ssh377": {
+          "baseline": {
+            "max": 37.12667206591047,
+            "median": 35.33772574562434,
+            "min": 33.45619770964382,
+            "values": [
+              33.45619770964382,
+              35.06288246681956,
+              36.2407256689456,
+              37.12667206591047,
+              35.33772574562434
+            ]
+          },
+          "candidate": {
+            "max": 36.764537751633945,
+            "median": 35.19976415612842,
+            "min": 33.3820061284928,
+            "values": [
+              35.846586279323105,
+              35.19976415612842,
+              33.3820061284928,
+              34.38801213218047,
+              36.764537751633945
+            ]
+          }
+        },
+        "ssh377x4": {
+          "baseline": {
+            "max": 37.554498330879085,
+            "median": 36.14918287526389,
+            "min": 35.000405601500304,
+            "values": [
+              37.554498330879085,
+              36.07282275906635,
+              36.14918287526389,
+              35.000405601500304,
+              36.70157940757056
+            ]
+          },
+          "candidate": {
+            "max": 36.54493061997897,
+            "median": 35.77344601588313,
+            "min": 35.23642550027166,
+            "values": [
+              35.23642550027166,
+              35.77344601588313,
+              35.612091822966946,
+              36.54493061997897,
+              36.10101603734624
+            ]
+          }
+        }
+      },
+      "candidate_over_original_baseline_reference": 1.1223682697298192,
+      "candidate_over_strongest_external_cross_leg_cached": 1.0813374763087313,
+      "candidate_vb": {
+        "max": 40.61958594212288,
+        "median": 39.08946618096066,
+        "min": 38.31463371430371,
+        "values": [
+          38.953002719824546,
+          38.31463371430371,
+          39.08946618096066,
+          40.61958594212288,
+          39.38226719338217
+        ]
+      },
+      "original_baseline_leg_reference": {
+        "arm": "ssh373",
+        "external": {
+          "max": 36.72347211116443,
+          "median": 34.82766506787512,
+          "min": 34.09551647384286,
+          "values": [
+            36.72347211116443,
+            34.09551647384286,
+            34.82766506787512,
+            36.54536370500279,
+            34.68051765124796
+          ]
+        },
+        "internal_metric_median_mib_s": 153.1862735748291,
+        "label": "baseline-full"
+      },
+      "strongest_external_cross_leg_cached": {
+        "arm": "ssh377x4",
+        "external": {
+          "max": 37.554498330879085,
+          "median": 36.14918287526389,
+          "min": 35.000405601500304,
+          "values": [
+            37.554498330879085,
+            36.07282275906635,
+            36.14918287526389,
+            35.000405601500304,
+            36.70157940757056
+          ]
+        },
+        "label": "baseline-full",
+        "median": 36.14918287526389
+      },
+      "unit": "MiB/s complete-trial",
+      "workload": "randread-4k-qd32"
+    },
+    {
+      "baseline_vb": {
+        "max": 1407.7039370748257,
+        "median": 1280.8442116246306,
+        "min": 1251.1720191995034,
+        "values": [
+          1407.7039370748257,
+          1280.8442116246306,
+          1251.1720191995034,
+          1303.9883697226367,
+          1277.449285076256
+        ]
+      },
+      "baseline_vb_over_original_baseline_reference": 1.534122600085156,
+      "cached_sshfs_external": {
+        "ssh373": {
+          "baseline": {
+            "max": 846.3085362806789,
+            "median": 834.9034239854974,
+            "min": 812.224623059412,
+            "values": [
+              836.6745404781302,
+              834.9034239854974,
+              820.7490469514565,
+              812.224623059412,
+              846.3085362806789
+            ]
+          },
+          "candidate": {
+            "max": 733.8323596185925,
+            "median": 704.4870459303821,
+            "min": 681.8037617352035,
+            "values": [
+              681.8037617352035,
+              733.8323596185925,
+              704.4870459303821,
+              686.5391143411305,
+              731.0223848452589
+            ]
+          }
+        },
+        "ssh377": {
+          "baseline": {
+            "max": 768.8283076525352,
+            "median": 739.4892488001518,
+            "min": 704.8482636076449,
+            "values": [
+              704.8482636076449,
+              768.8283076525352,
+              739.4892488001518,
+              753.2778880863376,
+              730.4399895119517
+            ]
+          },
+          "candidate": {
+            "max": 799.7015417007515,
+            "median": 752.9286681662763,
+            "min": 731.5230690561157,
+            "values": [
+              751.466033176104,
+              752.9286681662763,
+              731.5230690561157,
+              799.7015417007515,
+              777.6518921712686
+            ]
+          }
+        },
+        "ssh377x4": {
+          "baseline": {
+            "max": 772.381232906483,
+            "median": 725.1630505307002,
+            "min": 686.6336822374102,
+            "values": [
+              772.381232906483,
+              725.1630505307002,
+              740.817227547203,
+              712.0140908422969,
+              686.6336822374102
+            ]
+          },
+          "candidate": {
+            "max": 792.6195291371624,
+            "median": 770.8286198885171,
+            "min": 705.700449407482,
+            "values": [
+              771.1776446180419,
+              770.8286198885171,
+              792.6195291371624,
+              716.9593957033796,
+              705.700449407482
+            ]
+          }
+        }
+      },
+      "candidate_over_original_baseline_reference": 1.5770940321579285,
+      "candidate_over_strongest_external_cross_leg_cached": 1.5770940321579285,
+      "candidate_vb": {
+        "max": 1336.162824264168,
+        "median": 1316.7212073957487,
+        "min": 1278.9519492363338,
+        "values": [
+          1336.162824264168,
+          1316.7212073957487,
+          1278.9519492363338,
+          1299.8824074201234,
+          1326.1669679244665
+        ]
+      },
+      "original_baseline_leg_reference": {
+        "arm": "ssh373",
+        "external": {
+          "max": 846.3085362806789,
+          "median": 834.9034239854974,
+          "min": 812.224623059412,
+          "values": [
+            836.6745404781302,
+            834.9034239854974,
+            820.7490469514565,
+            812.224623059412,
+            846.3085362806789
+          ]
+        },
+        "internal_metric_median_mib_s": 1251.2604389190674,
+        "label": "baseline-full"
+      },
+      "strongest_external_cross_leg_cached": {
+        "arm": "ssh373",
+        "external": {
+          "max": 846.3085362806789,
+          "median": 834.9034239854974,
+          "min": 812.224623059412,
+          "values": [
+            836.6745404781302,
+            834.9034239854974,
+            820.7490469514565,
+            812.224623059412,
+            846.3085362806789
+          ]
+        },
+        "label": "baseline-full",
+        "median": 834.9034239854974
+      },
+      "unit": "MiB/s complete-trial",
+      "workload": "multi-read-1m-x4"
+    },
+    {
+      "baseline_vb": {
+        "max": 966.3066890837614,
+        "median": 919.949377287996,
+        "min": 875.7025642375507,
+        "values": [
+          966.3066890837614,
+          904.63064152647,
+          875.7025642375507,
+          922.2069848331678,
+          919.949377287996
+        ]
+      },
+      "baseline_vb_over_original_baseline_reference": 0.8043073788888453,
+      "cached_sshfs_external": {
+        "ssh373": {
+          "baseline": {
+            "max": 799.9271735052265,
+            "median": 760.8196036021463,
+            "min": 694.64726636199,
+            "values": [
+              743.2708424307797,
+              694.64726636199,
+              790.2683454178663,
+              799.9271735052265,
+              760.8196036021463
+            ]
+          },
+          "candidate": {
+            "max": 691.3821715537891,
+            "median": 657.884714802328,
+            "min": 646.3701060633031,
+            "values": [
+              655.4654686937663,
+              691.3821715537891,
+              657.884714802328,
+              659.639231889229,
+              646.3701060633031
+            ]
+          }
+        },
+        "ssh377": {
+          "baseline": {
+            "max": 730.2013335219135,
+            "median": 716.7062654635654,
+            "min": 688.0397382403612,
+            "values": [
+              688.0397382403612,
+              718.5431942320896,
+              730.2013335219135,
+              716.7062654635654,
+              690.7908075178757
+            ]
+          },
+          "candidate": {
+            "max": 835.2074748798282,
+            "median": 724.806554182746,
+            "min": 638.998890821482,
+            "values": [
+              712.7940314317074,
+              749.5715415396401,
+              638.998890821482,
+              835.2074748798282,
+              724.806554182746
+            ]
+          }
+        },
+        "ssh377x4": {
+          "baseline": {
+            "max": 1180.1271996183718,
+            "median": 1143.7783631413536,
+            "min": 1050.043131957251,
+            "values": [
+              1050.043131957251,
+              1172.6299106993024,
+              1127.1201665549872,
+              1180.1271996183718,
+              1143.7783631413536
+            ]
+          },
+          "candidate": {
+            "max": 1201.5733417764982,
+            "median": 1168.2355636761922,
+            "min": 1095.3917439492018,
+            "values": [
+              1155.3361484456261,
+              1095.3917439492018,
+              1201.5733417764982,
+              1168.2355636761922,
+              1189.8652128936876
+            ]
+          }
+        }
+      },
+      "candidate_over_original_baseline_reference": 0.8124751736967352,
+      "candidate_over_strongest_external_cross_leg_cached": 0.7954658744847257,
+      "candidate_vb": {
+        "max": 955.6390513861276,
+        "median": 929.2915242638387,
+        "min": 881.824731429675,
+        "values": [
+          955.6390513861276,
+          920.6052832296546,
+          881.824731429675,
+          929.2915242638387,
+          937.4024752989344
+        ]
+      },
+      "original_baseline_leg_reference": {
+        "arm": "ssh377x4",
+        "external": {
+          "max": 1180.1271996183718,
+          "median": 1143.7783631413536,
+          "min": 1050.043131957251,
+          "values": [
+            1050.043131957251,
+            1172.6299106993024,
+            1127.1201665549872,
+            1180.1271996183718,
+            1143.7783631413536
+          ]
+        },
+        "internal_metric_median_mib_s": 2441.7226848602295,
+        "label": "baseline-full"
+      },
+      "strongest_external_cross_leg_cached": {
+        "arm": "ssh377x4",
+        "external": {
+          "max": 1201.5733417764982,
+          "median": 1168.2355636761922,
+          "min": 1095.3917439492018,
+          "values": [
+            1155.3361484456261,
+            1095.3917439492018,
+            1201.5733417764982,
+            1168.2355636761922,
+            1189.8652128936876
+          ]
+        },
+        "label": "loadgate-controlled-full",
+        "median": 1168.2355636761922
+      },
+      "unit": "MiB/s complete-trial",
+      "workload": "multi-write-1m-x4"
+    }
+  ],
+  "raw_source_preservation": "All source roots, raw receipt paths, provenance, and receipt counts are retained in legs; preserved inputs are read-only inputs to this derivation.",
+  "repetitions": 5,
+  "schema": 1,
+  "scope": "Offline derivation from preserved runs; no new measurements or paired study.",
+  "status": "valid_complete_trial_offline_derivation",
+  "uncached_metadata_count": 9,
+  "units": {
+    "fio": "MiB/s complete-trial (sum job direction io_bytes * 1e9 / wrapper interval ns / 1048576)",
+    "metadata": "operations/s (unchanged original internal metrics)"
+  }
+}

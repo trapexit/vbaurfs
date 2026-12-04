@@ -1,0 +1,53 @@
+P09: OK (fsync maps to server fsync; content verified server-side)
+P10: OK (unlinked fd readable and writable to last close)
+P11: OK (NOREPLACE EEXIST on clobber, EXCHANGE swaps contents+inodes, bad flag mask EINVAL)
+P12: UNVERIFIED (mount)
+P13: OK (mtime advances on write; ctime on chmod)
+P14: OK (UTIME_NOW/OMIT via utimensat; ns precision preserved)
+P15: UNVERIFIED (mount)
+P16: UNVERIFIED (mount)
+P17: UNVERIFIED (mount)
+P02: OK (fcntl record lock forwarded and enforced cross-mount)
+P02b: UNVERIFIED (mount)
+P02c: UNVERIFIED (mount)
+P03: OK (blocking flock blocked 2.83s then acquired)
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+OSError: [Errno 19] No such device
+P01: GAP CONFIRMED (mmap unavailable on legacy direct-IO handle)
+P01b: OK (default mmap read/write/msync/mprotect/munmap and copied ELF exec)
+P06: OK (O_NOATIME opens; O_PATH opens+stats; O_TMPFILE refused cleanly, mount alive)
+P18: OK (readdir stable under concurrent mutation: no dup/skip/EIO)
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+OSError: [Errno 61] No data available: '/dev/shm/vbaurfs-posix-closing-161751/posix-1073742069-36367/m1/pl3'
+PL3: GAP
+P10b: UNVERIFIED (mount)
+P02d: OK (inherited close preserves POSIX locks; disjoint remainder and real F_GETLK PID verified)
+P04b: UNVERIFIED (mount)
+P05b: OK (4095-byte dir_fd create/read/link/rename/open/readlink; 4096 ENAMETOOLONG)
+
+=== POSIX ledger verdicts ===
+P09: OK (fsync maps to server fsync; content verified server-side)
+P10: OK (unlinked fd readable and writable to last close)
+P11: OK (NOREPLACE EEXIST on clobber, EXCHANGE swaps contents+inodes, bad flag mask EINVAL)
+P12: UNVERIFIED (mount)
+P13: OK (mtime advances on write; ctime on chmod)
+P14: OK (UTIME_NOW/OMIT via utimensat; ns precision preserved)
+P15: UNVERIFIED (mount)
+P16: UNVERIFIED (mount)
+P17: UNVERIFIED (mount)
+P02: OK (fcntl record lock forwarded and enforced cross-mount)
+P02b: UNVERIFIED (mount)
+P02c: UNVERIFIED (mount)
+P03: OK (blocking flock blocked 2.83s then acquired)
+P01: GAP CONFIRMED (mmap unavailable on legacy direct-IO handle)
+P01b: OK (default mmap read/write/msync/mprotect/munmap and copied ELF exec)
+P06: OK (O_NOATIME opens; O_PATH opens+stats; O_TMPFILE refused cleanly, mount alive)
+P18: OK (readdir stable under concurrent mutation: no dup/skip/EIO)
+PL3: GAP
+P10b: UNVERIFIED (mount)
+P02d: OK (inherited close preserves POSIX locks; disjoint remainder and real F_GETLK PID verified)
+P04b: UNVERIFIED (mount)
+P05b: OK (4095-byte dir_fd create/read/link/rename/open/readlink; 4096 ENAMETOOLONG)
+SUMMARY: 12 ok, 2 gaps, 8 unverified

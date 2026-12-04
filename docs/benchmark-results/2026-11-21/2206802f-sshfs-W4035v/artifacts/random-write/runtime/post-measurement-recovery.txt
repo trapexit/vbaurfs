@@ -1,0 +1,8 @@
+The original reference run completed 30 FIO jobs with zero failed jobs and
+finished its mount/server cleanup. Its post-measurement packaging then failed
+because verify_only_qd1.py was missing. That retained helper was also for a
+9-repetition QD1-only experiment, not this 5-repetition QD1-plus-QD32 study.
+The original raw measurement receipts were captured before this recovery.
+No FIO job was rerun during recovery. verify_random_writes.py and analyze.py
+validate the preserved receipts. This file and the validator/provenance files
+were added after measurement; measured FIO results were not changed.

@@ -1,0 +1,104 @@
+{
+  "measured_repetitions_per_phase": 4,
+  "rows": {
+    "separate": {
+      "maximum_mib_s": 166.8341533848911,
+      "median_mib_s": 159.4643869330434,
+      "median_wall_ns": 200684604.5,
+      "minimum_mib_s": 154.537753384809,
+      "rates_mib_s": [
+        154.537753384809,
+        158.1888922093177,
+        166.8341533848911,
+        160.73988165676906
+      ],
+      "retries_per_1000_calls_including_warmup": 0.0,
+      "retry_before_write": 0,
+      "samples": [
+        {
+          "bytes": 33554432,
+          "wall_ns": 207069142
+        },
+        {
+          "bytes": 33554432,
+          "wall_ns": 202289804
+        },
+        {
+          "bytes": 33554432,
+          "wall_ns": 191807249
+        },
+        {
+          "bytes": 33554432,
+          "wall_ns": 199079405
+        }
+      ]
+    },
+    "shared": {
+      "maximum_mib_s": 151.82361439921917,
+      "median_mib_s": 145.37855186579293,
+      "median_wall_ns": 220206018.5,
+      "minimum_mib_s": 136.14022773596858,
+      "rates_mib_s": [
+        148.33417912400665,
+        142.42292460757923,
+        136.14022773596858,
+        151.82361439921917
+      ],
+      "retries_per_1000_calls_including_warmup": 86.03515625,
+      "retry_before_write": 881,
+      "samples": [
+        {
+          "bytes": 33554432,
+          "wall_ns": 215729107
+        },
+        {
+          "bytes": 33554432,
+          "wall_ns": 224682930
+        },
+        {
+          "bytes": 33554432,
+          "wall_ns": 235051759
+        },
+        {
+          "bytes": 33554432,
+          "wall_ns": 210770901
+        }
+      ]
+    },
+    "single": {
+      "maximum_mib_s": 85.2282702854363,
+      "median_mib_s": 81.60603057527845,
+      "median_wall_ns": 196093547.0,
+      "minimum_mib_s": 79.65367815370779,
+      "rates_mib_s": [
+        80.60331622496041,
+        85.2282702854363,
+        82.6087449255965,
+        79.65367815370779
+      ],
+      "retries_per_1000_calls_including_warmup": 0.0,
+      "retry_before_write": 0,
+      "samples": [
+        {
+          "bytes": 16777216,
+          "wall_ns": 198502999
+        },
+        {
+          "bytes": 16777216,
+          "wall_ns": 187731136
+        },
+        {
+          "bytes": 16777216,
+          "wall_ns": 193684095
+        },
+        {
+          "bytes": 16777216,
+          "wall_ns": 200869569
+        }
+      ]
+    }
+  },
+  "scope": "Frozen two-mount 16 KiB O_APPEND consumers; timing excludes file creation and verification, includes write/close/join.",
+  "throughput_derivation": "(verified bytes / 1048576) * 1000000000 / raw_wall_ns; the auxiliary probe-displayed rate field is not used.",
+  "warmups": "One untimed warmup per mount phase; retries include warmup and measured operations."
+}

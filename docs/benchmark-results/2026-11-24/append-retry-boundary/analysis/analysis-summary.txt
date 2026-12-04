@@ -1,0 +1,53 @@
+PAIRED O_APPEND CONFIRMATION ANALYSIS
+Rates are derived from raw counts/wall_ns; helper mib_per_second is ignored.
+Each side has 36 measured samples (9 pairs x 4 repetitions).
+Pair delta = B-arm median - A-arm median; positive means B is faster.
+Candidate: A=baseline 1 ms, B=candidate 50 us. Placebo: A=B=baseline.
+
+CANDIDATE SERIES
+  A: median 124.690711998 MiB/s; range [102.235778587, 151.182966317] MiB/s; n=36
+  B: median 147.516096316 MiB/s; range [126.778662541, 158.621858397] MiB/s; n=36
+  B median/A median - 1: 18.305601077%
+  Pair deltas (MiB/s):
+    pair 0: A 113.335664315; B 142.164919789; delta +28.829255474; B_FASTER
+    pair 1: A 146.683588704; B 147.205722295; delta +0.522133591; B_FASTER
+    pair 2: A 128.927734644; B 145.892089973; delta +16.964355328; B_FASTER
+    pair 3: A 117.488251523; B 150.141637438; delta +32.653385915; B_FASTER
+    pair 4: A 119.932112487; B 142.939164118; delta +23.007051631; B_FASTER
+    pair 5: A 107.136676055; B 153.294461723; delta +46.157785668; B_FASTER
+    pair 6: A 105.877820100; B 151.539992126; delta +45.662172026; B_FASTER
+    pair 7: A 139.852498311; B 149.654406827; delta +9.801908516; B_FASTER
+    pair 8: A 139.154107694; B 151.353439223; delta +12.199331529; B_FASTER
+  Median per-pair delta: +23.007051631 MiB/s
+  Median absolute per-pair delta: 23.007051631 MiB/s
+  Max absolute per-pair delta: 46.157785668 MiB/s
+  B-faster pairs: 9/9
+
+PLACEBO SERIES
+  A: median 119.497893173 MiB/s; range [102.821387050, 143.428155958] MiB/s; n=36
+  B: median 121.564077085 MiB/s; range [100.317012103, 151.779265403] MiB/s; n=36
+  B median/A median - 1: 1.729054677%
+  Pair deltas (MiB/s):
+    pair 0: A 118.856526784; B 116.103822477; delta -2.752704306; B_SLOWER
+    pair 1: A 122.536381810; B 133.617654790; delta +11.081272980; B_FASTER
+    pair 2: A 120.624588627; B 125.996545985; delta +5.371957358; B_FASTER
+    pair 3: A 112.318346195; B 109.577638512; delta -2.740707683; B_SLOWER
+    pair 4: A 113.552331829; B 109.811187590; delta -3.741144239; B_SLOWER
+    pair 5: A 117.019187917; B 118.123743024; delta +1.104555107; B_FASTER
+    pair 6: A 130.609780914; B 124.026306149; delta -6.583474766; B_SLOWER
+    pair 7: A 131.818612242; B 137.352662441; delta +5.534050200; B_FASTER
+    pair 8: A 116.982583615; B 127.609923624; delta +10.627340009; B_FASTER
+  Median per-pair delta: +1.104555107 MiB/s
+  Median absolute per-pair delta: 5.371957358 MiB/s
+  Max absolute per-pair delta: 11.081272980 MiB/s
+  B-faster pairs: 5/9
+
+PROMOTION CRITERIA (fixed before results)
+  Candidate median relative gain >= 20%: observed 18.305601077%; NOT MET
+  Candidate faster 9/9 pairs: observed 9/9; MET
+  Candidate median delta > placebo max absolute delta: observed +23.007051631 > 11.081272980; MET
+PROMOTION_DECISION no demonstrated qualifying gain
+
+Scope: only these paired shared-mode runs; earlier exploratory blocks are excluded.
+No confidence intervals or universal throughput claims are made.
+Analysis hashes: paired-analysis.sha256 (written after both analysis files were closed).

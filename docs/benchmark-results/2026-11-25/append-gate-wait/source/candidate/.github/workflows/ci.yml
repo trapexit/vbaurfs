@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        # g++ builds; fuse3 provides the fusermount3 runtime helper that
+        # `make check`'s loopback and io-timeout legs need. The libfuse
+        # implementation itself is vendored (vendored/libfuse) — no system
+        # -dev package is linked.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ fuse3
+
+      - name: Build
+        run: make -j"$(nproc)" all
+
+      - name: Version consistency
+        # CT-025 / PR-103: assert the binaries' --version matches the version
+        # the Makefile pins (fail the build on drift).
+        run: |
+          EXPECTED="$(sed -n 's/^VERSION := //p' Makefile)"
+          ./build/vbaurfs-server --version | grep -qx "vbaurfs-server $EXPECTED"
+          ./build/vbaurfs-client --version | grep -qx "vbaurfs-client $EXPECTED"
+
+      - name: Full check
+        # Runs the unit suite, the malformed-frame / confined-paths /
+        # loopback / handshake-deadline / io-timeout probes.
+        #
+        # PR-001 (review 2026-11-05): the FUSE legs skip (exit 77) when the
+        # host lacks /dev/fuse or fusermount3, and `make check` would
+        # still go green - CI's only functional gate must never pass with
+        # zero executed FUSE coverage. The preflight hard-fails on a
+        # FUSE-less runner, and CHECK_FUSE_REQUIRED=1 fails the check if
+        # any FUSE leg prints its skip marker as a second defense.
+        run: |
+          test -c /dev/fuse || { echo "CI gate: /dev/fuse missing - FUSE legs cannot run" >&2; exit 1; }
+          command -v fusermount3 >/dev/null 2>&1 || { echo "CI gate: fusermount3 missing - FUSE legs cannot run" >&2; exit 1; }
+          grep -qs "fuse$" /proc/filesystems || { echo "CI gate: kernel fuse filesystem not registered" >&2; exit 1; }
+          make check CHECK_FUSE_REQUIRED=1

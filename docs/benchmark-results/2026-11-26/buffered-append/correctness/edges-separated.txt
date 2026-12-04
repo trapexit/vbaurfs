@@ -1,0 +1,15 @@
+UNTESTED: kernel/mount rejected application O_DIRECT append open (EINVAL) before write
+Traceback (most recent call last):
+  File "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-buffered-append.Lvn57e/edge_cases.py", line 125, in <module>
+    fn(Path(sys.argv[2]),Path(sys.argv[3]),int(sys.argv[4]))
+  File "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-buffered-append.Lvn57e/edge_cases.py", line 62, in exercise
+    reader.require_blocked(.25,'same-mount alias read')
+  File "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-buffered-append.Lvn57e/candidate/tools/test-buffered-append.py", line 91, in require_blocked
+    require(not self.done.wait(duration), "%s completed while the server was paused: %r" %
+  File "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-buffered-append.Lvn57e/candidate/tools/test-buffered-append.py", line 34, in require
+    raise AssertionError(message)
+AssertionError: same-mount alias read completed while the server was paused: 4096
+Traceback (most recent call last):
+  File "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-buffered-append.Lvn57e/edge_cases.py", line 134, in <module>
+    if child.wait(timeout=55) != 0: raise RuntimeError(label+' gate failed')
+RuntimeError: edges gate failed

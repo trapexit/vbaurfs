@@ -1,0 +1,19 @@
+mode=fsync-close rounds=7 status=COMPLETE
+candidate_client=cbf1c6da8d46fb64900d2277883f77f4cc0cbdaf77d15776d7d93761b6198363
+v16_client=57db1de6a75bd13c7cace2a86ab7e5bce9c4233b694a31360a6f4a37cad548ca v16_server=3e3f0eafbcc84adcbe7031d3e6d48e7d42147d13b21f75b11467d7c614bf2918
+64MiB candidate-off       n=7 full=   97.286 MiB/s loop=   97.496 MiB/s p50=   0.157ms p95=   0.180ms p99=   0.198ms fsync=0.203ms close=   0.025ms valid=7/7
+64MiB candidate-buffered  n=7 full=  379.432 MiB/s loop=  384.263 MiB/s p50=   0.030ms p95=   0.138ms p99=   0.213ms fsync=1.022ms close=   0.021ms valid=7/7
+64MiB ssh-cached          n=7 full=  319.737 MiB/s loop=  327.138 MiB/s p50=   0.046ms p95=   0.055ms p99=   0.114ms fsync=0.361ms close=   0.035ms valid=7/7
+64MiB ssh-strict          n=7 full=   46.879 MiB/s loop=   46.934 MiB/s p50=   0.328ms p95=   0.375ms p99=   0.398ms fsync=0.245ms close=   0.035ms valid=7/7
+128MiB candidate-off       n=7 full=   96.323 MiB/s loop=   96.427 MiB/s p50=   0.159ms p95=   0.184ms p99=   0.202ms fsync=0.234ms close=   0.030ms valid=7/7
+128MiB candidate-buffered  n=7 full=  381.266 MiB/s loop=  384.005 MiB/s p50=   0.030ms p95=   0.149ms p99=   0.200ms fsync=0.997ms close=   0.030ms valid=7/7
+128MiB ssh-cached          n=7 full=  330.675 MiB/s loop=  332.075 MiB/s p50=   0.046ms p95=   0.051ms p99=   0.080ms fsync=0.314ms close=   0.034ms valid=7/7
+128MiB ssh-strict          n=7 full=   47.251 MiB/s loop=   47.280 MiB/s p50=   0.328ms p95=   0.375ms p99=   0.391ms fsync=0.218ms close=   0.036ms valid=7/7
+paired 64MiB primary_same_binary_buffered_over_off       n=7 median_rate_ratio=3.869211 pairs>1=7/7 pairs>=1.20=7/7
+paired 64MiB buffered_over_default_cached_sshfs          n=7 median_rate_ratio=1.178717 pairs>1=7/7 pairs>=1.20=2/7
+paired 64MiB buffered_over_synchronous_sshfs             n=7 median_rate_ratio=8.187078 pairs>1=7/7 pairs>=1.20=7/7
+paired 128MiB primary_same_binary_buffered_over_off       n=7 median_rate_ratio=3.972409 pairs>1=7/7 pairs>=1.20=7/7
+paired 128MiB buffered_over_default_cached_sshfs          n=7 median_rate_ratio=1.152996 pairs>1=7/7 pairs>=1.20=2/7
+paired 128MiB buffered_over_synchronous_sshfs             n=7 median_rate_ratio=7.975445 pairs>1=7/7 pairs>=1.20=7/7
+integrity_pass=True cleanup_pass=True options_engaged=True metrics_off=True complete_valid_run=True
+performance_pass=True

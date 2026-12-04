@@ -1,0 +1,132 @@
+{
+  "scope": "Complete command wall time from trial-order; all timings come from this non-trace control.",
+  "keep_semantics": "Unflagged fio default fallocate flavor (job option null), not keep_size. None is an explicit diagnostic counterfactual, not a proposed production behavior change.",
+  "cross_backend_caution": "Removing fallocate does not make block allocation free; subsequent writes and close semantics differ. Do not infer an ISO/scoring improvement from a no-allocation control.",
+  "validated": {
+    "trials": 20,
+    "jobs": 80,
+    "bytes_per_trial": 2147483648,
+    "temporary_outputs": [],
+    "fallocate_requests": 20
+  },
+  "server_fallocate_worker_last_ns": {
+    "observations": 20,
+    "total": 2630289563,
+    "minimum": 38811854,
+    "maximum": 165736761
+  },
+  "summary": [
+    {
+      "target": "ssh377x4",
+      "keep": {
+        "wall_ns": [
+          1694323794,
+          1704349868,
+          1733765160,
+          1761265035,
+          3733423192
+        ],
+        "median_ns": 1733765160,
+        "mean_ns": 2125425409,
+        "minimum_ns": 1694323794,
+        "maximum_ns": 3733423192
+      },
+      "none": {
+        "wall_ns": [
+          1632892404,
+          1638007368,
+          1704356397,
+          1744003399,
+          1777487706
+        ],
+        "median_ns": 1704356397,
+        "mean_ns": 1699349454,
+        "minimum_ns": 1632892404,
+        "maximum_ns": 1777487706
+      },
+      "paired_repetitions": [
+        {
+          "rep": 1,
+          "difference_ns": 1989419793,
+          "ratio_keep_over_none": 2.1407201351446448
+        },
+        {
+          "rep": 2,
+          "difference_ns": 100872756,
+          "ratio_keep_over_none": 1.0617755069182133
+        },
+        {
+          "rep": 3,
+          "difference_ns": 56316426,
+          "ratio_keep_over_none": 1.0343810578024213
+        },
+        {
+          "rep": 4,
+          "difference_ns": -73137838,
+          "ratio_keep_over_none": 0.9588532524004979
+        },
+        {
+          "rep": 5,
+          "difference_ns": 56908638,
+          "ratio_keep_over_none": 1.0333901043820237
+        }
+      ]
+    },
+    {
+      "target": "vb",
+      "keep": {
+        "wall_ns": [
+          2088137275,
+          2088812386,
+          2143074716,
+          2323035136,
+          2359280116
+        ],
+        "median_ns": 2143074716,
+        "mean_ns": 2200467925,
+        "minimum_ns": 2088137275,
+        "maximum_ns": 2359280116
+      },
+      "none": {
+        "wall_ns": [
+          1592874732,
+          1605672375,
+          1618485234,
+          1627386722,
+          1678007656
+        ],
+        "median_ns": 1618485234,
+        "mean_ns": 1624485343,
+        "minimum_ns": 1592874732,
+        "maximum_ns": 1678007656
+      },
+      "paired_repetitions": [
+        {
+          "rep": 1,
+          "difference_ns": 695648414,
+          "ratio_keep_over_none": 1.4274634938308166
+        },
+        {
+          "rep": 2,
+          "difference_ns": 537402341,
+          "ratio_keep_over_none": 1.3346899089548079
+        },
+        {
+          "rep": 3,
+          "difference_ns": 495262543,
+          "ratio_keep_over_none": 1.3109237236616544
+        },
+        {
+          "rep": 4,
+          "difference_ns": 470327152,
+          "ratio_keep_over_none": 1.2905971226179256
+        },
+        {
+          "rep": 5,
+          "difference_ns": 681272460,
+          "ratio_keep_over_none": 1.4060008055171829
+        }
+      ]
+    }
+  ]
+}

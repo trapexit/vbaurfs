@@ -1,0 +1,76 @@
+{
+  "scope": "Complete command wall time from trial-order; all timings come from this non-trace control.",
+  "keep_semantics": "Unflagged fio default fallocate flavor (job option null), not keep_size. None is an explicit diagnostic counterfactual, not a proposed production behavior change.",
+  "cross_backend_caution": "Removing fallocate does not make block allocation free; subsequent writes and close semantics differ. Do not infer an ISO/scoring improvement from a no-allocation control.",
+  "validated": {
+    "trials": 10,
+    "jobs": 40,
+    "bytes_per_trial": 2147483648,
+    "temporary_outputs": [],
+    "fallocate_requests": 20
+  },
+  "server_fallocate_worker_last_ns": {
+    "observations": 20,
+    "total": 2957861195,
+    "minimum": 69959484,
+    "maximum": 165453262
+  },
+  "summary": [
+    {
+      "target": "vb",
+      "keep": {
+        "wall_ns": [
+          2165160535,
+          2242866297,
+          2275405659,
+          2292368720,
+          2386989388
+        ],
+        "median_ns": 2275405659,
+        "mean_ns": 2272558119,
+        "minimum_ns": 2165160535,
+        "maximum_ns": 2386989388
+      },
+      "none": {
+        "wall_ns": [
+          1545846918,
+          1555755659,
+          1594464152,
+          1643276765,
+          1645536090
+        ],
+        "median_ns": 1594464152,
+        "mean_ns": 1596975916,
+        "minimum_ns": 1545846918,
+        "maximum_ns": 1645536090
+      },
+      "paired_repetitions": [
+        {
+          "rep": 1,
+          "difference_ns": 521883770,
+          "ratio_keep_over_none": 1.317587262910031
+        },
+        {
+          "rep": 2,
+          "difference_ns": 697019379,
+          "ratio_keep_over_none": 1.4508980616928073
+        },
+        {
+          "rep": 3,
+          "difference_ns": 831233729,
+          "ratio_keep_over_none": 1.5342958093652674
+        },
+        {
+          "rep": 4,
+          "difference_ns": 680941507,
+          "ratio_keep_over_none": 1.4270660498361585
+        },
+        {
+          "rep": 5,
+          "difference_ns": 646832630,
+          "ratio_keep_over_none": 1.393083223109376
+        }
+      ]
+    }
+  ]
+}

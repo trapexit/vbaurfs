@@ -1,0 +1,3 @@
+PASS: previously opened hardlink returned accepted suffix, without writer fsync/close
+CONTROL: --direct-read forced for this mount only (not the measured/default reader policy)
+PASS: SIGTERM with open handle and accepted write; server resumed; client exited rc=0; 16384 exact backend bytes

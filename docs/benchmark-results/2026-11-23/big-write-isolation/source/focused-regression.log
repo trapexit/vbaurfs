@@ -1,0 +1,13 @@
+PASS: reader on another fd sees every returned write (writer fd open)
+PASS: close leg: async write failure reported at close (errno=EFBIG)
+PASS: later-write leg: async write failure reported at later write (errno=EFBIG)
+PASS: fsync leg: async write failure reported at fsync (errno=EFBIG)
+PASS: overlap: return-before-response=False, expected False
+PASS: overlap: fsync and readback preserved ordered bytes
+PASS: disjoint: return-before-response=True, expected True
+PASS: disjoint: fsync and readback preserved ordered bytes
+PASS: O_SYNC: write waited while the server could not respond
+PASS: O_SYNC: payload survived fsync and readback
+PASS: O_DSYNC: write waited while the server could not respond
+PASS: O_DSYNC: payload survived fsync and readback
+TEARDOWN: both clients and server reaped; no fixture mount remains

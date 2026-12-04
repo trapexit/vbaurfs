@@ -1,0 +1,444 @@
+{
+  "candidate_control_operation_median_ratio": 0.991454,
+  "clean_application_trials": 36,
+  "provenance": {
+    "append_driver_sha256": "89bc4235897c6a409c9c4c033b802fb822c334d233a8bafde072b4f08ca4be73",
+    "candidate_server_cpp_sha256": "262e4ac22a612a25c1b967b2db4cb11f51b285c2aa04f6b625ae37cb1be249cc",
+    "frozen_client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+    "setup_attempt_count": 2,
+    "source_archive_sha256": "714b113c547fe6973cb873338f7778649a85d16d905270eff40fd4d3d66b1dbf",
+    "source_client_cpp_sha256": "ce0a694cfe6973153871b6bbf145f9217470433928e61be2d090ff627f99a02f",
+    "source_server_cpp_sha256": "bad9c8ec76294c80b1ad5aa6c148c6d2ffd9d469eac2ab653b8004bbea6dd475"
+  },
+  "publication": {
+    "early": {
+      "all_response_max_ms": 151.266,
+      "first_eight_max_ms": 1.013
+    },
+    "late": {
+      "all_response_max_ms": 151.139,
+      "first_eight_max_ms": 151.139
+    }
+  },
+  "runs": [
+    {
+      "arm_count": 4,
+      "arms": {
+        "ssh377": {
+          "median_operation_mib_s": 359.466396,
+          "median_wrapper_mib_s": 348.630869,
+          "operation_range_mib_s": [
+            120.241599,
+            365.475561
+          ],
+          "samples": [
+            {
+              "operation_mib_s": 120.241599,
+              "rep": 1,
+              "wrapper_mib_s": 119.036924
+            },
+            {
+              "operation_mib_s": 359.466396,
+              "rep": 2,
+              "wrapper_mib_s": 348.630869
+            },
+            {
+              "operation_mib_s": 365.475561,
+              "rep": 3,
+              "wrapper_mib_s": 354.342566
+            }
+          ],
+          "wrapper_range_mib_s": [
+            119.036924,
+            354.342566
+          ]
+        },
+        "ssh377-uncached": {
+          "median_operation_mib_s": 347.039326,
+          "median_wrapper_mib_s": 332.024836,
+          "operation_range_mib_s": [
+            144.775148,
+            349.447499
+          ],
+          "samples": [
+            {
+              "operation_mib_s": 144.775148,
+              "rep": 1,
+              "wrapper_mib_s": 141.125126
+            },
+            {
+              "operation_mib_s": 347.039326,
+              "rep": 2,
+              "wrapper_mib_s": 332.024836
+            },
+            {
+              "operation_mib_s": 349.447499,
+              "rep": 3,
+              "wrapper_mib_s": 333.782213
+            }
+          ],
+          "wrapper_range_mib_s": [
+            141.125126,
+            333.782213
+          ]
+        },
+        "ssh377x4": {
+          "median_operation_mib_s": 358.642003,
+          "median_wrapper_mib_s": 347.46575,
+          "operation_range_mib_s": [
+            122.037408,
+            360.399381
+          ],
+          "samples": [
+            {
+              "operation_mib_s": 122.037408,
+              "rep": 1,
+              "wrapper_mib_s": 120.675564
+            },
+            {
+              "operation_mib_s": 360.399381,
+              "rep": 2,
+              "wrapper_mib_s": 349.13523
+            },
+            {
+              "operation_mib_s": 358.642003,
+              "rep": 3,
+              "wrapper_mib_s": 347.46575
+            }
+          ],
+          "wrapper_range_mib_s": [
+            120.675564,
+            349.13523
+          ]
+        },
+        "vb": {
+          "median_operation_mib_s": 87.934477,
+          "median_wrapper_mib_s": 87.298451,
+          "operation_range_mib_s": [
+            86.679273,
+            92.276795
+          ],
+          "samples": [
+            {
+              "operation_mib_s": 92.276795,
+              "rep": 1,
+              "wrapper_mib_s": 91.569056
+            },
+            {
+              "operation_mib_s": 86.679273,
+              "rep": 2,
+              "wrapper_mib_s": 86.042037
+            },
+            {
+              "operation_mib_s": 87.934477,
+              "rep": 3,
+              "wrapper_mib_s": 87.298451
+            }
+          ],
+          "wrapper_range_mib_s": [
+            86.042037,
+            91.569056
+          ]
+        }
+      },
+      "block_bytes": 16384,
+      "bytes_per_trial": 67108864,
+      "iterations": 4096,
+      "label": "First baseline",
+      "name": "baseline-20261123T084059-1034",
+      "repetitions_per_arm": 3
+    },
+    {
+      "arm_count": 4,
+      "arms": {
+        "ssh377": {
+          "median_operation_mib_s": 281.478814,
+          "median_wrapper_mib_s": 256.968277,
+          "operation_range_mib_s": [
+            87.00862,
+            286.674371
+          ],
+          "samples": [
+            {
+              "operation_mib_s": 87.00862,
+              "rep": 1,
+              "wrapper_mib_s": 84.165205
+            },
+            {
+              "operation_mib_s": 281.478814,
+              "rep": 2,
+              "wrapper_mib_s": 256.968277
+            },
+            {
+              "operation_mib_s": 286.674371,
+              "rep": 3,
+              "wrapper_mib_s": 260.158236
+            }
+          ],
+          "wrapper_range_mib_s": [
+            84.165205,
+            260.158236
+          ]
+        },
+        "ssh377-uncached": {
+          "median_operation_mib_s": 318.522641,
+          "median_wrapper_mib_s": 279.783331,
+          "operation_range_mib_s": [
+            89.050576,
+            321.087991
+          ],
+          "samples": [
+            {
+              "operation_mib_s": 89.050576,
+              "rep": 1,
+              "wrapper_mib_s": 85.541969
+            },
+            {
+              "operation_mib_s": 318.522641,
+              "rep": 2,
+              "wrapper_mib_s": 279.783331
+            },
+            {
+              "operation_mib_s": 321.087991,
+              "rep": 3,
+              "wrapper_mib_s": 282.941532
+            }
+          ],
+          "wrapper_range_mib_s": [
+            85.541969,
+            282.941532
+          ]
+        },
+        "ssh377x4": {
+          "median_operation_mib_s": 317.680198,
+          "median_wrapper_mib_s": 287.995716,
+          "operation_range_mib_s": [
+            82.078955,
+            322.57993
+          ],
+          "samples": [
+            {
+              "operation_mib_s": 82.078955,
+              "rep": 1,
+              "wrapper_mib_s": 79.492365
+            },
+            {
+              "operation_mib_s": 317.680198,
+              "rep": 2,
+              "wrapper_mib_s": 287.995716
+            },
+            {
+              "operation_mib_s": 322.57993,
+              "rep": 3,
+              "wrapper_mib_s": 291.8879
+            }
+          ],
+          "wrapper_range_mib_s": [
+            79.492365,
+            291.8879
+          ]
+        },
+        "vb": {
+          "median_operation_mib_s": 87.736319,
+          "median_wrapper_mib_s": 86.549886,
+          "operation_range_mib_s": [
+            86.22346,
+            89.171221
+          ],
+          "samples": [
+            {
+              "operation_mib_s": 89.171221,
+              "rep": 1,
+              "wrapper_mib_s": 87.927504
+            },
+            {
+              "operation_mib_s": 86.22346,
+              "rep": 2,
+              "wrapper_mib_s": 84.904525
+            },
+            {
+              "operation_mib_s": 87.736319,
+              "rep": 3,
+              "wrapper_mib_s": 86.549886
+            }
+          ],
+          "wrapper_range_mib_s": [
+            84.904525,
+            87.927504
+          ]
+        }
+      },
+      "block_bytes": 16384,
+      "bytes_per_trial": 33554432,
+      "iterations": 2048,
+      "label": "Response-publication candidate",
+      "name": "server-candidate-20261123T085115-2447",
+      "repetitions_per_arm": 3
+    },
+    {
+      "arm_count": 4,
+      "arms": {
+        "ssh377": {
+          "median_operation_mib_s": 319.714342,
+          "median_wrapper_mib_s": 290.322315,
+          "operation_range_mib_s": [
+            88.863185,
+            319.804596
+          ],
+          "samples": [
+            {
+              "operation_mib_s": 88.863185,
+              "rep": 1,
+              "wrapper_mib_s": 86.145747
+            },
+            {
+              "operation_mib_s": 319.804596,
+              "rep": 2,
+              "wrapper_mib_s": 290.435936
+            },
+            {
+              "operation_mib_s": 319.714342,
+              "rep": 3,
+              "wrapper_mib_s": 290.322315
+            }
+          ],
+          "wrapper_range_mib_s": [
+            86.145747,
+            290.435936
+          ]
+        },
+        "ssh377-uncached": {
+          "median_operation_mib_s": 321.776027,
+          "median_wrapper_mib_s": 283.642213,
+          "operation_range_mib_s": [
+            91.233435,
+            325.37413
+          ],
+          "samples": [
+            {
+              "operation_mib_s": 91.233435,
+              "rep": 1,
+              "wrapper_mib_s": 87.259658
+            },
+            {
+              "operation_mib_s": 321.776027,
+              "rep": 2,
+              "wrapper_mib_s": 283.642213
+            },
+            {
+              "operation_mib_s": 325.37413,
+              "rep": 3,
+              "wrapper_mib_s": 285.969531
+            }
+          ],
+          "wrapper_range_mib_s": [
+            87.259658,
+            285.969531
+          ]
+        },
+        "ssh377x4": {
+          "median_operation_mib_s": 321.368706,
+          "median_wrapper_mib_s": 289.257402,
+          "operation_range_mib_s": [
+            84.488729,
+            322.674592
+          ],
+          "samples": [
+            {
+              "operation_mib_s": 84.488729,
+              "rep": 1,
+              "wrapper_mib_s": 81.626341
+            },
+            {
+              "operation_mib_s": 321.368706,
+              "rep": 2,
+              "wrapper_mib_s": 289.257402
+            },
+            {
+              "operation_mib_s": 322.674592,
+              "rep": 3,
+              "wrapper_mib_s": 292.114285
+            }
+          ],
+          "wrapper_range_mib_s": [
+            81.626341,
+            292.114285
+          ]
+        },
+        "vb": {
+          "median_operation_mib_s": 88.492564,
+          "median_wrapper_mib_s": 87.084566,
+          "operation_range_mib_s": [
+            85.103895,
+            95.244069
+          ],
+          "samples": [
+            {
+              "operation_mib_s": 95.244069,
+              "rep": 1,
+              "wrapper_mib_s": 93.814865
+            },
+            {
+              "operation_mib_s": 85.103895,
+              "rep": 2,
+              "wrapper_mib_s": 83.891906
+            },
+            {
+              "operation_mib_s": 88.492564,
+              "rep": 3,
+              "wrapper_mib_s": 87.084566
+            }
+          ],
+          "wrapper_range_mib_s": [
+            83.891906,
+            93.814865
+          ]
+        }
+      },
+      "block_bytes": 16384,
+      "bytes_per_trial": 33554432,
+      "iterations": 2048,
+      "label": "Immediate control",
+      "name": "server-control-20261123T085138-24821",
+      "repetitions_per_arm": 3
+    }
+  ],
+  "schema": 1,
+  "separate_metrics_run": {
+    "block_bytes": 16384,
+    "iterations": 2048,
+    "metrics": {
+      "client.rpc.GetAttr.latency_ns": {
+        "count": 15,
+        "mean_us": 294.715,
+        "sum_ns": 4420721
+      },
+      "client.rpc.WriteFH.latency_ns": {
+        "count": 2176,
+        "mean_us": 156.325,
+        "sum_ns": 340162113
+      },
+      "server.dispatch.GetAttr.latency_ns": {
+        "count": 15,
+        "mean_us": 76.608,
+        "sum_ns": 1149115
+      },
+      "server.dispatch.WriteFH.latency_ns": {
+        "count": 2176,
+        "mean_us": 33.748,
+        "sum_ns": 73436090
+      },
+      "server.request.WriteFH.worker_ns": {
+        "count": 2176,
+        "mean_us": 35.12,
+        "sum_ns": 76420247
+      }
+    },
+    "name": "append-metrics-20261123T084308-8979",
+    "rpc_counts": {
+      "client.rpc.GetAttr.requests": 15,
+      "client.rpc.WriteFH.requests": 2176
+    }
+  },
+  "study": "2026-11-23 append and bounded response-publication study"
+}

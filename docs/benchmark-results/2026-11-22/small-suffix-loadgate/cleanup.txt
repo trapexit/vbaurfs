@@ -1,0 +1,43 @@
+Campaign cleanup receipt
+========================
+
+Scope
+-----
+This receipt covers only the 2026-11-22 small-suffix-loadgate campaign with
+private root /dev/shm/vbaurfs-next.ByIBvM. It does not cover or authorize
+ordinary teardown of other vbaurfs fixtures or shared toolroots.
+
+Lab hosts checked
+-----------------
+- iml39.nyp-lab.ms.com
+- iml310.nyp-lab.ms.com
+
+On each host, before deletion:
+- findmnt reported zero fuse/fuse.sshfs mount entries containing the exact
+  private root.
+- The process inventory for vbaurfs-client, vbaurfs-server, sshfs, ssh-bound,
+  ssh, and fio contained no process argument matching the exact private root.
+- The private root was present as scratch only.
+
+Observed removal
+----------------
+The explicit target on each host was the literal path
+/dev/shm/vbaurfs-next.ByIBvM, after refusing mounted or active cases.
+The removal commands returned zero and test ! -e confirmed that this root was
+absent afterward. The tool completion reported HOST_CLEANED separately for
+both hosts.
+
+The local scratch root
+/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next.ByIBvM
+was also checked for its exact path, removed, and confirmed absent.
+
+Boundaries
+----------
+No shared toolroot, unrelated vbaurfs directory, or unrelated process was
+targeted for deletion. No global pkill or kill -9 sweep was used. Earlier
+full-matrix and paired-run cleanup attestations remain preserved in their own
+raw records. This final receipt does not replace those records or certify that
+other users' processes or mounts are absent.
+
+No Git commit was created by this campaign. Changes and retained evidence are
+left for review in the working tree.

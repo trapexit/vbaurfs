@@ -1,0 +1,19 @@
+--- a/src/server.cpp
++++ b/src/server.cpp
+@@ -6179,6 +6179,16 @@
+           break;
+         case Opcode::WriteFH:
+           response = handle_write_fh(state,payload,owner);
++          // Private test server only: lose one already-committed write reply.
++          if(response.size() == 8 && read_be32(response.data()) != 0)
++            {
++              static std::atomic<bool> dropped{false};
++              if(!dropped.exchange(true))
++                {
++                  std::fprintf(stderr,"TEST_DROP_COMMITTED_WRITE %u\n",read_be32(response.data()));
++                  ::shutdown(session->fd,SHUT_RDWR);
++                }
++            }
+           break;
+         case Opcode::StatX:
+           response = handle_statx(state,payload);

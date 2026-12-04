@@ -1,0 +1,48 @@
+--- a/src/server.cpp
++++ b/src/server.cpp
+@@ -5426,12 +5426,23 @@
+ 
+   void dispatch_batch_requests(std::vector<WorkItem> &batch,
+                                TaggedResponses &tagged,
++                               std::vector<ResponseItem> &session_batch,
+                                SessionWorkerCounts &session_counts,
+                                size_t &bulk_count_out,
+                                const bool metrics)
+   {
+-    for(auto &item : batch)
++#if !defined(VBAURFS_EARLY_PUBLISH) || !VBAURFS_EARLY_PUBLISH
++    (void)session_batch;
++#endif
++    for(size_t item_index = 0; item_index < batch.size(); ++item_index)
+       {
++        auto &item = batch[item_index];
++#if defined(VBAURFS_EARLY_PUBLISH_TEST_DELAY_NS) && VBAURFS_EARLY_PUBLISH_TEST_DELAY_NS > 0
++        // Test-only delay: hold the ninth item so earlier responses can publish.
++        if(item_index == 8)
++          std::this_thread::sleep_for(
++            std::chrono::nanoseconds(VBAURFS_EARLY_PUBLISH_TEST_DELAY_NS));
++#endif
+         const uint64_t start_ns = metrics ? metric_now_ns() : 0;
+         try
+           {
+@@ -5467,6 +5478,11 @@
+                 // Metric allocation failure must not kill the worker thread.
+               }
+           }
++#if defined(VBAURFS_EARLY_PUBLISH) && VBAURFS_EARLY_PUBLISH
++        // Bound completed-response retention through the existing publication path.
++        if(tagged.size() >= 8)
++          enqueue_tagged_responses(tagged,session_batch,metrics);
++#endif
+       }
+   }
+ 
+@@ -5617,7 +5633,7 @@
+     session_counts.reserve(batch.size());
+     size_t bulk_count = 0;
+ 
+-    dispatch_batch_requests(batch,tagged,session_counts,bulk_count,metrics);
++    dispatch_batch_requests(batch,tagged,session_batch,session_counts,bulk_count,metrics);
+     release_scheduler_slots(session_counts,bulk_count);
+     enqueue_tagged_responses(tagged,session_batch,metrics);
+     finish_session_workers(session_counts,metrics);

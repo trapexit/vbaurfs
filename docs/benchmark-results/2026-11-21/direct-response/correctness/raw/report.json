@@ -1,0 +1,67 @@
+{
+  "checks": [
+    "idle Rename and negative GetAttr preserve reply/status",
+    "large ReadFH and two following small replies remain ordered and intact",
+    "partial 64 KiB ReadFH tail and following GetAttr remain byte-exact",
+    "disconnect during a response leaves a healthy listener and fresh session",
+    "four workers preserve all 1536 unordered 64 KiB ReadFH replies (96 MiB)",
+    "post-contention GetAttr and Release succeed on the same connection",
+    "contention produced direct sends, a deep response backlog, and measurable queue delays",
+    "every partial response tail in the contention scenario drained exactly once"
+  ],
+  "contention": {
+    "initial_drain_delay_seconds": 0.5,
+    "metrics": {
+      "direct_tail_frames": 3,
+      "enqueue_deadline_drop": 0,
+      "enqueue_to_dequeue_ns": {
+        "count": 1533,
+        "max": 22445523869,
+        "min": 28063,
+        "total": 21777744453793
+      },
+      "queue_depth": {
+        "count": 69,
+        "max": 511,
+        "min": 0,
+        "total": 24259
+      },
+      "readfh_direct_frames": 3,
+      "readfh_direct_partial_frames": 3,
+      "readfh_direct_send_errors": 0,
+      "readfh_direct_would_block": 0,
+      "responses_enqueued": 1533
+    },
+    "metrics_sha256": "110926c7d7d268dd8fd81e2b17f927576800e89cb1d27720e7d28e09ce1dce94",
+    "read_payload_bytes": 65536,
+    "read_requests": 1536,
+    "responses_verified": 1536,
+    "server_argv": [
+      "/v/campus/vi/appl/msml/workspace/data/musumeci/dev/vbaurfs/build/vbaurfs-server",
+      "--listen",
+      "127.0.0.1:53069",
+      "--export",
+      "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/probe/direct-response-queue-contention-20261121-v3/contention/export",
+      "--auth-token-file",
+      "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/probe/direct-response-queue-contention-20261121-v3/contention/token",
+      "--workers",
+      "4",
+      "--tcp-send-buffer",
+      "4096"
+    ],
+    "total_read_payload_bytes": 100663296,
+    "workers": 4
+  },
+  "metrics": {
+    "disconnected_partial_frames": 1,
+    "event": 1,
+    "getattr_direct_frames": 2,
+    "partial_direct_frames": 2,
+    "tail_frames": 1
+  },
+  "metrics_sha256": "edd9f2c94452f50e9c36ae8ce9ba40cf6c9ffdf4a713fd488febb833af8b19ea",
+  "protocol": 15,
+  "server_binary": "/v/campus/vi/appl/msml/workspace/data/musumeci/dev/vbaurfs/build/vbaurfs-server",
+  "server_sha256": "8c25c8c4b168210b729e4712a3499f4a4adff8dcd37cb3805303df4d5fc1ec38",
+  "status": "ok"
+}

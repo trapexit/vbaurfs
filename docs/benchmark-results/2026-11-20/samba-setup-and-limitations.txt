@@ -1,0 +1,52 @@
+Observed failed attempts and resolutions
+Date: 2026-11-20
+
+1. Initial toolroot version checks without LD_LIBRARY_PATH failed with missing
+   private Samba libraries. The documented toolroot library paths fixed this.
+
+2. On iml310, DT_RPATH=/usr/lib64/samba selected system Samba 4.22.4 private
+   libraries instead of the fixture's 4.23.5 libraries. Direct execution and
+   ld.so --inhibit-rpath attempts still mixed versions. A private wrapper that
+   preloaded only the toolroot libraries fixed all same-SONAME dependencies.
+   There was no ELF patching, host package installation, or system client.
+
+3. The initial configs used unsupported "use kerberos = off". It was removed
+   and --use-kerberos=off was passed explicitly by smbclient instead.
+
+4. smbpasswd -L -a refused to run without root. A rootless standard smbpasswd
+   record was generated inside the mode-700 remote fixture using
+   MD4(UTF-16LE(password)). The first helper self-test used the NT-hash test
+   vector with ASCII instead of UTF-16LE and stopped before writing a record;
+   the self-test was corrected to the empty-input MD4 vector. Successful
+   NTLMv2 authentication later verified the database and helper.
+
+5. setsid smbd -F failed with "Failed to create session". The final server
+   instead used Samba's own self-detaching -D mode without external setsid;
+   its private pid file identified the daemon whose parent was PID 1.
+
+6. smbd could not find the passdb module in its compiled-in module path.
+   "modules dir" was rejected as unknown and an absolute passdb backend name
+   was not loadable. The final configuration restored "passdb backend =
+   smbpasswd" and preloaded a tiny private constructor into smbd only, setting
+   the exported dyn_MODULESDIR to the toolroot. The raw logs show
+   pdb/smbpasswd.so loading successfully.
+
+7. Exporting the module shim through the remote shell caused grep/ss/ps to
+   fail because libsamba-util was not loaded in those programs. LD_PRELOAD
+   was then scoped only to the smbd invocation.
+
+8. Interactive smbd -i completed a successful small PUT but exited after that
+   one-shot connection; the next GET got NT_STATUS_CONNECTION_REFUSED and did
+   not create a local file. Persistent -D mode was started, stale smoke output
+   was removed, and the complete smoke and measured benchmark then passed.
+   Receipt validation required exact size and SHA-256, not only return code.
+
+9. One local log-collection tar stream failed because a remote ls listing was
+   inadvertently included before the archive. The receipts had already been
+   copied separately with scp; remaining logs were collected individually.
+
+10. Guest access was never enabled. The successful authenticated NTLMv2 setup
+    made an IP-scoped guest fallback unnecessary.
+
+No failed attempt is included in the measured timing table. The only measured
+receipts are from the final persistent daemon after the successful smoke.

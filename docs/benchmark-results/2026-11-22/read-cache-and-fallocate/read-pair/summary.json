@@ -1,0 +1,120 @@
+{
+  "higher_speedup_means": "other arm faster",
+  "note": "Noise bands are descriptive placebo ranges, not significance tests. Metrics are fresh-process cumulative count/total/min/max, never percentiles.",
+  "primary_read_metric": "1 GiB / complete FIO wrapper interval; FIO-internal read bw_bytes analyzed separately",
+  "schema": 2,
+  "status": "complete",
+  "workloads": {
+    "read-buffered-1m": {
+      "candidate_vs_baseline": {
+        "equal_pairs": 0,
+        "faster_pairs": 5,
+        "max_absolute_placebo_log_speedup": 0.13824396823449578,
+        "max_speedup": 1.0741813004641105,
+        "median_paired_percentage_change": 2.245581502784222,
+        "median_speedup": 1.0224558150278422,
+        "median_time_or_rate_by_repetition": {
+          "1": 0.9295492926817458,
+          "2": 0.8708861972579081,
+          "3": 0.9992563554584609,
+          "4": 1.0709239419486405,
+          "5": 1.0246573590787327,
+          "6": 1.0224558150278422,
+          "7": 1.023112287778008,
+          "8": 0.9769734748635098,
+          "9": 1.0741813004641105
+        },
+        "min_speedup": 0.8708861972579081,
+        "n_pairs": 9,
+        "slower_pairs": 4
+      },
+      "fio_internal_read_rate_analysis": {
+        "candidate_vs_baseline": {
+          "equal_pairs": 0,
+          "faster_pairs": 5,
+          "max_absolute_placebo_log_speedup": 0.15675293259107115,
+          "max_speedup": 1.081906180227855,
+          "median_paired_percentage_change": 2.0179372955501984,
+          "median_speedup": 1.020179372955502,
+          "min_speedup": 0.8549152544235994,
+          "n_pairs": 9,
+          "slower_pairs": 4,
+          "speedups_by_repetition": {
+            "1": 1.0388580484378236,
+            "2": 0.8549152544235994,
+            "3": 0.9407252436773949,
+            "4": 1.081906180227855,
+            "5": 0.9793205320003636,
+            "6": 1.0470500381155616,
+            "7": 1.020179372955502,
+            "8": 0.9476401170780044,
+            "9": 1.0333586048257486
+          }
+        },
+        "metric": "FIO direction-internal read bw_bytes; distinct from complete wrapper rate",
+        "placebo_descriptive_log_noise_band": [
+          -0.05088306842864318,
+          0.05088306842864318
+        ],
+        "placebo_vs_baseline": {
+          "equal_pairs": 0,
+          "faster_pairs": 2,
+          "max_absolute_placebo_log_speedup": 0.05088306842864318,
+          "max_speedup": 1.0404114628374785,
+          "median_paired_percentage_change": -0.709219780479764,
+          "median_speedup": 0.9929078021952024,
+          "min_speedup": 0.9503897946074289,
+          "n_pairs": 9,
+          "slower_pairs": 7,
+          "speedups_by_repetition": {
+            "1": 0.9948186531026746,
+            "2": 0.9636363635196943,
+            "3": 0.9969442324825393,
+            "4": 0.9547088418684466,
+            "5": 0.9503897946074289,
+            "6": 0.9929078021952024,
+            "7": 0.9900568179642115,
+            "8": 1.0295031053446095,
+            "9": 1.0404114628374785
+          }
+        },
+        "protocol_decision": "NO_DEMONSTRATED_GAIN"
+      },
+      "noise_analysis": {
+        "candidate_median_outside_placebo_range": false,
+        "candidate_pairs_exceeding_placebo_max_absolute_log": 4,
+        "placebo_descriptive_log_noise_band": [
+          -0.0460419166455412,
+          0.0460419166455412
+        ]
+      },
+      "placebo_vs_baseline": {
+        "equal_pairs": 0,
+        "faster_pairs": 4,
+        "max_absolute_placebo_log_speedup": 0.0460419166455412,
+        "max_speedup": 1.0470500119252133,
+        "median_paired_percentage_change": -2.230028387048455,
+        "median_speedup": 0.9776997161295155,
+        "median_time_or_rate_by_repetition": {
+          "1": 0.9776997161295155,
+          "2": 0.9763235659008261,
+          "3": 1.0227972071147928,
+          "4": 0.9550019308743036,
+          "5": 0.9555599642047041,
+          "6": 0.9767871296918672,
+          "7": 1.0013634474433601,
+          "8": 1.0021172750061766,
+          "9": 1.0470500119252133
+        },
+        "min_speedup": 0.9550019308743036,
+        "n_pairs": 9,
+        "slower_pairs": 5
+      },
+      "protocol_decision": {
+        "decision": "NO_DEMONSTRATED_GAIN",
+        "rule": "all candidate pairs faster AND log(median paired speedup) exceeds maximum absolute placebo log speedup",
+        "scope": "descriptive decision for this workload and protocol only; not a universal win or significance classification"
+      }
+    }
+  }
+}

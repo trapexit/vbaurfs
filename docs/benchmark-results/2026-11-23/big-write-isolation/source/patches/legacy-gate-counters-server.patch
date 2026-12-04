@@ -1,0 +1,16 @@
+--- /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-write-cause.pGQ5UvOk/legacy/src/server.cpp	2026-11-21 18:18:45.000000000 -0500
++++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-write-cause.pGQ5UvOk/instrumented/src/server.cpp	2026-11-23 02:10:54.282114000 -0500
+@@ -1601,8 +1601,12 @@
+           it = _append_gates.find(key);
+           if(it == _append_gates.end())
+             it = _append_gates.emplace(key,AppendGate{}).first;
++          metric_count("server.write.gate_probe_calls",1);
+           if(it->second.active)
+-            return WriteResult{0,true};
++            {
++              metric_count("server.write.exclusive_gate_busy",1);
++              return WriteResult{0,true};
++            }
+           auto &gate = it->second;
+           if(offset < 0)
+             throw RpcError(EINVAL,"negative write offset");

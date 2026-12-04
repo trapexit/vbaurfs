@@ -1,0 +1,17 @@
+arm writeback: client args --no-direct-write --no-direct-read --metadata-cache-timeout 30 --attr-timeout 30 --eof-trust-timeout 30 --buffered-append
+PASS [writeback] primed hardlink read via ordinary open
+PASS [writeback] same-size overwrite exact at write-return and after flush
+PASS [writeback] partial-page EOF appends (crossing and same-page, positional)
+NOTE same-page O_APPEND append: kernel 5.14.0-570.154.1.el9_6.x86_64 keeps cached pages across direct writes; page-cache visibility is a documented known gap in writeback mode
+PASS [writeback] same-page O_APPEND append
+PASS [writeback] EOF growth through a hole from a partial page
+PASS [writeback] primed MAP_SHARED observes writes through the other name
+PASS [writeback] dirty existing MAP_SHARED vs writes over disjoint ranges
+PASS [writeback] server-paused appends and the primed alias visibility barrier
+PASS [writeback] same-inode rename(a, b) no-op and survivor rename
+PASS [writeback] directory/file rename, unlink survivor, fd-only write
+PASS [writeback] unrelated inode over removed names
+PASS [writeback] replacement rename and renameat2 exchange
+NOTE backend export has no user-xattr support; xattr routing via B verified only as EOPNOTSUPP
+PASS [writeback] out-of-band canonical loss (backend rename under the mount)
+PASS: hardlink visibility regression (writeback)

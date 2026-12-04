@@ -1,0 +1,459 @@
+{
+  "argv": [
+    "/dev/shm/vbaurfs-perf.dGC8pEjy/toolroot/usr/bin/fio",
+    "--name=randwrite-4k-qd32",
+    "--output-format=json",
+    "--output=/dev/shm/vbaurfs-next.ByIBvM/paired-20261122T145218Z-744240/run/small-suffix-small-suffix-20261122T145218Z-744240/t0091-randwrite-4k-qd32-candidate-r3-candidate.fio.tmp",
+    "--directory=/dev/shm/vbaurfs-next.ByIBvM/paired-20261122T145218Z-744240/run/small-suffix-small-suffix-20261122T145218Z-744240/mnt/t0091-randwrite-4k-qd32-candidate-r3-candidate/trials",
+    "--filename=/dev/shm/vbaurfs-next.ByIBvM/paired-20261122T145218Z-744240/run/small-suffix-small-suffix-20261122T145218Z-744240/mnt/t0091-randwrite-4k-qd32-candidate-r3-candidate/trials/t0091-randwrite-4k-qd32-candidate-r3-candidate.bin",
+    "--rw=randwrite",
+    "--bs=4k",
+    "--size=1g",
+    "--ioengine=external:/dev/shm/vbaurfs-perf.dGC8pEjy/toolroot/usr/lib64/fio/fio-libaio.so",
+    "--direct=1",
+    "--iodepth=32",
+    "--randseed=73003",
+    "--randrepeat=1",
+    "--number_ios=50000",
+    "--buffer_pattern=0x5a"
+  ],
+  "backend_file": "/dev/shm/vbaurfs-next.ByIBvM/paired-20261122T145218Z-744240/run/small-suffix-small-suffix-20261122T145218Z-744240/export/trials/t0091-randwrite-4k-qd32-candidate-r3-candidate.bin",
+  "binary_sha256": "d08c2b3682d47c891d9b0b80fb03c245e4dda1922de0faa568d7b4e7b048376a",
+  "end_epoch_ns": 1795359778074054774,
+  "execution_id": "t0091-randwrite-4k-qd32-candidate-r3-candidate",
+  "final_sha256": "2c06ade942ee3f17a048dd1064b2fab046a4bb95386d8bb41b68dc6711ac2af3",
+  "final_size": 1073741824,
+  "fio_write": {
+    "bw": 167364,
+    "bw_agg": 99.79206,
+    "bw_bytes": 171380753,
+    "bw_dev": 3948.484266,
+    "bw_max": 169808,
+    "bw_mean": 167016.0,
+    "bw_min": 164224,
+    "bw_samples": 2,
+    "clat_ns": {
+      "N": 50000,
+      "max": 3866796,
+      "mean": 758765.75872,
+      "min": 61661,
+      "percentile": {
+        "1.000000": 509952,
+        "10.000000": 593920,
+        "20.000000": 634880,
+        "30.000000": 667648,
+        "40.000000": 692224,
+        "5.000000": 561152,
+        "50.000000": 724992,
+        "60.000000": 757760,
+        "70.000000": 798720,
+        "80.000000": 856064,
+        "90.000000": 954368,
+        "95.000000": 1056768,
+        "99.000000": 1335296,
+        "99.500000": 1499136,
+        "99.900000": 2179072,
+        "99.950000": 2998272,
+        "99.990000": 3489792
+      },
+      "stddev": 178246.620824
+    },
+    "drop_ios": 0,
+    "io_bytes": 204800000,
+    "io_kbytes": 200000,
+    "iops": 41841.004184,
+    "iops_max": 42452,
+    "iops_mean": 41754.0,
+    "iops_min": 41056,
+    "iops_samples": 2,
+    "iops_stddev": 987.121067,
+    "lat_ns": {
+      "N": 50000,
+      "max": 3867643,
+      "mean": 762557.57632,
+      "min": 64817,
+      "stddev": 178203.255888
+    },
+    "runtime": 1195,
+    "short_ios": 0,
+    "slat_ns": {
+      "N": 50000,
+      "max": 21019,
+      "mean": 3791.8176,
+      "min": 767,
+      "stddev": 1965.658312
+    },
+    "total_ios": 50000
+  },
+  "higher_is_better": true,
+  "initial_sha256": "2c06ade942ee3f17a048dd1064b2fab046a4bb95386d8bb41b68dc6711ac2af3",
+  "metric_deltas": {
+    "client.append.retry_before_write:counter": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.append.retry_before_write:summary": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.async_bytes:counter": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.async_bytes:summary": {
+      "after_present": true,
+      "before_present": false,
+      "count_delta": 49999,
+      "total_delta": 204800000,
+      "type": "summary"
+    },
+    "client.write.async_flushes:counter": {
+      "after_present": true,
+      "before_present": false,
+      "count_delta": 1,
+      "total_delta": 49998,
+      "type": "counter"
+    },
+    "client.write.async_flushes:summary": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.buffered_bytes:counter": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.buffered_bytes:summary": {
+      "after_present": true,
+      "before_present": false,
+      "count_delta": 49999,
+      "total_delta": 204795904,
+      "type": "summary"
+    },
+    "client.write.buffered_chunks:counter": {
+      "after_present": true,
+      "before_present": false,
+      "count_delta": 1,
+      "total_delta": 49999,
+      "type": "counter"
+    },
+    "client.write.buffered_chunks:summary": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.coalesced_bytes:counter": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.coalesced_bytes:summary": {
+      "after_present": true,
+      "before_present": false,
+      "count_delta": 1,
+      "total_delta": 4096,
+      "type": "summary"
+    },
+    "client.write.coalesced_chunks:counter": {
+      "after_present": true,
+      "before_present": false,
+      "count_delta": 1,
+      "total_delta": 1,
+      "type": "counter"
+    },
+    "client.write.coalesced_chunks:summary": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.deferred_settles:counter": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.deferred_settles:summary": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.fh.accepted_bytes:counter": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.fh.accepted_bytes:summary": {
+      "after_present": true,
+      "before_present": false,
+      "count_delta": 50000,
+      "total_delta": 204800000,
+      "type": "summary"
+    },
+    "client.write.fh.latency_ns:counter": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.fh.latency_ns:summary": {
+      "after_present": true,
+      "before_present": false,
+      "count_delta": 50000,
+      "total_delta": 8920763049,
+      "type": "summary"
+    },
+    "client.write.fh.lock_wait_ns:counter": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.fh.lock_wait_ns:summary": {
+      "after_present": true,
+      "before_present": false,
+      "count_delta": 50000,
+      "total_delta": 8005403014,
+      "type": "summary"
+    },
+    "client.write.fh.requested_bytes:counter": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.fh.requested_bytes:summary": {
+      "after_present": true,
+      "before_present": false,
+      "count_delta": 50000,
+      "total_delta": 204800000,
+      "type": "summary"
+    },
+    "client.write.inflight_depth:counter": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.inflight_depth:summary": {
+      "after_present": true,
+      "before_present": false,
+      "count_delta": 49999,
+      "total_delta": 352490,
+      "type": "summary"
+    },
+    "client.write.retry_before_write:counter": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.retry_before_write:summary": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "client.write.sync_flushes:counter": {
+      "after_present": true,
+      "before_present": false,
+      "count_delta": 1,
+      "total_delta": 52,
+      "type": "counter"
+    },
+    "client.write.sync_flushes:summary": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "transport.send.direct:counter": {
+      "after_present": true,
+      "before_present": true,
+      "count_delta": 0,
+      "total_delta": 28021,
+      "type": "counter"
+    },
+    "transport.send.direct:summary": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "transport.send.direct_deferred:counter": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    },
+    "transport.send.direct_deferred:summary": {
+      "after_present": false,
+      "before_present": false,
+      "count_delta": null,
+      "total_delta": null,
+      "type": null
+    }
+  },
+  "metric_name": "fio_write_bw_bytes_per_second",
+  "pair_id": "randwrite-4k-qd32-candidate-r3-measured",
+  "pair_kind": "candidate",
+  "performance_value": 171380753,
+  "post_snapshot_unix_ns": 1795359778080079591,
+  "pre_snapshot_unix_ns": 1795359774749322391,
+  "rate_bytes_per_second": 171380753,
+  "repetition": 3,
+  "returncode": 0,
+  "role": "candidate",
+  "selected_metrics": {
+    "missing": [
+      "client.write.deferred_settles",
+      "client.write.retry_before_write",
+      "client.append.retry_before_write",
+      "transport.send.direct_deferred"
+    ],
+    "observations": {
+      "client.write.async_bytes": {
+        "summary": {
+          "count": 49999,
+          "max": 8192,
+          "min": 4096,
+          "total": 204800000
+        }
+      },
+      "client.write.async_flushes": {
+        "counter": {
+          "count": 1,
+          "max": 49998,
+          "min": 49998,
+          "total": 49998
+        }
+      },
+      "client.write.buffered_bytes": {
+        "summary": {
+          "count": 49999,
+          "max": 4096,
+          "min": 4096,
+          "total": 204795904
+        }
+      },
+      "client.write.buffered_chunks": {
+        "counter": {
+          "count": 1,
+          "max": 49999,
+          "min": 49999,
+          "total": 49999
+        }
+      },
+      "client.write.coalesced_bytes": {
+        "summary": {
+          "count": 1,
+          "max": 4096,
+          "min": 4096,
+          "total": 4096
+        }
+      },
+      "client.write.coalesced_chunks": {
+        "counter": {
+          "count": 1,
+          "max": 1,
+          "min": 1,
+          "total": 1
+        }
+      },
+      "client.write.fh.accepted_bytes": {
+        "summary": {
+          "count": 50000,
+          "max": 4096,
+          "min": 4096,
+          "total": 204800000
+        }
+      },
+      "client.write.fh.latency_ns": {
+        "summary": {
+          "count": 50000,
+          "max": 2929598,
+          "min": 3509,
+          "total": 8920763049
+        }
+      },
+      "client.write.fh.lock_wait_ns": {
+        "summary": {
+          "count": 50000,
+          "max": 2908571,
+          "min": 31,
+          "total": 8005403014
+        }
+      },
+      "client.write.fh.requested_bytes": {
+        "summary": {
+          "count": 50000,
+          "max": 4096,
+          "min": 4096,
+          "total": 204800000
+        }
+      },
+      "client.write.inflight_depth": {
+        "summary": {
+          "count": 49999,
+          "max": 16,
+          "min": 1,
+          "total": 352490
+        }
+      },
+      "client.write.sync_flushes": {
+        "counter": {
+          "count": 1,
+          "max": 52,
+          "min": 52,
+          "total": 52
+        }
+      },
+      "transport.send.direct": {
+        "counter": {
+          "count": 1,
+          "max": 28023,
+          "min": 28023,
+          "total": 28023
+        }
+      }
+    }
+  },
+  "start_epoch_ns": 1795359775754289139,
+  "start_utc": "2026-11-22T15:02:55.754298+00:00",
+  "status": "completed",
+  "warmup": false,
+  "workload": "randwrite-4k-qd32"
+}

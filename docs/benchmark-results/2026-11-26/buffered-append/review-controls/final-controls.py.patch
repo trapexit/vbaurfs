@@ -1,0 +1,16 @@
+--- a/final-controls.py
++++ b/final-controls.py
+@@ -44,8 +44,12 @@
+             g.Call(e.checked_write,fd,b'T'*16384).start().finish(2,'early local accept')
+             target=Path(fix.export)/'payload'; assert target.stat().st_size==0
+             c.send_signal(signal.SIGTERM)
++            try: early = c.wait(timeout=.5)
++            except subprocess.TimeoutExpired: pass
++            else: raise AssertionError(f'client exited {early} with an undrained append while server stopped')
+         finally:g.resume_server(fix.server.pid)
+-        rc=c.wait(timeout=12); data=target.read_bytes();assert data==b'T'*16384, len(data)
++        rc=c.wait(timeout=12); assert rc==0, ('not a graceful exit',rc)
++        data=target.read_bytes();assert data==b'T'*16384, len(data)
+         print(f'PASS: SIGTERM with open handle and accepted write; server resumed; client exited rc={rc}; 16384 exact backend bytes',flush=True)
+     finally:
+         if fix.server is not None: g.resume_server(fix.server.pid)

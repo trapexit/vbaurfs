@@ -1,0 +1,86 @@
+# Client RPC-count bounds for tools/test-rpc-counts.py (make test-rpc-counts).
+# Format: <step> <counter> <max> [<floor>]
+#   max   - the test fails when the observed count exceeds it;
+#   floor - a NOTE is printed when the observed count is below it (default
+#           max), so bounds can be tightened after an improvement.
+# Every step runs on its own fresh loopback mount (--attr-timeout 30
+# --entry-timeout 30), so counts are per step. Unlisted nonzero
+# client.rpc.*.requests counters fail, except ReadFH/Read (kernel readahead).
+#
+# Frozen 2026-11-27 on RHEL9 5.14 (protocol 17 working tree) from 9
+# fresh-fixture runs of this exact script; all non-GetAttr counts were
+# identical in every run. GetAttr carries a few extra stats from the host's
+# on-access scanner touching a fresh mount; for those rows floor is the
+# modal count and max the highest seen (create200: 403 x8, 404 x1). The
+# list/rename/fsync/append max also covers 9 earlier runs whose create step
+# wrote content (superseded: it drew 112-196 foreign opens per 200 files).
+# Protocol 18 (same day): write64k and fsync each fold their last buffer
+# and the fsync into one WriteFH, so their FSync rows are gone; any FSync
+# reappearing there is now an unlisted-RPC failure.
+# READDIRPLUS linking (same day): ls-l stats each entry as the listing
+# returns it, so linked records leave 2 GetAttr (mount root + directory)
+# instead of one LOOKUP per entry (2003 for 2000 files before). The list
+# step reads every name before its first stat: the kernel fills its
+# getdents buffer with the whole first window before any stat, so the
+# entries the kernel's adaptive mode then lists without READDIRPLUS still
+# need a LOOKUP each (observed 179 of 200 in 5 of 5 runs).
+
+mount     client.rpc.Hello.requests          1
+mount     client.rpc.GetAttr.requests        1
+
+write64k  client.rpc.Hello.requests          1
+write64k  client.rpc.Create.requests         1
+write64k  client.rpc.WriteFH.requests        1
+write64k  client.rpc.Release.requests        1
+write64k  client.rpc.GetAttr.requests        3
+
+stat      client.rpc.Hello.requests          1
+stat      client.rpc.GetAttr.requests        2
+
+create200 client.rpc.Hello.requests          1
+create200 client.rpc.Mkdir.requests          1
+create200 client.rpc.Create.requests         200
+create200 client.rpc.Release.requests        200
+create200 client.rpc.GetAttr.requests        404  403
+
+list      client.rpc.Hello.requests          1
+list      client.rpc.Open.requests           1
+list      client.rpc.ReadDirFH.requests      1
+list      client.rpc.ReadDirPlusFH.requests  1
+list      client.rpc.Release.requests        1
+list      client.rpc.GetAttr.requests        207  179
+
+ls-l      client.rpc.Hello.requests          1
+ls-l      client.rpc.Open.requests           1
+ls-l      client.rpc.ReadDirPlusFH.requests  1
+ls-l      client.rpc.Release.requests        1
+ls-l      client.rpc.GetAttr.requests        2
+
+rename    client.rpc.Hello.requests          1
+rename    client.rpc.Rename.requests         1
+rename    client.rpc.GetAttr.requests        6    4
+
+unlink    client.rpc.Hello.requests          1
+unlink    client.rpc.Unlink.requests         1
+unlink    client.rpc.GetAttr.requests        3
+
+fsync     client.rpc.Hello.requests          1
+fsync     client.rpc.Open.requests           1
+fsync     client.rpc.WriteFH.requests        1
+fsync     client.rpc.Release.requests        1
+fsync     client.rpc.GetAttr.requests        3    2
+
+append    client.rpc.Hello.requests          1
+append    client.rpc.Open.requests           1
+append    client.rpc.WriteFH.requests        8
+append    client.rpc.Release.requests        1
+append    client.rpc.GetAttr.requests        3    2
+
+# Four stats of one missing path require one server miss under the requested
+# 30-second entry TTL. Creation must replace the cached negative entry. The
+# maximum permits two out-of-band host-scanner GetAttrs in addition to the
+# mount-root and missing-path lookups observed on this host.
+missing   client.rpc.Hello.requests          1
+missing   client.rpc.Create.requests         1
+missing   client.rpc.Release.requests        1
+missing   client.rpc.GetAttr.requests        4    2

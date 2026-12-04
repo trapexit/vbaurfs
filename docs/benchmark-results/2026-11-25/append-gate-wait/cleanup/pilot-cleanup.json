@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "post-study-pilot-runtime-cleanup",
+  "campaign_relationship": "separate pilot, outside the retained 36-arm campaign",
+  "runtime_prefix": "/dev/shm/vbaurfs-next-perf.hoKe9L.pilot.append-wait",
+  "process_comm_scope": [
+    "append-probe",
+    "vbaurfs-client",
+    "vbaurfs-server"
+  ],
+  "hosts": {
+    "iml39.nyp-lab.ms.com": {
+      "runtime_directory": "/dev/shm/vbaurfs-next-perf.hoKe9L.pilot.append-wait.server",
+      "generated_files_removed": [
+        "append-probe",
+        "auth.token",
+        "export/vbaurfs-probe-shared-0",
+        "export/vbaurfs-probe-shared-1",
+        "export/vbaurfs-probe-shared-2",
+        "export/vbaurfs-probe-shared-3",
+        "export/vbaurfs-probe-shared-warm",
+        "server-config.ini",
+        "server-metrics.csv",
+        "server.log",
+        "server.pid",
+        "vbaurfs-server"
+      ],
+      "directories_removed_in_order": [
+        "/dev/shm/vbaurfs-next-perf.hoKe9L.pilot.append-wait.server/export",
+        "/dev/shm/vbaurfs-next-perf.hoKe9L.pilot.append-wait.server"
+      ],
+      "matching_processes_before": 0,
+      "matching_processes_after": 0,
+      "matching_mounts_before": 0,
+      "matching_mounts_after": 0,
+      "runtime_directory_present_after": false,
+      "cleanup_completed_utc": "2026-11-25T20:55:57Z"
+    },
+    "iml310.nyp-lab.ms.com": {
+      "runtime_directory": "/dev/shm/vbaurfs-next-perf.hoKe9L.pilot.append-wait.client",
+      "generated_files_removed": [
+        "results/shared-client-a.log",
+        "results/shared-client-b.log",
+        "results/shared-warmup.json",
+        "results/shared.results.jsonl"
+      ],
+      "directories_removed_in_order": [
+        "/dev/shm/vbaurfs-next-perf.hoKe9L.pilot.append-wait.client/results",
+        "/dev/shm/vbaurfs-next-perf.hoKe9L.pilot.append-wait.client"
+      ],
+      "matching_processes_before": 0,
+      "matching_processes_after": 0,
+      "matching_mounts_before": 0,
+      "matching_mounts_after": 0,
+      "runtime_directory_present_after": false,
+      "cleanup_completed_utc": "2026-11-25T20:55:56Z"
+    }
+  }
+}

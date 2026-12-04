@@ -1,0 +1,42 @@
+--- /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-write-cause.pGQ5UvOk/legacy/src/client.cpp	2026-11-21 18:18:45.000000000 -0500
++++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-write-cause.pGQ5UvOk/legacy-local-xattr-only/src/client.cpp	2026-11-23 02:24:13.568099000 -0500
+@@ -6326,20 +6326,27 @@
+                  char *value,
+                  const size_t size)
+ {
+-  return fuse_guard("client.fuse.getxattr.latency_ns",[&]() -> int {
+-    // The server refuses these namespaces before resolving the path, so
+-    // answer locally. Kernel audit reads security.capability for every
+-    // inode a path syscall touches, and ls -l reads security.selinux per
+-    // entry; each would otherwise cost a round trip that cannot succeed.
+-    // ENODATA is getxattr(2)'s errno for an attribute the caller has no
+-    // access to (the kernel already answers trusted.* that way for
+-    // unprivileged callers), and it keeps ls -l from reporting an error
+-    // for every entry.
+-    if(vbaurfs::xattr_namespace_restricted(name))
+-      {
++  // The server refuses these namespaces before resolving the path, so
++  // answer locally. Kernel audit reads security.capability for every
++  // inode a path syscall touches, and ls -l reads security.selinux per
++  // entry; each would otherwise cost a round trip that cannot succeed.
++  // ENODATA is getxattr(2)'s errno for an attribute the caller has no
++  // access to (the kernel already answers trusted.* that way for
++  // unprivileged callers), and it keeps ls -l from reporting an error
++  // for every entry.
++  //
++  // A locally answered xattr probe cannot observe file contents. Do not
++  // enter the shared settle path here: kernel audit probes this namespace
++  // around ordinary writes, so settling would drain every deferred write
++  // and serialize the writer's no-drain window.
++  if(vbaurfs::xattr_namespace_restricted(name))
++    {
++      return fuse_guard<false>("client.fuse.getxattr.latency_ns",[&]() -> int {
+         metric_count("client.xattr.restricted_local");
+         return -ENODATA;
+-      }
++      });
++    }
++  return fuse_guard("client.fuse.getxattr.latency_ns",[&]() -> int {
+     RequestCredentialsScope request_credentials(ctx);
+     const auto data = g_fs->getxattr(path,name);
+     return finish_xattr_reply(data,value,size);

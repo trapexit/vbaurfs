@@ -1,0 +1,26 @@
+# client sha256 c1e138e813dd34faa036bf6eba2d598d533b5d50fdec2c2f9fb08517b0d6bbf8
+PASS initial size via listing
+PASS local growth seen by re-listing (got 100)
+PASS local truncate seen by re-listing (got 3)
+PASS local chmod seen by re-listing (got 600)
+PASS hardlinked names share st_ino in one listing
+PASS write via h00 seen via f00 stat
+PASS read via f00 sees h00 write
+PASS backend growth visible after attr timeout
+PASS backend growth visible via listing after attr timeout
+PASS backend replace visible after entry timeout
+PASS replaced content readable
+PASS old name gone after local rename
+PASS renamed name keeps inode
+PASS listing reflects rename/unlink
+PASS 2000-entry listing sizes exact
+PASS write after big listing seen by re-listing
+PASS stale window chmod+append: target listed after the change
+PASS stale window chmod+append: mode kept (got 604)
+PASS stale window chmod+append: size kept (got 40)
+PASS stale window truncate: target listed after the change
+PASS stale window truncate: size kept (got 4)
+PASS stale window rename-over: replacement size (got 7)
+PASS stale window rename-over: replacement content
+PASS client exit status 0
+ALL PASS

@@ -1,0 +1,15 @@
+PAIRED_RAW_RECEIPTS_VALIDATED executions=78 qd1_raw=39 append_raw=39 measured_pairs=36
+METRICS rederived=78 pre_boundary=complete snapshots have count/total/min/max, never percentiles
+CLEANUP complete=true errors=0 clients=0 mounts=0 owned_server=false
+COMPARISON randwrite-4k-qd1
+  candidate_vs_baseline median=4.965035x range=4.564460..5.741379 faster=9 slower=0 outside_placebo=True
+  placebo_vs_baseline median=1.000733x range=0.918628..1.073485 faster=5 slower=4 outside_placebo=True
+COMPARISON append-microprobe
+  candidate_vs_baseline median=1.002694x range=0.886619..1.083664 faster=5 slower=4 outside_placebo=False
+  placebo_vs_baseline median=0.987183x range=0.912619..1.146832 faster=3 slower=6 outside_placebo=False
+MECHANISM randwrite-4k-qd1 role=baseline MiB/s=28.492 max_inflight=1 sync_flushes=9998.0 (observed=18/18) deferred_settles=absent write_fh_payload=40960000.0 (observed=18/18) write_fh_calls=10000.0 (observed=18/18) fh_rpc_mean_us=119.37631105 (observed=18/18)
+MECHANISM randwrite-4k-qd1 role=candidate MiB/s=138.520 max_inflight=16 sync_flushes=144 (observed=7/9) deferred_settles=absent write_fh_payload=40960000 (observed=9/9) write_fh_calls=10000 (observed=9/9) fh_rpc_mean_us=7.9266749 (observed=9/9)
+MECHANISM randwrite-4k-qd1 role=placebo MiB/s=27.982 max_inflight=1 sync_flushes=9998 (observed=9/9) deferred_settles=absent write_fh_payload=40960000 (observed=9/9) write_fh_calls=10000 (observed=9/9) fh_rpc_mean_us=123.2143028 (observed=9/9)
+MECHANISM append role=baseline us/op=202.907 process_cpu_us/op=9.236
+MECHANISM append role=candidate us/op=201.309 process_cpu_us/op=9.098
+MECHANISM append role=placebo us/op=200.485 process_cpu_us/op=9.833

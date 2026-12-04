@@ -1,0 +1,24 @@
+NEGOTIATED DIALECT
+19 Selected protocol SMB3_11
+(The separate earlier interactive smoke also logged Selected protocol SMB3_11.)
+
+AUTHENTICATION EXAMPLE
+Auth: [SMB2,(null)] user [NETCMPX]\[musumeci] at [Fri, 20 Nov 2026 01:23:31.638340 EST] with [NTLMv2] status [NT_STATUS_OK] workstation [IML310] remote host [ipv4:10.253.3.18:56836] became [NETCMPXAH]\[musumeci] [S-1-5-21-322972905-3679551489-718279405-682766]. local host [ipv4:10.253.3.139:29438]
+
+SIGNED BASELINE EXAMPLES
+iml310 (ipv4:10.253.3.18:56836) signed connect to service bench initially as user musumeci (uid=340883, gid=7657) (pid 1440108)
+putting file /dev/shm/netcmp-xAhPJq/samba/staging/smoke-source.bin as \smoke-put.bin signed SMB2 message (sign_algo_id=2)
+signed SMB2 message (sign_algo_id=2)
+
+ENCRYPTED ARM PROOF
+negotiated dialect[SMB3_11] against server[10.253.3.139]
+NTLMSSP_NEGOTIATE_SEAL
+session setup ok
+smb2_signing_encrypt_pdu: Encrypted SMB2 message
+tconx ok
+smb2_signing_encrypt_pdu: Encrypted SMB2 message
+
+The server's generic tree-connect text says "signed connect" for both shares.
+For the encrypted arm, the client's level-5 log explicitly records Encrypted SMB2
+messages before and after tconx; encryption-probe.stderr is the raw receipt.
+The exact cipher identifier was not printed by this log and is not claimed.

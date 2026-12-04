@@ -1,0 +1,43 @@
+Current-client validation verification receipt
+Date: 2026-11-21
+
+The checks below were executed directly against the packaged raw receipts,
+documentation, and artifact identities using absolute paths. Each listed check
+completed successfully. The raw-summary comparison used a newly created
+scratch extraction under TMPDIR, not a previously generated summary.
+
+ANALYZER_OK CURRENT_CLIENT_ANALYSIS_COMPLETE trials=189
+CMP_OK: packaged summary reproduced byte-for-byte
+SUMMARY_SHA256 f371b8a30676c2dc72644255ccae32a0c99aa7a20971334fd0c6ab36d2eddfb1  recreated-summary.json
+SUMMARY_SHA256 f371b8a30676c2dc72644255ccae32a0c99aa7a20971334fd0c6ab36d2eddfb1  discovery-current-summary.json
+
+ARCHIVE_OK discovery-current-results.tar.gz entries 311 unsafe_paths=0 relative_symlinks 0 known_excluded_helper_links 0
+ARCHIVE_OK discovery-current-replay-inputs.tar.gz entries 84 unsafe_paths=0 relative_symlinks 16 known_excluded_helper_links 1
+ARCHIVE_OK closeout-source.tar entries 193 unsafe_paths=0 relative_symlinks 0 known_excluded_helper_links 0
+
+The one absent symlink target is the deliberately excluded private fusermount3
+referenced only by a toolroot RPM build-ID symlink. It is not a runtime replay
+input. All other replay symlink targets were present and all link targets stayed
+inside the archive.
+
+TABLE_OK seven_rows_match_raw_summary
+
+LINK_OK README.md -> docs/benchmark-results/2026-11-21/current-client-validation/README.md
+LINK_OK docs/network-filesystem-comparison.md -> docs/benchmark-results/2026-11-21/current-client-validation/README.md
+LINK_OK docs/benchmark-results/2026-11-21/protocol-closeout/README.md -> docs/benchmark-results/2026-11-21/current-client-validation/README.md
+LINK_OK docs/benchmark-results/2026-11-21/current-client-validation/README.md -> docs/benchmark-results/2026-11-21/current-client-validation/verification.txt
+LINKS_OK four_explicit_edges_two_expected_targets
+
+The complete JSON analyzer contains 147 measured matrix trials, excludes 21
+warm-ups and 21 capability checks, and checks the 42 QD1/QD32 FIO receipts for
+one successful direct-I/O job, the expected engine and queue depth, and
+nonzero completed bytes. The QD1 receipts each contain 10,000 completed writes;
+the QD32 invocation's five-second time-based setting is preserved in the
+byte-identical workload script and its recorded runtime field.
+
+There are three inbound documentation links to this bundle and one link to this
+receipt. They intentionally denote two unique target files, not four unique
+files. The link check verifies each edge and its resolved target.
+
+The SHA256SUMS manifest is generated after this receipt is complete. It covers
+all nine regular files in the bundle other than the manifest itself.

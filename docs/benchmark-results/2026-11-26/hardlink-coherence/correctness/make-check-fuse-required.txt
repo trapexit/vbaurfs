@@ -1,0 +1,605 @@
+make[1]: warning: -j1 forced in submake: resetting jobserver mode.
+make[1]: Entering directory '/v/campus/vi/appl/msml/workspace/data/musumeci/dev/vbaurfs'
+build/vbaurfs-tests
+PASS fuse_identity_index_targets_match_original_scan
+PASS test_pool_handshake_rejects_auth_failed
+PASS test_pool_handshake_rejects_version_mismatch
+PASS test_pool_reader_fails_on_unexpected_request_id
+PASS test_pool_serves_valid_reply_then_fails_on_bad_frame
+PASS test_fuse_status_from_errnum
+PASS test_metric_slow_paths_inert_after_destroy
+PASS test_pool_sink_overflow_discards_and_stays_in_sync
+PASS test_pool_request_deadline_throws_within_deadline
+PASS test_pool_late_response_after_deadline_detached_sink
+PASS test_pool_late_response_after_deadline_attached_sink_discarded
+PASS test_pool_recovery_after_idle_gap
+PASS test_pool_handshake_write_timeout_on_unread_socket
+PASS test_pool_small_suffix_direct_send_boundary
+PASS test_pool_small_suffix_queues_with_outstanding_request
+PASS test_pool_small_suffix_partial_send_preserves_frame_and_order
+PASS test_pool_direct_send_frames_never_interleave
+PASS test_pool_direct_send_full_socket_honours_deadline
+PASS test_batch_rollback_not_admitted
+PASS test_metrics_env_parsers_and_dump_format
+PASS decode_message_header_rejects_opcode_equal_to_count
+PASS decode_message_header_rejects_opcode_above_count
+PASS decode_message_header_rejects_opcode_max_u16
+PASS decode_message_header_accepts_highest_valid_opcode
+PASS decode_message_header_still_rejects_bad_magic
+PASS decode_message_header_still_rejects_wrong_version
+PASS decode_message_header_still_rejects_oversize_payload
+PASS buffered_socket_reader_consume_clamps_to_available
+PASS recv_message_header_oversize_payload_throws
+PASS io_timeout_idle_stall_throws_and_retries
+PASS io_timeout_partial_header_stall_is_partial
+PASS io_timeout_disabled_blocks_indefinitely
+PASS wire_send_recv_header_round_trip_no_payload
+PASS wire_send_recv_round_trip_prefix_only_payload
+PASS wire_send_recv_round_trip_suffix_only_payload
+PASS wire_send_recv_round_trip_prefix_and_suffix_payload
+PASS wire_header_layout_is_exact_32_bytes
+PASS wire_recv_rejects_bad_magic
+PASS wire_recv_rejects_wrong_version
+PASS wire_recv_rejects_oversize_payload
+PASS wire_recv_eof_before_header_returns_false
+PASS wire_send_rejects_oversize_payload
+PASS wire_send_rejects_null_data_with_nonzero_size
+PASS wire_send_messages_rejects_null_data_with_nonzero_size
+PASS wire_send_messages_stack_branch_round_trip
+PASS wire_send_messages_heap_branch_round_trip
+PASS wire_send_messages_empty_vector_is_noop
+PASS wire_send_messages_rejects_oversize_payload
+PASS wire_read_fully_eof_mid_stream_returns_false
+PASS wire_read_fully_zero_size_succeeds
+PASS buffer_view_default_ctor_is_empty
+PASS buffer_view_from_vector_carries_pointer_and_size
+PASS buffer_view_from_raw_buffer_carries_pointer_and_size
+PASS buffer_view_from_raw_buffer_empty_is_empty
+PASS buffer_reader_from_raw_buffer_round_trip
+PASS buffer_reader_from_empty_raw_buffer_expect_end_succeeds
+PASS buffer_reader_from_empty_raw_buffer_short_read_throws
+PASS buffer_reader_from_raw_buffer_does_not_copy
+PASS protocol_magic_is_vbau_ascii
+PASS handshake_magic_is_vbah_ascii
+PASS protocol_version_matches_v17
+PASS handshake_ack_wire_contract_is_pinned
+PASS invalid_credential_id_is_uint32_max
+PASS max_payload_size_is_16_mib
+PASS max_read_request_size_is_8_mib
+PASS max_write_size_is_8_mib
+PASS read_write_chunk_size_splits_at_the_cap
+PASS max_payload_fits_under_u32
+PASS buffer_writer_take_returns_full_payload
+PASS buffer_writer_reusable_after_take
+PASS opcode_name_known_opcodes
+PASS opcode_numeric_values_are_wire_contract
+PASS opcode_underlying_type_is_uint16
+PASS opcode_name_unknown_returns_sentinel
+PASS opcode_name_zero_is_unknown
+PASS opcode_name_returns_stable_pointer
+PASS buffer_writer_reserve_does_not_change_size
+PASS buffer_reader_string_view_advances_cursor
+PASS buffer_reader_expect_end_on_empty_buffer
+PASS buffer_writer_bytes_full_byte_range_round_trip
+PASS raw_buffer_default_ctor_is_empty
+PASS raw_buffer_sized_ctor_sets_size_and_capacity
+PASS raw_buffer_reserve_grows_capacity_only
+PASS raw_buffer_resize_uninitialized_sets_size
+PASS raw_buffer_clear_zeros_size_keeps_capacity
+PASS raw_buffer_move_ctor_steals_storage
+PASS raw_buffer_move_assign_steals_storage_and_frees_old
+PASS raw_buffer_self_move_assign_is_safe
+PASS raw_buffer_reserve_preserves_existing_bytes
+PASS raw_buffer_swap_exchanges_storage
+PASS raw_buffer_swap_empty_with_populated
+PASS raw_buffer_swap_capacity_neq_size
+PASS raw_buffer_self_swap_is_safe
+PASS raw_buffer_resize_grow_past_capacity_reallocs
+PASS raw_buffer_resize_uninitialized_does_not_zero_tail
+PASS raw_buffer_resize_grow_from_empty_size_keeps_no_garbage
+PASS raw_buffer_clear_then_reuse_keeps_pointer
+PASS buffer_writer_reader_u16_round_trip
+PASS buffer_writer_reader_u32_round_trip
+PASS buffer_writer_reader_u64_round_trip
+PASS buffer_writer_reader_signed_round_trip
+PASS buffer_reader_short_read_throws
+PASS buffer_reader_short_u64_throws
+PASS buffer_reader_expect_end_succeeds_on_consumed
+PASS buffer_reader_expect_end_throws_on_trailing
+PASS buffer_writer_u16_emits_big_endian_bytes
+PASS buffer_writer_u32_emits_big_endian_bytes
+PASS buffer_writer_u64_emits_big_endian_bytes
+PASS buffer_writer_i32_negative_one_emits_all_ones
+PASS buffer_writer_i32_int_min_emits_msb_only
+PASS buffer_writer_i64_int_min_emits_msb_only
+PASS buffer_reader_u16_decodes_big_endian
+PASS buffer_reader_u32_decodes_big_endian
+PASS buffer_reader_u64_decodes_big_endian
+PASS buffer_writer_string_length_prefix_is_big_endian_u32
+PASS buffer_writer_overwrite_u32_emits_big_endian_bytes
+PASS buffer_writer_bytes_roundtrip
+PASS buffer_writer_bytes_zero_size_is_noop
+PASS buffer_reader_bytes_view_zero_returns_nullptr
+PASS buffer_reader_bytes_view_overflow_safe
+PASS buffer_writer_reader_string_round_trip
+PASS buffer_reader_string_view_does_not_alloc
+PASS buffer_reader_string_view_empty_safe
+PASS buffer_reader_string_throws_when_length_prefix_exceeds_buffer
+PASS buffer_reader_string_view_throws_when_length_prefix_exceeds_buffer
+PASS buffer_reader_string_throws_when_length_prefix_truncated
+PASS buffer_reader_short_read_is_plain_runtime_error_not_rpc_error
+PASS buffer_writer_overwrite_u32_in_range
+PASS buffer_writer_overwrite_u32_out_of_range_throws
+PASS rpc_error_carries_errnum_and_message
+PASS request_credentials_valid_predicate
+PASS redact_config_auth_token_clears_raw_token
+PASS redact_config_auth_token_only_matches_exact_key
+PASS redact_config_auth_token_clears_multiline_token
+PASS decode_message_header_accepts_fixed_size_wire_view
+PASS encoded_message_header_view_rejects_wrong_size_buffer
+PASS parse_endpoint_basic
+PASS parse_endpoint_ipv4
+PASS parse_endpoint_uses_last_colon_for_ipv6_like
+PASS parse_endpoint_no_colon_throws
+PASS parse_endpoint_empty_host_throws
+PASS parse_endpoint_empty_port_throws
+PASS parse_endpoint_port_out_of_range_throws
+PASS parse_endpoint_non_numeric_port_throws
+PASS parse_endpoint_port_zero_is_accepted
+PASS parse_endpoint_leading_zero_port_is_accepted
+PASS parse_endpoint_plus_sign_port_throws
+PASS parse_endpoint_negative_port_throws
+PASS parse_endpoint_leading_whitespace_port_throws
+PASS parse_endpoint_trailing_whitespace_port_throws
+PASS parse_endpoint_hex_port_throws
+PASS parse_endpoint_just_colon_throws
+PASS serialize_stat_round_trip
+PASS deserialize_stat_transmits_rdev_and_dev
+PASS serialize_statvfs_round_trip
+PASS serialize_statx_round_trip
+PASS resolve_export_path_basic
+PASS resolve_export_path_root_returns_export_root
+PASS resolve_export_path_empty_returns_export_root
+PASS resolve_export_path_collapses_double_slashes
+PASS resolve_export_path_drops_dot_segments
+PASS resolve_export_path_strips_trailing_slash
+PASS resolve_export_path_traversal_dotdot_throws
+PASS resolve_export_path_dotdot_at_start_throws
+PASS resolve_export_path_embedded_nul_throws
+PASS resolve_export_path_reuses_caller_storage
+PASS resolve_export_path_leading_double_slash_collapses
+PASS resolve_export_path_trailing_double_slash_stripped
+PASS resolve_export_path_export_root_with_trailing_slash_kept_verbatim
+PASS resolve_export_path_dotdot_as_substring_is_allowed
+PASS resolve_export_path_single_dot_segment_dropped_at_start
+PASS resolve_export_path_no_leading_slash_works
+PASS resolve_export_path_dotdot_in_middle_throws
+PASS serialize_stat_wire_byte_layout_is_exact
+PASS serialize_statvfs_wire_byte_layout_is_exact
+PASS serialize_statx_wire_byte_layout_is_exact
+PASS sanitize_open_flags_accepts_standard_modes
+PASS sanitize_open_flags_accepts_standard_behaviour_bits
+PASS sanitize_existing_open_flags_rejects_creation_flags
+PASS sanitize_open_flags_rejects_bad_access_mode
+PASS sanitize_open_flags_rejects_path_and_tmpfile
+PASS test_default_fuse_max_pages_clamps_to_page_size
+PASS test_read_auth_token_file_accepts_600_and_trims
+PASS test_read_auth_token_file_rejects_group_other_readable
+PASS test_read_auth_token_file_rejects_symlink
+PASS test_read_auth_token_file_rejects_directory
+PASS test_read_auth_token_file_rejects_empty_after_trim
+PASS test_read_auth_token_file_rejects_oversize
+PASS test_read_auth_token_file_rejects_missing_file
+
+189 passed, 0 failed (189 total)
+VBAURFS_METRICS=1 build/vbaurfs-tests
+PASS fuse_identity_index_targets_match_original_scan
+PASS test_pool_handshake_rejects_auth_failed
+PASS test_pool_handshake_rejects_version_mismatch
+PASS test_pool_reader_fails_on_unexpected_request_id
+PASS test_pool_serves_valid_reply_then_fails_on_bad_frame
+PASS test_fuse_status_from_errnum
+PASS test_metric_slow_paths_inert_after_destroy
+PASS test_pool_sink_overflow_discards_and_stays_in_sync
+PASS test_pool_request_deadline_throws_within_deadline
+PASS test_pool_late_response_after_deadline_detached_sink
+PASS test_pool_late_response_after_deadline_attached_sink_discarded
+PASS test_pool_recovery_after_idle_gap
+PASS test_pool_handshake_write_timeout_on_unread_socket
+PASS test_pool_small_suffix_direct_send_boundary
+PASS test_pool_small_suffix_queues_with_outstanding_request
+PASS test_pool_small_suffix_partial_send_preserves_frame_and_order
+PASS test_pool_direct_send_frames_never_interleave
+PASS test_pool_direct_send_full_socket_honours_deadline
+PASS test_batch_rollback_not_admitted
+PASS test_metrics_env_parsers_and_dump_format
+PASS decode_message_header_rejects_opcode_equal_to_count
+PASS decode_message_header_rejects_opcode_above_count
+PASS decode_message_header_rejects_opcode_max_u16
+PASS decode_message_header_accepts_highest_valid_opcode
+PASS decode_message_header_still_rejects_bad_magic
+PASS decode_message_header_still_rejects_wrong_version
+PASS decode_message_header_still_rejects_oversize_payload
+PASS buffered_socket_reader_consume_clamps_to_available
+PASS recv_message_header_oversize_payload_throws
+PASS io_timeout_idle_stall_throws_and_retries
+PASS io_timeout_partial_header_stall_is_partial
+PASS io_timeout_disabled_blocks_indefinitely
+PASS wire_send_recv_header_round_trip_no_payload
+PASS wire_send_recv_round_trip_prefix_only_payload
+PASS wire_send_recv_round_trip_suffix_only_payload
+PASS wire_send_recv_round_trip_prefix_and_suffix_payload
+PASS wire_header_layout_is_exact_32_bytes
+PASS wire_recv_rejects_bad_magic
+PASS wire_recv_rejects_wrong_version
+PASS wire_recv_rejects_oversize_payload
+PASS wire_recv_eof_before_header_returns_false
+PASS wire_send_rejects_oversize_payload
+PASS wire_send_rejects_null_data_with_nonzero_size
+PASS wire_send_messages_rejects_null_data_with_nonzero_size
+PASS wire_send_messages_stack_branch_round_trip
+PASS wire_send_messages_heap_branch_round_trip
+PASS wire_send_messages_empty_vector_is_noop
+PASS wire_send_messages_rejects_oversize_payload
+PASS wire_read_fully_eof_mid_stream_returns_false
+PASS wire_read_fully_zero_size_succeeds
+PASS buffer_view_default_ctor_is_empty
+PASS buffer_view_from_vector_carries_pointer_and_size
+PASS buffer_view_from_raw_buffer_carries_pointer_and_size
+PASS buffer_view_from_raw_buffer_empty_is_empty
+PASS buffer_reader_from_raw_buffer_round_trip
+PASS buffer_reader_from_empty_raw_buffer_expect_end_succeeds
+PASS buffer_reader_from_empty_raw_buffer_short_read_throws
+PASS buffer_reader_from_raw_buffer_does_not_copy
+PASS protocol_magic_is_vbau_ascii
+PASS handshake_magic_is_vbah_ascii
+PASS protocol_version_matches_v17
+PASS handshake_ack_wire_contract_is_pinned
+PASS invalid_credential_id_is_uint32_max
+PASS max_payload_size_is_16_mib
+PASS max_read_request_size_is_8_mib
+PASS max_write_size_is_8_mib
+PASS read_write_chunk_size_splits_at_the_cap
+PASS max_payload_fits_under_u32
+PASS buffer_writer_take_returns_full_payload
+PASS buffer_writer_reusable_after_take
+PASS opcode_name_known_opcodes
+PASS opcode_numeric_values_are_wire_contract
+PASS opcode_underlying_type_is_uint16
+PASS opcode_name_unknown_returns_sentinel
+PASS opcode_name_zero_is_unknown
+PASS opcode_name_returns_stable_pointer
+PASS buffer_writer_reserve_does_not_change_size
+PASS buffer_reader_string_view_advances_cursor
+PASS buffer_reader_expect_end_on_empty_buffer
+PASS buffer_writer_bytes_full_byte_range_round_trip
+PASS raw_buffer_default_ctor_is_empty
+PASS raw_buffer_sized_ctor_sets_size_and_capacity
+PASS raw_buffer_reserve_grows_capacity_only
+PASS raw_buffer_resize_uninitialized_sets_size
+PASS raw_buffer_clear_zeros_size_keeps_capacity
+PASS raw_buffer_move_ctor_steals_storage
+PASS raw_buffer_move_assign_steals_storage_and_frees_old
+PASS raw_buffer_self_move_assign_is_safe
+PASS raw_buffer_reserve_preserves_existing_bytes
+PASS raw_buffer_swap_exchanges_storage
+PASS raw_buffer_swap_empty_with_populated
+PASS raw_buffer_swap_capacity_neq_size
+PASS raw_buffer_self_swap_is_safe
+PASS raw_buffer_resize_grow_past_capacity_reallocs
+PASS raw_buffer_resize_uninitialized_does_not_zero_tail
+PASS raw_buffer_resize_grow_from_empty_size_keeps_no_garbage
+PASS raw_buffer_clear_then_reuse_keeps_pointer
+PASS buffer_writer_reader_u16_round_trip
+PASS buffer_writer_reader_u32_round_trip
+PASS buffer_writer_reader_u64_round_trip
+PASS buffer_writer_reader_signed_round_trip
+PASS buffer_reader_short_read_throws
+PASS buffer_reader_short_u64_throws
+PASS buffer_reader_expect_end_succeeds_on_consumed
+PASS buffer_reader_expect_end_throws_on_trailing
+PASS buffer_writer_u16_emits_big_endian_bytes
+PASS buffer_writer_u32_emits_big_endian_bytes
+PASS buffer_writer_u64_emits_big_endian_bytes
+PASS buffer_writer_i32_negative_one_emits_all_ones
+PASS buffer_writer_i32_int_min_emits_msb_only
+PASS buffer_writer_i64_int_min_emits_msb_only
+PASS buffer_reader_u16_decodes_big_endian
+PASS buffer_reader_u32_decodes_big_endian
+PASS buffer_reader_u64_decodes_big_endian
+PASS buffer_writer_string_length_prefix_is_big_endian_u32
+PASS buffer_writer_overwrite_u32_emits_big_endian_bytes
+PASS buffer_writer_bytes_roundtrip
+PASS buffer_writer_bytes_zero_size_is_noop
+PASS buffer_reader_bytes_view_zero_returns_nullptr
+PASS buffer_reader_bytes_view_overflow_safe
+PASS buffer_writer_reader_string_round_trip
+PASS buffer_reader_string_view_does_not_alloc
+PASS buffer_reader_string_view_empty_safe
+PASS buffer_reader_string_throws_when_length_prefix_exceeds_buffer
+PASS buffer_reader_string_view_throws_when_length_prefix_exceeds_buffer
+PASS buffer_reader_string_throws_when_length_prefix_truncated
+PASS buffer_reader_short_read_is_plain_runtime_error_not_rpc_error
+PASS buffer_writer_overwrite_u32_in_range
+PASS buffer_writer_overwrite_u32_out_of_range_throws
+PASS rpc_error_carries_errnum_and_message
+PASS request_credentials_valid_predicate
+PASS redact_config_auth_token_clears_raw_token
+PASS redact_config_auth_token_only_matches_exact_key
+PASS redact_config_auth_token_clears_multiline_token
+PASS decode_message_header_accepts_fixed_size_wire_view
+PASS encoded_message_header_view_rejects_wrong_size_buffer
+PASS parse_endpoint_basic
+PASS parse_endpoint_ipv4
+PASS parse_endpoint_uses_last_colon_for_ipv6_like
+PASS parse_endpoint_no_colon_throws
+PASS parse_endpoint_empty_host_throws
+PASS parse_endpoint_empty_port_throws
+PASS parse_endpoint_port_out_of_range_throws
+PASS parse_endpoint_non_numeric_port_throws
+PASS parse_endpoint_port_zero_is_accepted
+PASS parse_endpoint_leading_zero_port_is_accepted
+PASS parse_endpoint_plus_sign_port_throws
+PASS parse_endpoint_negative_port_throws
+PASS parse_endpoint_leading_whitespace_port_throws
+PASS parse_endpoint_trailing_whitespace_port_throws
+PASS parse_endpoint_hex_port_throws
+PASS parse_endpoint_just_colon_throws
+PASS serialize_stat_round_trip
+PASS deserialize_stat_transmits_rdev_and_dev
+PASS serialize_statvfs_round_trip
+PASS serialize_statx_round_trip
+PASS resolve_export_path_basic
+PASS resolve_export_path_root_returns_export_root
+PASS resolve_export_path_empty_returns_export_root
+PASS resolve_export_path_collapses_double_slashes
+PASS resolve_export_path_drops_dot_segments
+PASS resolve_export_path_strips_trailing_slash
+PASS resolve_export_path_traversal_dotdot_throws
+PASS resolve_export_path_dotdot_at_start_throws
+PASS resolve_export_path_embedded_nul_throws
+PASS resolve_export_path_reuses_caller_storage
+PASS resolve_export_path_leading_double_slash_collapses
+PASS resolve_export_path_trailing_double_slash_stripped
+PASS resolve_export_path_export_root_with_trailing_slash_kept_verbatim
+PASS resolve_export_path_dotdot_as_substring_is_allowed
+PASS resolve_export_path_single_dot_segment_dropped_at_start
+PASS resolve_export_path_no_leading_slash_works
+PASS resolve_export_path_dotdot_in_middle_throws
+PASS serialize_stat_wire_byte_layout_is_exact
+PASS serialize_statvfs_wire_byte_layout_is_exact
+PASS serialize_statx_wire_byte_layout_is_exact
+PASS sanitize_open_flags_accepts_standard_modes
+PASS sanitize_open_flags_accepts_standard_behaviour_bits
+PASS sanitize_existing_open_flags_rejects_creation_flags
+PASS sanitize_open_flags_rejects_bad_access_mode
+PASS sanitize_open_flags_rejects_path_and_tmpfile
+PASS test_default_fuse_max_pages_clamps_to_page_size
+PASS test_read_auth_token_file_accepts_600_and_trims
+PASS test_read_auth_token_file_rejects_group_other_readable
+PASS test_read_auth_token_file_rejects_symlink
+PASS test_read_auth_token_file_rejects_directory
+PASS test_read_auth_token_file_rejects_empty_after_trim
+PASS test_read_auth_token_file_rejects_oversize
+PASS test_read_auth_token_file_rejects_missing_file
+
+189 passed, 0 failed (189 total)
+VBAURFS_SERVER="build/vbaurfs-server" tools/test-malformed-frame.sh
+## server up (pid 2914855); sending Hello then malformed GetAttr (payload_size=0) as uid=340883 gid=7657
+   handshake rejection probe ok: status=1 server_version=17
+   handshake rejection probe ok: status=2 server_version=17
+   handshake rejection probes passed
+   Hello reply: 49 bytes status=0
+   malformed-GetAttr reply: 32 bytes status=5 (handled)
+## PASS: server still alive — malformed frame handled gracefully
+VBAURFS_SERVER="build/vbaurfs-server" tools/test-confined-paths.sh
+   rejected (22): ../outside/sentinel.txt
+   rejected (2): /etc/passwd
+   rejected (22): subdir/../../outside/sentinel.txt
+   rejected (22): ..
+   rejected (22): subdir/../..
+   rejected (22): inside.txt/../../outside/sentinel.txt
+   rejected (22):  ../../../etc/passwd
+   syscall-layer rejected (18): linkdir/sentinel.txt (GetAttr)
+   syscall-layer rejected (18): linkdir/sentinel.txt (Open)
+   syscall-layer rejected (40): abslink (Open)
+   syscall-layer positive control: subdir/nested.txt -> status 0
+   fixture check: linkdir is a live magic link -> ../outside
+   positive control: inside.txt -> status 0
+   sentinel outside export untouched
+PASS: openat2 confinement (normalize layer and syscall layer both reject escapes)
+PASS: errno translation (ENOENT, EEXIST, ENOTEMPTY observed via mount)
+PASS: 9 MiB write+read round trip md5-identical (read+write split loops)
+   flock round trip via /usr/bin/flock
+PASS: CT-035 handler families (symlink/readlink, link, mkfifo/Mknod, chmod, chown, utimens, setxattr/getxattr/removexattr, statfs, truncate, flock, cp round trip - StatX*/CopyFileRange NOT dispatched)
+PASS: concurrent positioned writes completed with intact disjoint regions
+PASS: loopback integration (mount, write/readback md5, mkdir, create, unlink, rmdir, rename, getattr, delete)
+PASS: concurrent positioned writes and active append-transaction exclusion
+PASS: clean unmount and exit 0 on both processes
+PASS: CT-035 server-side dispatch counters nonzero for every driven opcode (measured set; no directory-listing or StatX* opcode reached the server - see the MEASURED note)
+PASS: positioned-only concurrent writes completed without append-gate retries
+PASS: cached cross-mount appends and unlinked mixed mmap/append bytes are exact
+VBAURFS_CLIENT="build/vbaurfs-client" tools/test-handshake-deadline.sh
+PASS: client failed bounded (exit 1 after 11s against a live-but-silent server)
+--- client log:
+vbaurfs-client: timed out waiting for server handshake ack
+== leg 1: stall while read in flight (io-timeout 1500ms)
+PASS: stall surfaced as EIO after 1510ms (1200ms <= t <= 12000ms)
+PASS: fresh read succeeded after server SIGCONT (reconnect works)
+== leg 1 negative control: --io-timeout-ms 0 must NOT unblock (20s)
+PASS: negative control stayed blocked 4s and completed after SIGCONT (io-timeout 0 = unbounded)
+== leg 2: idle connection survives past io-timeout (no churn)
+PASS: idle survived 4s with identical TCP connections and served a correct read
+== leg 3: deadline fires before io-timeout (F-01 sink abandonment interplay)
+PASS: deadline+io-timeout interplay unblocked at 1014ms with the client alive
+PASS: reconnect works after interplay teardown
+ALL PASS
+PASS1=7 PASS2=7 DUPLICATED=no
+PASS: readdir counts identical across rewinddir (no duplication)
+PASS: multi-page readdir lists every entry exactly once (90000 entries)
+PASS: cached readdir sees local changes at once and remote changes after the attr timeout
+adaptive content checks: 2040 entries, names/types, attributes/inodes, rewinds, create/unlink
+PASS: adaptive readdir preserves mixed-format buffers (ReadDirFH=43 ReadDirPlusFH=43)
+PASS: stale fh self-heals (same-fd pread returns data after server restart)
+PASS: mknod strips S_ISUID/S_ISGID
+PASS: chmod strips S_ISUID/S_ISGID
+PASS: setxattr security.* rejected (errno 1)
+PASS: user.* xattr accepted and read back (positive control)
+PASS: getxattr security.* rejected (errno 1)
+PASS: marked writeback is positional and ordinary append preserves EOF placement
+server binary: /v/campus/vi/appl/msml/workspace/data/musumeci/dev/vbaurfs/build/vbaurfs-server (mtime 1795757783068467000)
+PASS: max-sessions 1 -> surplus connection reset (RST before ack)
+PASS: first session still healthy after surplus rejection
+PASS: slow-reader RSS bounded (128 MiB; 128 MiB unread demand, sent=16)
+PASS: stalled session torn down after enqueue deadline
+PASS: near-simultaneous pair admits at most one (race window not hit from userspace)
+PASS: enqueue_deadline_drop counter = 1
+PASS: write through stale fd self-heals
+PASS: truncate through stale fd self-heals
+PASS: reopen-failure write surfaces cleanly (err=2)
+pread after failure: errno=2
+PASS: mount still usable after reopen failure
+PASS: fh-ebadf-retry legs (write, truncate)
+PASS: reader on another fd sees every returned write (writer fd open)
+PASS: close leg: async write failure reported at close (errno=EFBIG)
+PASS: later-write leg: async write failure reported at later write (errno=EFBIG)
+PASS: fsync leg: async write failure reported at fsync (errno=EFBIG)
+PASS: overlap: return-before-response=False, expected False
+PASS: overlap: fsync and readback preserved ordered bytes
+PASS: disjoint: return-before-response=True, expected True
+PASS: disjoint: fsync and readback preserved ordered bytes
+PASS: older-overlap: return-before-response=False, expected False
+PASS: older-overlap: fsync and readback preserved ordered bytes
+PASS: O_SYNC: write waited while the server could not respond
+PASS: O_SYNC: payload survived fsync and readback
+PASS: O_DSYNC: write waited while the server could not respond
+PASS: O_DSYNC: payload survived fsync and readback
+TEARDOWN: both clients and server reaped; no fixture mount remains
+PASS: fuse reads restarted cleanly after 10 STOP/CONT cycles (default-spin)
+PASS: fuse reads restarted cleanly after 10 STOP/CONT cycles (spin-0)
+ALL PASS
+PASS: leg 1: every file read to exact size (no premature EOF): OK total=434550 files=300
+PASS: leg 1: 50 fused reads, zero ReadFH RPCs, and 50 local EOF replies (direct handles=50)
+PASS: leg 2: append via second fd is visible after memoized EOF
+PASS: variable-size sequential reads match the backing file through EOF
+PASS: leg 3: 4 MiB file intact with 256 KiB read-ahead (no mid-file EOF)
+PASS: leg 4: memo expires with the trust window; remote growth visible
+ALL PASS
+   write failed with errno=27 (EFBIG) - writer fd held OPEN
+   trigger fired: 4 MiB write failed server-side (EFBIG path); writer fd held open
+PASS: same-inode read completed: completed-ok (no hang)
+PASS: unrelated-inode read completed: completed-ok (no hang)
+rm: cannot remove '/v/global/user/m/mu/musumeci/tmp/omp/buffered-append-review.xjnZyThp/fixtures/vbaurfs-ct027.5r09gct9': Directory not empty
+P09: OK (fsync maps to server fsync; content verified server-side)
+P10: OK (unlinked fd readable and writable to last close)
+P11: OK (NOREPLACE EEXIST on clobber, EXCHANGE swaps contents+inodes, bad flag mask EINVAL)
+P12: OK (symlinks resolve via kernel; hardlink confined)
+P13: OK (mtime advances on write; ctime on chmod)
+P14: OK (UTIME_NOW/OMIT via utimensat; ns precision preserved)
+P15: OK (server --read-only: all mutations EROFS, reads work)
+P16-OK
+P16: OK (PUNCH_HOLE honored; st_blocks drops; holes read zero)
+P17 inos: 70565309 == 70565309; devs: 75 vs 77 (devs differ as expected)
+P17: OK (st_ino identical across mounts via use_ino; st_dev differs per mount, documented)
+P02: OK (fcntl record lock forwarded and enforced cross-mount)
+P02b: OK (ranges, read-read, F_GETLK probe, partial unlock, close-release)
+P02c: OK (F_SETLKW blocks, EINTR on signal, ENOLCK on waiter-cap overflow)
+P03: OK (blocking flock blocked 2.80s then acquired)
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+OSError: [Errno 19] No such device
+P01: GAP CONFIRMED (mmap unavailable on legacy direct-IO handle)
+P01b: OK (default mmap read/write/msync/mprotect/munmap and copied ELF exec)
+P06: OK (O_NOATIME opens; O_PATH opens+stats; O_TMPFILE refused cleanly, mount alive)
+P18: OK (readdir stable under concurrent mutation: no dup/skip/EIO)
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+OSError: [Errno 61] No data available: '/v/global/user/m/mu/musumeci/tmp/omp/buffered-append-review.xjnZyThp/fixtures/posix-2926037-47841/m1/pl3'
+PL3: GAP
+P10b: OK (fstat/fchmod/fchown/futimens/ftruncate on unlinked fds; close order and EOF verified)
+P02d: OK (inherited close preserves POSIX locks; disjoint remainder and real F_GETLK PID verified)
+P04B: OK (32x16777216-byte two-mount append streams: complete two-cursor fragment replay, per-writer order, exact size/EOF)
+P04C: OK (32x65536-byte two-mount append records: whole-record hashes, per-writer order, exact size/EOF)
+P05b: OK (4095-byte dir_fd create/read/link/rename/open/readlink; 4096 ENAMETOOLONG)
+
+=== POSIX ledger verdicts ===
+P09: OK (fsync maps to server fsync; content verified server-side)
+P10: OK (unlinked fd readable and writable to last close)
+P11: OK (NOREPLACE EEXIST on clobber, EXCHANGE swaps contents+inodes, bad flag mask EINVAL)
+P12: OK (symlinks resolve via kernel; hardlink confined)
+P13: OK (mtime advances on write; ctime on chmod)
+P14: OK (UTIME_NOW/OMIT via utimensat; ns precision preserved)
+P15: OK (server --read-only: all mutations EROFS, reads work)
+P16: OK (PUNCH_HOLE honored; st_blocks drops; holes read zero)
+P17: OK (st_ino identical across mounts via use_ino; st_dev differs per mount, documented)
+P02: OK (fcntl record lock forwarded and enforced cross-mount)
+P02b: OK (ranges, read-read, F_GETLK probe, partial unlock, close-release)
+P02c: OK (F_SETLKW blocks, EINTR on signal, ENOLCK on waiter-cap overflow)
+P03: OK (blocking flock blocked 2.80s then acquired)
+P01: GAP CONFIRMED (mmap unavailable on legacy direct-IO handle)
+P01b: OK (default mmap read/write/msync/mprotect/munmap and copied ELF exec)
+P06: OK (O_NOATIME opens; O_PATH opens+stats; O_TMPFILE refused cleanly, mount alive)
+P18: OK (readdir stable under concurrent mutation: no dup/skip/EIO)
+PL3: GAP
+P10b: OK (fstat/fchmod/fchown/futimens/ftruncate on unlinked fds; close order and EOF verified)
+P02d: OK (inherited close preserves POSIX locks; disjoint remainder and real F_GETLK PID verified)
+P04B: OK (32x16777216-byte two-mount append streams: complete two-cursor fragment replay, per-writer order, exact size/EOF)
+P04C: OK (32x65536-byte two-mount append records: whole-record hashes, per-writer order, exact size/EOF)
+P05b: OK (4095-byte dir_fd create/read/link/rename/open/readlink; 4096 ENAMETOOLONG)
+SUMMARY: 21 ok, 2 gaps, 0 unverified
+CASE: streams
+PASS: long tagged streams, remote prefix, cross-mount uniqueness and per-writer order
+CASE: backpressure
+PASS: two 256 KiB callbacks returned early; third blocked behind bounded queue
+PASS: resumed queue drained without loss or reordering
+CASE: idle
+PASS: idle dispatch reached remote EOF twice while writer fd stayed open
+CASE: settle
+PASS: one accepted append returned with the server paused
+PASS: settlement by an unrelated stat kept bytes exact and ordered (second append held until resume)
+CASE: drain
+PASS: fsync blocked while paused, then drained exact queued bytes
+PASS: close blocked while paused, then drained exact queued bytes
+CASE: sync
+PASS: O_SYNC did not return before a server response
+PASS: O_DSYNC did not return before a server response
+CASE: disconnect
+PASS: disconnected queued writes reported ambiguity at fsync/close
+PASS: reconnect preserved prefix plus new append, with no abandoned-write replay
+CASE: efbig
+PASS: over-limit write returned early; fsync/close reported real EFBIG
+PASS: RLIMIT_FSIZE backend retained the exact contiguous 1 MiB prefix
+PASS: buffered append mounted regression
+arm strict: client args --attr-timeout 30 --eof-trust-timeout 30
+PASS [strict] primed hardlink read via ordinary open
+PASS [strict] same-size overwrite exact at write-return and after flush
+PASS [strict] partial-page EOF appends (crossing and same-page, positional)
+PASS [strict] same-page O_APPEND append
+PASS [strict] EOF growth through a hole from a partial page
+PASS [strict] primed MAP_SHARED observes writes through the other name
+PASS [strict] dirty existing MAP_SHARED vs writes over disjoint ranges
+PASS [strict] server-paused appends and the primed alias visibility barrier
+PASS [strict] same-inode rename(a, b) no-op and survivor rename
+PASS [strict] directory/file rename, unlink survivor, fd-only write
+PASS [strict] unrelated inode over removed names
+PASS [strict] replacement rename and renameat2 exchange
+NOTE backend export has no user-xattr support; xattr routing via B verified only as EOPNOTSUPP
+PASS [strict] out-of-band canonical loss (backend rename under the mount)
+arm buffered: client args --attr-timeout 30 --eof-trust-timeout 30 --buffered-append
+PASS [buffered] primed hardlink read via ordinary open
+PASS [buffered] same-size overwrite exact at write-return and after flush
+PASS [buffered] partial-page EOF appends (crossing and same-page, positional)
+PASS [buffered] same-page O_APPEND append
+PASS [buffered] EOF growth through a hole from a partial page
+PASS [buffered] primed MAP_SHARED observes writes through the other name
+PASS [buffered] dirty existing MAP_SHARED vs writes over disjoint ranges
+PASS [buffered] server-paused appends and the primed alias visibility barrier
+PASS [buffered] same-inode rename(a, b) no-op and survivor rename
+PASS [buffered] directory/file rename, unlink survivor, fd-only write
+PASS [buffered] unrelated inode over removed names
+PASS [buffered] replacement rename and renameat2 exchange
+NOTE backend export has no user-xattr support; xattr routing via B verified only as EOPNOTSUPP
+PASS [buffered] out-of-band canonical loss (backend rename under the mount)
+PASS: hardlink visibility regression (strict+buffered)
+make[1]: Leaving directory '/v/campus/vi/appl/msml/workspace/data/musumeci/dev/vbaurfs'
+CHECK_FUSE_REQUIRED=1: no FUSE leg skipped, full FUSE coverage ran

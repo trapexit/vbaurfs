@@ -1,0 +1,134 @@
+6e8910dfea95197053e9f7988885a92fa983b3300987c34077e566803bafe0d2  /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-first.AMb4Rn/harness/../baseline/build/vbaurfs-client
+f8d955bb80225d6bccdde664dcab989b4730bb9bb1b0f33441957642ebf0de7d  /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-first.AMb4Rn/harness/../baseline/build/vbaurfs-server
+SERVER_READY pid=562777 port=31145 owned_listener=yes
+1ddfef40433c11ad648b8a41057630adcf0b39d1838c3b23db840a6f90dfe13b  /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.server/append-probe
+f8d955bb80225d6bccdde664dcab989b4730bb9bb1b0f33441957642ebf0de7d  /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.server/vbaurfs-server
+12.48 13.59 14.05 14/10604 562871
+PHASE_START shared
++ set -euo pipefail
++ '[' 10 '!=' 10 ']'
++ client=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-first.AMb4Rn/harness/vbaurfs-client
++ probe=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-first.AMb4Rn/harness/append-probe
++ host=iml39.nyp-lab.ms.com
++ port=31145
++ work=/dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared
++ out=/dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/results
++ token=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-first.AMb4Rn/harness/auth.token
++ mode=shared
++ records=1024
++ reps=4
++ mkdir -p /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/results
++ mount_a=/dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-a
++ mount_b=/dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-b
++ mkdir -p /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-a /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-b
++ pid_a=
++ pid_b=
++ cleaned=0
++ trap cleanup EXIT
++ trap 'exit 129' HUP
++ trap 'exit 130' INT
++ trap 'exit 143' TERM
++ pid_a=480717
++ VBAURFS_METRICS=1
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-first.AMb4Rn/harness/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:31145 --mount /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-a --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-first.AMb4Rn/harness/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ pid_b=480718
++ wait_count=0
++ mountpoint -q /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-a
++ VBAURFS_METRICS=1
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-first.AMb4Rn/harness/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:31145 --mount /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-b --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-first.AMb4Rn/harness/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ kill -0 480717
++ kill -0 480718
++ wait_count=1
++ '[' 1 = 200 ']'
++ sleep 0.1
++ mountpoint -q /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-a
++ mountpoint -q /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-b
++ stat -c %d /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-a
++ stat -c %d /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-b
++ mountpoint -q /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-a
++ mountpoint -q /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-b
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-first.AMb4Rn/harness/append-probe --run /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-a /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-b vbaurfs-probe-shared-warm 1024 shared --keep
++ :
++ (( rep=0 ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-first.AMb4Rn/harness/append-probe --run /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-a /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-b vbaurfs-probe-shared-0 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 0 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":249056612,"mib_per_second":128.484844}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-first.AMb4Rn/harness/append-probe --run /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-a /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-b vbaurfs-probe-shared-1 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 1 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":242120135,"mib_per_second":132.165794}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-first.AMb4Rn/harness/append-probe --run /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-a /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-b vbaurfs-probe-shared-2 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 2 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":226107945,"mib_per_second":141.525323}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-first.AMb4Rn/harness/append-probe --run /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-a /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-b vbaurfs-probe-shared-3 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 3 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":267056388,"mib_per_second":119.824881}'
++ (( ++rep ))
++ (( rep<reps ))
++ rm -f /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/results/trial.json
+++ wc -l
++ '[' 4 = 4 ']'
++ cleaned=1
++ timeout 60 fusermount3 -u /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-b
++ reap_client 480718
++ local pid=480718
++ local ticks
++ local wait_rc=0
++ '[' -n 480718 ']'
++ for ticks in {1..50}
++ kill -0 480718
++ sleep 0.1
++ for ticks in {1..50}
++ kill -0 480718
++ break
++ kill -0 480718
++ kill -0 480718
++ wait 480718
++ return 0
++ pid_b=
++ timeout 60 fusermount3 -u /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared/mount-a
++ reap_client 480717
++ local pid=480717
++ local ticks
++ local wait_rc=0
++ '[' -n 480717 ']'
++ for ticks in {1..50}
++ kill -0 480717
++ break
++ kill -0 480717
++ kill -0 480717
++ wait 480717
++ return 0
++ pid_a=
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/results/shared-client-a.log
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/results/shared-client-b.log
++ find /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared -mindepth 1 -maxdepth 1 -type d -empty -delete
++ rmdir /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared
+PHASE_COMPLETE shared
++ echo 'PHASE_COMPLETE shared'
++ cleanup
++ local rc=0
++ local mount pid
++ trap - EXIT
++ '[' 1 = 0 ']'
++ '[' 0 = 0 ']'
++ '[' -e /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.client/mounts-shared ']'
++ exit 0
+VERIFY_OK /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.server/export/vbaurfs-probe-shared-warm
+VERIFY_OK /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.server/export/vbaurfs-probe-shared-0
+VERIFY_OK /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.server/export/vbaurfs-probe-shared-1
+VERIFY_OK /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.server/export/vbaurfs-probe-shared-2
+VERIFY_OK /dev/shm/append-first50.20261124T215647Z.798727.19833.series-candidate.pair-02.a.server/export/vbaurfs-probe-shared-3
+NEGATIVE_CONTROL_REJECTED expected payload-byte mismatch
+counter,client.append.retry_before_write,1,206,206,206
+counter,client.append.retry_before_write,1,175,175,175
+RETRY_TOTALS mode=shared retries=381
+CONCURRENT_BASELINE_COMPLETE root=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-first.AMb4Rn/harness

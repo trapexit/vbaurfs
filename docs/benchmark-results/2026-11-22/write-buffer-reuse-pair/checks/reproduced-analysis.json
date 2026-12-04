@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "expected_byte_value": 90,
+    "fio_diagnostic_prefixes": [
+      [
+        "warmup-control-r0.json",
+        "fio: multiple writers may overwrite blocks that belong to other jobs. This can cause verification failures."
+      ],
+      [
+        "warmup-candidate-r0.json",
+        "fio: multiple writers may overwrite blocks that belong to other jobs. This can cause verification failures."
+      ],
+      [
+        "warmup-placebo-r0.json",
+        "fio: multiple writers may overwrite blocks that belong to other jobs. This can cause verification failures."
+      ]
+    ],
+    "fio_trials": 72,
+    "independently_recomputed_pattern_sha256": {
+      "536870912": "15a1868c12cc53951e182344277447cd0979536badcc512ad24c67e9b2d4f3dd",
+      "2147483648": "a39aeb34eba87f533e16a5a220ced624394244985b2b51e8351b8b3e0b8e7077"
+    },
+    "ordered_alternation_validated": true,
+    "pattern_verified_backend_files": 180,
+    "payload_bytes_per_trial": 2147483648,
+    "warmup_trials_checked": 3
+  },
+  "workloads": {
+    "multi": {
+      "decision_rule": "median gain exceeds maximum absolute placebo change and at least 7/9 pairs are faster",
+      "faster_pairs_of_nine": 5,
+      "maximum_absolute_placebo_change_percent": 7.209472195502942,
+      "median_absolute_placebo_change_percent": 3.1842437855938432,
+      "median_paired_change_percent": 0.7609628123221857,
+      "median_placebo_change_percent": -1.7778847268044795,
+      "paired_repetitions": 9,
+      "rates_mib_per_second": {
+        "candidate": {
+          "median": 1249.2932876583086,
+          "trials": 9
+        },
+        "control": {
+          "median": 1274.8328833775113,
+          "trials": 18
+        },
+        "placebo": {
+          "median": 1263.128916783216,
+          "trials": 9
+        }
+      },
+      "slower_pairs_of_nine": 4,
+      "verdict": "NO_DEMONSTRATED_GAIN"
+    },
+    "single": {
+      "decision_rule": "median gain exceeds maximum absolute placebo change and at least 7/9 pairs are faster",
+      "faster_pairs_of_nine": 5,
+      "maximum_absolute_placebo_change_percent": 5.326346363990364,
+      "median_absolute_placebo_change_percent": 1.628322241069946,
+      "median_paired_change_percent": 0.7489610313066608,
+      "median_placebo_change_percent": 1.2804640873022688,
+      "paired_repetitions": 9,
+      "rates_mib_per_second": {
+        "candidate": {
+          "median": 861.1275972756223,
+          "trials": 9
+        },
+        "control": {
+          "median": 865.2057510299775,
+          "trials": 18
+        },
+        "placebo": {
+          "median": 882.2026615157449,
+          "trials": 9
+        }
+      },
+      "slower_pairs_of_nine": 4,
+      "verdict": "NO_DEMONSTRATED_GAIN"
+    }
+  }
+}

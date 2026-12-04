@@ -1,0 +1,62 @@
+{
+  "client_host": "iml310.nyp-lab.ms.com",
+  "delta_convention": "B-arm median minus A-arm median",
+  "driver": "run-append-wait-paired.sh",
+  "execution_order": {
+    "even_pair": [
+      "a",
+      "b"
+    ],
+    "odd_pair": [
+      "b",
+      "a"
+    ]
+  },
+  "measured_repetitions_per_mode": 4,
+  "pair_index_base": 0,
+  "pairs_per_series": 9,
+  "port_scheme": {
+    "base": 40120,
+    "placebo_offset": 100,
+    "unique_port_per_arm": true
+  },
+  "promotion_criterion_fixed_before_results": {
+    "candidate_busy_retry_reduction_pct_minimum": 90.0,
+    "candidate_median_delta_strictly_greater_than_placebo_max_absolute_delta": true,
+    "candidate_median_relative_gain_pct_minimum": 1.5,
+    "candidate_pair_wins_required": 8,
+    "candidate_server_append_gate_wait_must_fire": true,
+    "single_mode_within_placebo_bound": true
+  },
+  "runner": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/run-baseline.sh",
+  "runner_environment": {
+    "VBAURFS_BENCH_MODES": "shared single",
+    "VBAURFS_BENCH_REPS": 4
+  },
+  "runner_sha256": "ddefd2f50af87b090f7705f484bf366fb4a9a52d830f922bfdaac89803725764",
+  "schema_version": 2,
+  "series": {
+    "candidate": {
+      "a": "baseline",
+      "b": "candidate"
+    },
+    "placebo": {
+      "a": "baseline",
+      "b": "baseline"
+    }
+  },
+  "server_host": "iml39.nyp-lab.ms.com",
+  "sources": {
+    "baseline": {
+      "client_sha256": "2deefb07a67824174266d2f96c53ad40e8d6083e45fbbc14d0980fd260f7879d",
+      "path": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/base",
+      "server_sha256": "596b10073be5cba5a357f0239cf4109cef0148af6943ddc522cd108565f2bdd1"
+    },
+    "candidate": {
+      "client_sha256": "2deefb07a67824174266d2f96c53ad40e8d6083e45fbbc14d0980fd260f7879d",
+      "path": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/candidate",
+      "server_sha256": "737bb35ea940b7bf1d9cfe89038a4430941bd6736e6b6ffba1fd563ef05de06c"
+    }
+  },
+  "warmups_per_mode": 1
+}

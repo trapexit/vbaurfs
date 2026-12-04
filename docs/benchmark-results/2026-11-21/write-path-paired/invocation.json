@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "/dev/shm/vbaurfs-sshfs-opt.disjoint01/integrated-final/write-window-pair.py",
+    "--baseline-client",
+    "/dev/shm/vbaurfs-sshfs-opt.disjoint01/integrated-final/baseline-client",
+    "--candidate-client",
+    "/dev/shm/vbaurfs-sshfs-opt.disjoint01/integrated-final/candidate-client",
+    "--placebo-client",
+    "/dev/shm/vbaurfs-sshfs-opt.disjoint01/integrated-final/baseline-client",
+    "--server",
+    "/dev/shm/vbaurfs-sshfs-opt.sBHgBN/base/build/vbaurfs-server",
+    "--lab-root",
+    "/dev/shm/vbaurfs-sshfs-opt.disjoint01",
+    "--work-root",
+    "/dev/shm/vbaurfs-sshfs-opt.disjoint01",
+    "--baseline-source-tree",
+    "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-sshfs-opt.sBHgBN/disjoint-work/baseline",
+    "--candidate-source-tree",
+    "/v/campus/vi/appl/msml/workspace/data/musumeci/dev/vbaurfs",
+    "--source-archive",
+    "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-sshfs-opt.sBHgBN/worktree-source.tar.gz",
+    "--output",
+    "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-sshfs-opt.sBHgBN/results/disjoint07-integrated",
+    "--label",
+    "disjoint07-integrated",
+    "--repetitions",
+    "9",
+    "--workloads",
+    "randwrite-4k-qd1,append-microprobe"
+  ],
+  "environment_policy": "all VBAURFS_* and VB_* removed; PATH=/usr/bin:/bin:/usr/sbin:/sbin; LC_ALL=C",
+  "host": "iml310.nyp-lab.ms.com",
+  "qd32_caveat": "The verbatim time_based/randrepeat=0 QD32 definition can produce different offsets/counts; resulting-content mismatch is a hard failure by design.",
+  "qd32_repetitions": 5,
+  "repetitions": 9,
+  "started_utc": "2026-11-21T21:20:18.274244+00:00",
+  "workloads": [
+    "randwrite-4k-qd1",
+    "append-microprobe"
+  ]
+}

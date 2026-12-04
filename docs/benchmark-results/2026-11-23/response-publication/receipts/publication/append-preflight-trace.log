@@ -1,0 +1,21 @@
++ set -euo pipefail
++ export PATH=/usr/bin:/bin:/usr/sbin:/sbin
++ R=/dev/shm/vbaurfs-opt-VBZDcw
++ MODE=preflight-diagnostic
++ REPS=3
++ ITERS=2048
++ BLOCK=16384
++ METRICS=0
++ server_host=iml39.nyp-lab.ms.com
++ server_bin=/dev/shm/vbaurfs-opt-VBZDcw/response-candidate/build/vbaurfs-server
++ client_bin=/dev/shm/vbaurfs-opt-VBZDcw/build/vbaurfs-client
++ root=/dev/shm/vbaurfs-opt-VBZDcw
++ case $root in
++ [[ preflight-diagnostic =~ ^[A-Za-z0-9._-]+$ ]]
++ [[ 3 =~ ^[1-9][0-9]*$ ]]
++ [[ 2048 =~ ^[1-9][0-9]*$ ]]
++ [[ 16384 =~ ^[1-9][0-9]*$ ]]
++ [[ -x /dev/shm/vbaurfs-opt-VBZDcw/response-candidate/build/vbaurfs-server ]]
++ echo 'missing baseline or helper'
+missing baseline or helper
++ exit 2

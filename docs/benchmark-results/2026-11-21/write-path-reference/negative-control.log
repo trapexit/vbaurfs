@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/v/campus/vi/appl/msml/workspace/data/musumeci/dev/vbaurfs/docs/benchmark-results/2026-11-21/write-path-reference/verify-only-qd1.py", line 131, in <module>
+    main()
+  File "/v/campus/vi/appl/msml/workspace/data/musumeci/dev/vbaurfs/docs/benchmark-results/2026-11-21/write-path-reference/verify-only-qd1.py", line 62, in main
+    payload = json.loads(path.read_text())
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-sshfs-opt.sBHgBN/correctness/three-arm-missing-raw/receipts/fio/randwrite-4k-qd1-vb-r1.json'

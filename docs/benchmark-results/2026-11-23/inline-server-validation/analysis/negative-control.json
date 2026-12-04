@@ -1,0 +1,28 @@
+{
+  "fixtures": [
+    {
+      "actual_block_bytes": 16384,
+      "error": "wrong block/iteration/metrics configuration: ab-control-r2-20261123T195127-1073742917-21227 (expected block=32768 iterations=2048 metrics=0; actual block=16384 iterations=4096 metrics=0)",
+      "expected_block_bytes": 32768,
+      "fixture": "negative-control-mislabeled-16k",
+      "mutation": "One preserved valid control-r1 case copied into the control-r2 position, with case labels changed but measurement payloads retained",
+      "rejected": true
+    },
+    {
+      "duplicate_repetition": [
+        "ssh377",
+        1
+      ],
+      "error": "arm/repetition coverage: ab-control-r1-20261123T195127-1073742917-21227; missing=[('ssh377', 2)] unexpected=[]",
+      "fixture": "negative-control-duplicate-repetition",
+      "missing_repetition": [
+        "ssh377",
+        2
+      ],
+      "mutation": "The second ssh377 repetition row was replaced by the first, retaining twelve rows but omitting one required pair",
+      "rejected": true,
+      "row_count": 12
+    }
+  ],
+  "schema": 2
+}

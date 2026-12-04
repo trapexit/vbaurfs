@@ -1,0 +1,11 @@
+== plain
+counter,client.xattr.restricted_local,1,15,15,15
+summary,client.fuse.getattr.latency_ns,10,2665959,136246,466847
+summary,client.fuse.getxattr.latency_ns,15,9602,80,3266
+== linked
+counter,client.xattr.restricted_local,1,20,20,20
+summary,client.fuse.getattr.latency_ns,13,3317884,130025,478669
+summary,client.fuse.getxattr.latency_ns,20,10928,40,2996
+plain: returned-while-paused=True
+linked: returned-while-paused=True
+paused rc=0

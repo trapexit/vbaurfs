@@ -1,0 +1,46 @@
+build/
+
+# Generated files
+*.d
+
+# Profiling artifacts
+perf.data*
+build.log
+
+# Backup / alternate build directories
+build.old.*/
+build.before.*/
+build.stale.*/
+build.bak/
+build2/
+
+# Scratch
+.tmp/
+.test-output/
+.claude/
+
+# Shared-secret token files (README quick start creates vbaurfs.token in
+# the repo directory; never stage the credential).
+*.token
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Editor files
+*.swp
+*.swo
+.vscode/
+.idea/
+# Emacs backup/lock/autosave
+*~
+\#*\#
+.\#*
+
+# PGO profile directory / tool + agent droppings
+pgo-data/
+.codegraph/
+.pi-subagents/
+
+# Preserve this receipt as part of its hash-sealed evidence bundle.
+!docs/benchmark-results/2026-11-21/write-path-paired/gates/build.log

@@ -1,0 +1,786 @@
+--- a/src/client.cpp
++++ b/src/client.cpp
+@@ -337,6 +337,13 @@
+ // read-ahead buffer on every prefetch churn).
+ constexpr size_t kClientReadPrefetchBufferPoolMax = 8;
+ constexpr size_t kClientWriteMaxInFlightLimit = 1024;
++// Opt-in O_APPEND acceptance keeps one owned staging group and one owned
++// BEGIN|END flight per active handle. One group never exceeds the wire write
++// limit, so a coalesced group is exactly one server-selected EOF transaction.
++constexpr uint32_t kBufferedAppendCoalesceSize = 256U * 1024U;
++constexpr size_t kBufferedAppendMaxWorkers = 16;
++static_assert(kBufferedAppendCoalesceSize <= kMaxWriteSize,
++              "buffered append groups must fit one WriteFH RPC");
+ constexpr uint32_t kClientReadAheadSequentialHits = 2;
+ constexpr size_t kClientMetadataCacheMaxEntries = 256;
+ constexpr size_t kClientMetadataNegativeCacheMaxEntries = 256;
+@@ -504,6 +511,9 @@
+   // !--no-direct-write inverse flag to fall back to the writeback path when
+   // the workload is single-stream and benefits from kernel-side merging.
+   bool direct_write = true;
++  // Opt-in local acceptance for ordinary small O_APPEND writes. The strict
++  // synchronous append path remains the default and handles every bypass.
++  bool buffered_append = false;
+   bool kernel_writeback_cache = true;
+   // True when the user passed --kernel-writeback-cache (or its no-form) on
+   // the command line. Computed after parse via app.count(); consumed by the
+@@ -578,6 +588,19 @@
+   uint64_t append_tx_id = 0;
+   uint64_t append_logical_size = 0;
+   RequestCredentials append_credentials;
++  // --buffered-append: one owned staging group and at most one owned flight.
++  // The detached worker exits as soon as staging is empty; worker_running is
++  // a lifetime pin, not part of the data-pending predicate. A failed flight
++  // permanently rejects further append delivery on this handle.
++  RawByteBuffer buffered_append_buffer;
++  RequestCredentials buffered_append_credentials;
++  off_t buffered_append_offset = 0;
++  bool buffered_append_inflight = false;
++  // Producer holds this across epoch preparation, staging, and dispatch.
++  // It is both pending data and a condition that pauses an existing worker.
++  bool buffered_append_admitting = false;
++  bool buffered_append_worker_running = false;
++  bool buffered_append_failed = false;
+   std::mutex mutex;
+   std::condition_variable state_cv;
+   size_t active_shared_ops = 0;
+@@ -842,6 +865,7 @@
+       _write_coalesce_size(config.write_coalesce_size),
+       _write_max_in_flight(config.write_max_in_flight),
+       _write_max_in_flight_bytes(config.write_max_in_flight_bytes),
++      _buffered_append(config.buffered_append),
+       _eof_trust(std::chrono::seconds(config.eof_trust_timeout))
+   {
+     _metadata_cache.reserve(kClientMetadataCacheMaxEntries);
+@@ -851,7 +875,57 @@
+     (void)request(Opcode::Hello,BufferWriter().take());
+   }
+ 
++  ~RemoteFilesystem() noexcept
++  {
++    try
++      {
++        std::vector<RemoteHandle *> handles;
++        {
++          std::lock_guard<std::mutex> lock(_open_handles_mutex);
++          handles.assign(_open_handles.begin(),_open_handles.end());
++        }
++        for(auto *handle : handles)
++          {
++            std::unique_lock<std::mutex> lock(handle->mutex);
++            try
++              {
++                while(handle->buffered_append_worker_running ||
++                      !handle->buffered_append_buffer.empty())
++                  {
++                    if(handle->buffered_append_worker_running)
++                      {
++                        handle->state_cv.wait(lock,[handle] {
++                          return !handle->buffered_append_worker_running;
++                        });
++                        continue;
++                      }
++                    flush_buffered_append_inline_locked(handle,&lock);
++                  }
++              }
++            catch(...)
++              {
++                if(!lock.owns_lock())
++                  lock.lock();
++                // Destruction cannot report a delayed error. Discarding only
++                // undelivered staging is safe; no accepted group is replayed.
++                handle->buffered_append_buffer = RawByteBuffer{};
++              }
++          }
++      }
++    catch(...)
++      {
++        // Registry allocation/shutdown races are not recoverable here. The
++        // worker barrier below still prevents any pool or handle access after
++        // member teardown begins.
++      }
+ 
++    std::unique_lock<std::mutex> lock(_buffered_append_workers_mutex);
++    _buffered_append_workers_cv.wait(lock,[this] {
++      return _buffered_append_workers == 0;
++    });
++  }
++
++
+   BenchmarkResult benchmark_transfer(const std::string &mode,
+                                      const uint64_t bytes,
+                                      const uint64_t chunk_bytes)
+@@ -1698,7 +1772,8 @@
+                             const uint64_t txid,
+                             const uint64_t logical_size,
+                             const uint32_t tx_flags,
+-                            const RequestCredentials &credentials)
++                            const RequestCredentials &credentials,
++                            std::shared_ptr<RawByteBuffer> payload_owner = nullptr)
+   {
+     bool retry_immediately = true;
+     for(;;)
+@@ -1715,15 +1790,20 @@
+                                       writer.take(),
+                                       reinterpret_cast<const uint8_t *>(data),
+                                       size,
+-                                      credentials);
++                                      credentials,
++                                      payload_owner);
+         BufferReader reader(response);
+         const uint32_t wrote = reader.u32();
+         const uint32_t retry_before_write = reader.u32();
+         reader.expect_end();
+         if(retry_before_write == 0)
+-          return wrote;
+-        if(wrote != 0)
+-          throw RpcError(EIO,"busy append response reported committed data");
++          {
++            if(wrote > size)
++              throw RpcError(EIO,"overlong remote append write");
++            return wrote;
++          }
++        if((retry_before_write != 1) || (wrote != 0))
++          throw RpcError(EIO,"invalid busy append response");
+         metric_count("client.append.retry_before_write",1);
+         if(std::exchange(retry_immediately,false))
+           continue;
+@@ -1749,29 +1829,35 @@
+       }
+   }
+ 
+-  int append_write_fh(RemoteHandle *handle,
+-                      const char *data,
+-                      const size_t size,
+-                      const off_t off)
++  uint64_t prepare_append_write_locked(RemoteHandle *handle,
++                                       std::unique_lock<std::mutex> *lock)
+   {
+-    std::unique_lock<std::mutex> lock(handle->mutex);
+-    WriterHandleScope writer_scope(handle,&lock);
+-    throw_latched_write_error_locked(handle);
+-    const RequestCredentials credentials = g_request_credentials;
+-    begin_write_epoch_locked(handle,&lock);
++    begin_write_epoch_locked(handle,lock);
+     invalidate_attr_cache_path(handle->path,false);
+-    uint64_t remote_fh = 0;
+     try
+       {
+-        remote_fh = ensure_remote_fh_locked(handle,&lock);
++        return ensure_remote_fh_locked(handle,lock);
+       }
+     catch(...)
+       {
+-        abort_read_cache_mutation_locked(handle,&lock);
++        abort_read_cache_mutation_locked(handle,lock);
+         throw;
+       }
+-    lock.unlock();
++  }
+ 
++  // Deliver one owned or borrowed payload as an ordered EOF transaction.
++  // Caller has admitted the write and prepared the mutation epoch; no handle
++  // mutex or WriterHandleScope is acquired here. Buffered workers therefore
++  // drain independently of producers, flush, and release waiters.
++  int append_write_fh_payload(RemoteHandle *handle,
++                              const uint64_t remote_fh,
++                              const char *data,
++                              const size_t size,
++                              const off_t off,
++                              const RequestCredentials &credentials,
++                              std::shared_ptr<RawByteBuffer> payload_owner = nullptr)
++  {
++    std::unique_lock<std::mutex> lock(handle->mutex,std::defer_lock);
+     // This is held across RPCs deliberately: it is the per-handle append
+     // call serializer, not handle->mutex and not the server's gate mutex.
+     std::lock_guard<std::mutex> append_lock(handle->append_mutex);
+@@ -1787,6 +1873,12 @@
+ 
+     size_t total = 0;
+     bool short_write = false;
++    // Buffered groups are one BEGIN|END RPC. The server always closes that
++    // transaction on a definitive short/error reply, while disconnect cleanup
++    // owns an ambiguous one. Sending ABORT after the latter could reuse the
++    // old numeric fh against a reconnected server.
++    const bool self_terminating_single_rpc =
++      (payload_owner != nullptr) && (size <= kMaxWriteSize);
+     try
+       {
+         while(total < size)
+@@ -1799,7 +1891,9 @@
+               flags |= kWriteAppendEnd;
+             const uint32_t wrote = append_write_rpc(
+               remote_fh,data + total,chunk,off + static_cast<off_t>(total),
+-              txid,size,flags,credentials);
++              txid,size,flags,credentials,payload_owner);
++            if(wrote > chunk)
++              throw RpcError(EIO,"overlong remote append write");
+             total += wrote;
+             if(wrote < chunk)
+               {
+@@ -1811,7 +1905,8 @@
+     catch(...)
+       {
+         const std::exception_ptr error = std::current_exception();
+-        abort_append_rpc(remote_fh,txid,size,credentials);
++        if(!self_terminating_single_rpc)
++          abort_append_rpc(remote_fh,txid,size,credentials);
+         lock.lock();
+         handle->append_tx_active = false;
+         handle->append_tx_id = 0;
+@@ -1823,7 +1918,7 @@
+         std::rethrow_exception(error);
+       }
+ 
+-    if(short_write)
++    if(short_write && !self_terminating_single_rpc)
+       abort_append_rpc(remote_fh,txid,size,credentials);
+     lock.lock();
+     handle->append_tx_active = false;
+@@ -1837,6 +1932,349 @@
+     return static_cast<int>(total);
+   }
+ 
++  int append_write_fh(RemoteHandle *handle,
++                      const char *data,
++                      const size_t size,
++                      const off_t off,
++                      const int write_flags)
++  {
++    std::unique_lock<std::mutex> lock(handle->mutex);
++    WriterHandleScope writer_scope(handle,&lock);
++    throw_latched_write_error_locked(handle);
++    if(handle->buffered_append_failed)
++      throw RpcError(EIO,"buffered append delivery previously failed");
++    const RequestCredentials credentials = g_request_credentials;
++    if(_buffered_append)
++      return buffered_append_write_fh_locked(handle,data,size,off,write_flags,
++                                             credentials,&lock);
++
++    const uint64_t remote_fh = prepare_append_write_locked(handle,&lock);
++    lock.unlock();
++    return append_write_fh_payload(handle,remote_fh,data,size,off,credentials);
++  }
++
++  void release_buffered_append_worker() noexcept
++  {
++    std::lock_guard<std::mutex> lock(_buffered_append_workers_mutex);
++    --_buffered_append_workers;
++    // Notify before unlocking: unlocking this mutex is the worker's final
++    // filesystem access, so teardown cannot destroy the CV beneath a later
++    // notifier call.
++    _buffered_append_workers_cv.notify_all();
++  }
++
++  bool start_buffered_append_worker_locked(RemoteHandle *handle)
++  {
++    if(handle->buffered_append_worker_running ||
++       handle->buffered_append_buffer.empty())
++      return handle->buffered_append_worker_running;
++
++    {
++      std::lock_guard<std::mutex> lock(_buffered_append_workers_mutex);
++      if(_buffered_append_workers >= kBufferedAppendMaxWorkers)
++        return false;
++      ++_buffered_append_workers;
++    }
++    handle->buffered_append_worker_running = true;
++    try
++      {
++        std::thread([this,handle] { buffered_append_worker_main(handle); }).detach();
++      }
++    catch(...)
++      {
++        handle->buffered_append_worker_running = false;
++        release_buffered_append_worker();
++        return false;
++      }
++    return true;
++  }
++
++  void fail_buffered_append_locked(RemoteHandle *handle,
++                                   const std::exception_ptr error,
++                                   std::unique_lock<std::mutex> *lock,
++                                   const bool response_completed)
++  {
++    handle->buffered_append_failed = true;
++    handle->buffered_append_inflight = false;
++    handle->buffered_append_buffer = RawByteBuffer{};
++    if(!handle->write_error)
++      handle->write_error = error;
++
++    // A transport/parse failure has an indeterminate backend outcome. Never
++    // reopen or reuse that server handle through a later pool connection.
++    bool remote_fh_ambiguous = !response_completed;
++    if(!response_completed)
++      {
++        try
++          {
++            std::rethrow_exception(error);
++          }
++        catch(const RpcError &rpc_error)
++          {
++            remote_fh_ambiguous = (rpc_error.errnum() == EBADF) ||
++                                  (rpc_error.errnum() == EIO) ||
++                                  (rpc_error.errnum() == EPROTO);
++          }
++        catch(...)
++          {
++          }
++      }
++    if(remote_fh_ambiguous)
++      {
++        handle->remote_fh_open = false;
++        handle->remote_fh = 0;
++      }
++    abort_read_cache_mutation_locked(handle,lock);
++    handle->state_cv.notify_all();
++  }
++
++  void buffered_append_worker_main(RemoteHandle *handle) noexcept
++  {
++    std::unique_lock<std::mutex> lock(handle->mutex);
++    try
++      {
++        for(;;)
++          {
++            handle->state_cv.wait(lock,[handle] {
++              return !handle->buffered_append_admitting;
++            });
++            if(handle->buffered_append_buffer.empty())
++              {
++                finish_read_cache_mutation_if_drained_locked(handle,&lock);
++                if(handle->buffered_append_buffer.empty())
++                  break;
++                continue;
++              }
++
++            auto payload = std::make_shared<RawByteBuffer>();
++            *payload = std::move(handle->buffered_append_buffer);
++            const RequestCredentials credentials = handle->buffered_append_credentials;
++            const off_t offset = handle->buffered_append_offset;
++            const uint64_t remote_fh = handle->remote_fh;
++            handle->buffered_append_inflight = true;
++            // A producer waiting for staging headroom can now own the next
++            // group while this one is the sole flight on the handle.
++            handle->state_cv.notify_all();
++            lock.unlock();
++
++            std::exception_ptr error;
++            bool response_completed = false;
++            try
++              {
++                const int wrote = append_write_fh_payload(
++                  handle,remote_fh,
++                  reinterpret_cast<const char *>(payload->data()),
++                  payload->size(),offset,credentials,payload);
++                response_completed = true;
++                if(wrote < 0 || static_cast<size_t>(wrote) != payload->size())
++                  throw RpcError(EIO,"inexact buffered append write");
++              }
++            catch(...)
++              {
++                error = std::current_exception();
++              }
++
++            lock.lock();
++            handle->buffered_append_inflight = false;
++            if(error)
++              {
++                fail_buffered_append_locked(handle,error,&lock,response_completed);
++                break;
++              }
++          }
++      }
++    catch(...)
++      {
++        // No exception may escape a detached thread. Preserve its first
++        // delivery error, discard all undelivered successors, and prevent
++        // any subsequent reopen/reuse of this ambiguous remote handle.
++        if(!lock.owns_lock())
++          lock.lock();
++        handle->buffered_append_failed = true;
++        handle->buffered_append_inflight = false;
++        // A producer may own buffered_append_admitting while this worker was
++        // unlocked. It clears that admission itself after observing failure.
++        handle->buffered_append_buffer = RawByteBuffer{};
++        handle->append_tx_active = false;
++        handle->append_tx_id = 0;
++        handle->append_logical_size = 0;
++        handle->append_credentials = {};
++        handle->remote_fh_open = false;
++        handle->remote_fh = 0;
++        if(!handle->write_error)
++          handle->write_error = std::current_exception();
++        _invalidate_read_buffer_locked(handle);
++        if(!has_pending_write_data_locked(handle))
++          clear_read_cache_mutation_pending_locked(handle);
++      }
++
++    if(!lock.owns_lock())
++      lock.lock();
++    // Once this flag is false and the mutex is released, release/destruction
++    // may free the handle. Do not dereference it afterwards.
++    handle->buffered_append_worker_running = false;
++    handle->state_cv.notify_all();
++    lock.unlock();
++    release_buffered_append_worker();
++  }
++
++  // Start no worker (capacity exceeded or creation failed): deliver the one
++  // staged group inline instead. This shares the worker's owned-transport and
++  // exact-reply checks but reports failure directly to the active drainer.
++  void flush_buffered_append_inline_locked(RemoteHandle *handle,
++                                           std::unique_lock<std::mutex> *lock)
++  {
++    std::shared_ptr<RawByteBuffer> payload;
++    try
++      {
++        payload = std::make_shared<RawByteBuffer>();
++        *payload = std::move(handle->buffered_append_buffer);
++      }
++    catch(...)
++      {
++        const std::exception_ptr error = std::current_exception();
++        // Ownership allocation failed before delivery. These bytes were not
++        // acknowledged by a returned callback; never leave them for a later
++        // flush to send as if the failed admission had succeeded.
++        fail_buffered_append_locked(handle,error,lock,true);
++        if(handle->write_error == error)
++          handle->write_error = nullptr;
++        throw;
++      }
++    const RequestCredentials credentials = handle->buffered_append_credentials;
++    const off_t offset = handle->buffered_append_offset;
++    const uint64_t remote_fh = handle->remote_fh;
++    handle->buffered_append_inflight = true;
++    lock->unlock();
++
++    std::exception_ptr error;
++    bool response_completed = false;
++    try
++      {
++        const int wrote = append_write_fh_payload(
++          handle,remote_fh,reinterpret_cast<const char *>(payload->data()),
++          payload->size(),offset,credentials,payload);
++        response_completed = true;
++        if(wrote < 0 || static_cast<size_t>(wrote) != payload->size())
++          throw RpcError(EIO,"inexact buffered append write");
++      }
++    catch(...)
++      {
++        error = std::current_exception();
++      }
++
++    lock->lock();
++    handle->buffered_append_inflight = false;
++    if(error)
++      {
++        fail_buffered_append_locked(handle,error,lock,response_completed);
++        // The active drainer receives this error directly. Leave any older
++        // first error intact, but do not report this same error twice unless
++        // the common latching drain below catches and stores it again.
++        if(handle->write_error == error)
++          handle->write_error = nullptr;
++        std::rethrow_exception(error);
++      }
++    finish_read_cache_mutation_if_drained_locked(handle,lock);
++  }
++
++  int buffered_append_write_fh_locked(RemoteHandle *handle,
++                                      const char *data,
++                                      const size_t size,
++                                      const off_t off,
++                                      const int write_flags,
++                                      const RequestCredentials &credentials,
++                                      std::unique_lock<std::mutex> *lock)
++  {
++    const int effective_flags = handle->flags | write_flags;
++    const uint64_t max_offset =
++      static_cast<uint64_t>(std::numeric_limits<off_t>::max());
++    const bool valid_offset = (off >= 0) &&
++      (static_cast<uint64_t>(off) <= max_offset) &&
++      (size <= max_offset - static_cast<uint64_t>(off));
++    const bool strict = ((effective_flags & (O_SYNC | O_DSYNC | O_DIRECT)) != 0) ||
++                        (size > kBufferedAppendCoalesceSize) || !valid_offset;
++    try
++      {
++        if(strict)
++          {
++            // Ordered synchronous bypass: retire every earlier accepted group
++            // before issuing this callback through the unchanged strict path.
++            flush_pending_writes_and_invalidate_attr_locked(handle,lock);
++            throw_latched_write_error_locked(handle);
++            if(handle->buffered_append_failed)
++              throw RpcError(EIO,"buffered append delivery previously failed");
++            const uint64_t remote_fh = prepare_append_write_locked(handle,lock);
++            lock->unlock();
++            return append_write_fh_payload(handle,remote_fh,data,size,off,credentials);
++          }
++
++        // Do not open a new mutation epoch while waiting for headroom. The
++        // worker may finish and clear the preceding epoch during this wait.
++        for(;;)
++          {
++            const bool same_credentials = !handle->buffered_append_buffer.empty() &&
++              (handle->buffered_append_credentials.uid == credentials.uid) &&
++              (handle->buffered_append_credentials.gid == credentials.gid);
++            const bool group_fits = same_credentials &&
++              (size <= kBufferedAppendCoalesceSize - handle->buffered_append_buffer.size()) &&
++              (handle->buffered_append_buffer.size() + size <=
++               max_offset - static_cast<uint64_t>(handle->buffered_append_offset));
++            if(handle->buffered_append_buffer.empty() || group_fits)
++              break;
++            handle->state_cv.wait(*lock,[handle] {
++              return handle->buffered_append_failed ||
++                     handle->buffered_append_buffer.empty() ||
++                     !handle->buffered_append_worker_running;
++            });
++            throw_latched_write_error_locked(handle);
++            if(handle->buffered_append_failed)
++              throw RpcError(EIO,"buffered append delivery previously failed");
++            if(!handle->buffered_append_worker_running &&
++               !handle->buffered_append_buffer.empty())
++              flush_buffered_append_inline_locked(handle,lock);
++          }
++
++        // Keep any existing worker from finishing the preceding epoch or
++        // exiting while preparation drops the handle mutex. The admission is
++        // itself pending data; a finish whose check predates it rechecks after
++        // alias invalidation and therefore cannot clear this newer epoch.
++        handle->buffered_append_admitting = true;
++        (void)prepare_append_write_locked(handle,lock);
++        // Preparation drops the mutex during alias invalidation; recheck a
++        // worker failure before accepting any caller bytes.
++        throw_latched_write_error_locked(handle);
++        if(handle->buffered_append_failed)
++          throw RpcError(EIO,"buffered append delivery previously failed");
++        if(handle->buffered_append_buffer.empty())
++          {
++            handle->buffered_append_buffer.reserve(kBufferedAppendCoalesceSize);
++            handle->buffered_append_credentials = credentials;
++            handle->buffered_append_offset = off;
++          }
++        const size_t buffered = handle->buffered_append_buffer.size();
++        handle->buffered_append_buffer.resize_uninitialized(buffered + size);
++        std::memcpy(handle->buffered_append_buffer.data() + buffered,data,size);
++        handle->write_deferred.store(true,std::memory_order_release);
++        notify_write_deferred();
++        handle->buffered_append_admitting = false;
++        handle->state_cv.notify_all();
++        if(!handle->buffered_append_worker_running)
++          {
++            if(!start_buffered_append_worker_locked(handle))
++              flush_buffered_append_inline_locked(handle,lock);
++          }
++        return static_cast<int>(size);
++      }
++    catch(...)
++      {
++        handle->buffered_append_admitting = false;
++        handle->state_cv.notify_all();
++        abort_read_cache_mutation_locked(handle,lock);
++        throw;
++      }
++  }
++
+   // Linux can select any writable handle of an inode for FUSE_WRITE_CACHE.
+   // Its offset is authoritative, even when the selected handle is O_APPEND.
+   // Reuse the exclusive envelope to drain earlier writes, invalidate aliases,
+@@ -1918,7 +2356,8 @@
+                const char *data,
+                const size_t size,
+                const off_t off,
+-               const bool writepage = false)
++               const bool writepage = false,
++               const int write_flags = 0)
+   {
+     if(size == 0)
+       return 0;
+@@ -1932,7 +2371,7 @@
+     if((handle->flags & O_APPEND) != 0)
+       {
+         if(!writepage)
+-          return append_write_fh(handle,data,size,off);
++          return append_write_fh(handle,data,size,off,write_flags);
+         return cached_writeback_write_fh(handle,data,size,off);
+       }
+ 
+@@ -2353,7 +2792,7 @@
+       // exclusive scope admits release. Keep an explicit abort path for an
+       // interrupted/error-latched transaction so no server inode gate can
+       // outlive this handle.
+-      if(handle->append_tx_active)
++      if(handle->append_tx_active && !handle->buffered_append_worker_running)
+         {
+           const uint64_t remote_fh = handle->remote_fh;
+           const uint64_t txid = handle->append_tx_id;
+@@ -3512,6 +3951,8 @@
+       {
+         if(handle->remote_fh_open)
+           return handle->remote_fh;
++        if(handle->buffered_append_failed)
++          throw RpcError(EIO,"ambiguous buffered append remote handle");
+         // Fast-path miss: a previous op failed with EBADF (server lost the
+         // handle) and cleared remote_fh_open, so fall through to the reopen
+         // path here (reopens strip O_TRUNC/O_CREAT|O_EXCL; see above).
+@@ -3602,6 +4043,9 @@
+   static bool has_pending_write_data_locked(const RemoteHandle *handle) noexcept
+   {
+     return handle->append_tx_active ||
++           handle->buffered_append_admitting ||
++           handle->buffered_append_inflight ||
++           (!handle->buffered_append_buffer.empty()) ||
+            (!handle->write_inflights.empty()) ||
+            !handle->write_buffer.empty();
+   }
+@@ -3786,6 +4230,11 @@
+       return;
+ 
+     invalidate_read_buffers_after_remote_mutation_locked(handle,lock);
++    // Alias invalidation drops the handle mutex. A buffered producer may have
++    // admitted a new write into this same epoch meanwhile; its pending data
++    // must keep the gate raised until that newer delivery also drains.
++    if(has_pending_write_data_locked(handle))
++      return;
+     clear_read_cache_mutation_pending_locked(handle);
+   }
+ 
+@@ -4325,6 +4774,11 @@
+     handle->write_buffer.clear();
+     handle->write_inflights.clear();
+     handle->write_inflight_bytes = 0;
++    handle->buffered_append_buffer = RawByteBuffer{};
++    handle->buffered_append_credentials = {};
++    handle->buffered_append_offset = 0;
++    handle->buffered_append_inflight = false;
++    handle->buffered_append_admitting = false;
+   }
+ 
+   bool drain_pending_writes_for_release_locked(RemoteHandle *handle,
+@@ -4334,6 +4788,27 @@
+     bool had_pending_writes = false;
+     for(;;)
+       {
++        if(handle->buffered_append_worker_running)
++          {
++            had_pending_writes = true;
++            handle->state_cv.wait(*lock,[handle] {
++              return !handle->buffered_append_worker_running;
++            });
++            continue;
++          }
++        if(!handle->buffered_append_buffer.empty())
++          {
++            had_pending_writes = true;
++            try
++              {
++                flush_buffered_append_inline_locked(handle,lock);
++              }
++            catch(...)
++              {
++                errors->push_back(std::current_exception());
++              }
++            continue;
++          }
+         if(!handle->write_inflights.empty())
+           {
+             had_pending_writes = true;
+@@ -4399,8 +4874,22 @@
+   void drain_pending_writes_locked(RemoteHandle *handle,
+                                    std::unique_lock<std::mutex> *lock)
+   {
+-    while(has_pending_write_data_locked(handle))
++    for(;;)
+       {
++        if(handle->buffered_append_worker_running)
++          {
++            handle->state_cv.wait(*lock,[handle] {
++              return !handle->buffered_append_worker_running;
++            });
++            continue;
++          }
++        if(!handle->buffered_append_buffer.empty())
++          {
++            flush_buffered_append_inline_locked(handle,lock);
++            continue;
++          }
++        if(!has_pending_write_data_locked(handle))
++          break;
+         if(!handle->write_inflights.empty())
+           {
+             wait_inflight_write_locked(handle,lock);
+@@ -4428,7 +4917,8 @@
+   {
+     // Hot path: pure-read workloads call this once per fuse_read with both
+     // queues empty.
+-    if(!has_pending_write_data_locked(handle))
++    if(!has_pending_write_data_locked(handle) &&
++       !handle->buffered_append_worker_running)
+       return false;
+ 
+     try
+@@ -5907,7 +6397,8 @@
+                         std::vector<uint8_t> payload_prefix,
+                         const uint8_t *payload_suffix_data,
+                         const size_t payload_suffix_size,
+-                        const RequestCredentials &credentials)
++                        const RequestCredentials &credentials,
++                        std::shared_ptr<void> payload_suffix_owner = nullptr)
+   {
+     return with_rpc_metrics(
+       metrics_enabled(),
+@@ -5917,7 +6408,7 @@
+                              std::move(payload_prefix),
+                              payload_suffix_data,
+                              payload_suffix_size,
+-                             nullptr,
++                             std::move(payload_suffix_owner),
+                              credentials).wait();
+       },
+       [](const RawByteBuffer &response) { return response.size(); });
+@@ -5931,6 +6422,12 @@
+   const uint32_t _write_coalesce_size;
+   const size_t _write_max_in_flight;
+   const uint64_t _write_max_in_flight_bytes;
++  const bool _buffered_append;
++  // Detached buffered-append workers are counted only while running. Their
++  // handle pins are released before this count drops; teardown waits for zero.
++  std::mutex _buffered_append_workers_mutex;
++  std::condition_variable _buffered_append_workers_cv;
++  size_t _buffered_append_workers = 0;
+   // EOF memoization trust window. 0 disables EOF memoization.
+   const std::chrono::steady_clock::duration _eof_trust;
+   // Concurrent blocking-lock waiters (flock retry loop and F_SETLKW retry
+@@ -6241,6 +6738,21 @@
+                   "0 uses only the request-count limit; one request always fits")
+     ->type_name("BYTES")
+     ->envname("VBAURFS_CLIENT_WRITE_MAX_IN_FLIGHT_BYTES");
++  const bool buffered_append_default = config->buffered_append;
++  app->add_flag("--buffered-append{true},!--no-buffered-append{false}",
++                config->buffered_append,
++                "Accept ordinary O_APPEND callbacks up to 256 KiB locally "
++                "(default off). Same-credential whole callbacks form one "
++                "BEGIN|END flight; at most one 256 KiB staging group plus "
++                "one 256 KiB flight per active handle, 16 detached workers "
++                "(8 MiB asynchronous staging/flight payloads; synchronous "
++                "fallback writers and transport buffers are additional). Excess handles and "
++                "thread-start failure fall back to synchronous delivery. "
++                "Oversize, O_SYNC, O_DSYNC, O_DIRECT, and foreign writepage "
++                "writes stay strict. Ordering is per handle; flush, fsync, "
++                "release, same-mount visibility barriers, and syncfs drain.")
++    ->default_val(buffered_append_default)
++    ->envname("VBAURFS_CLIENT_BUFFERED_APPEND");
+   app->add_option("--fuse-max-pages",
+                   config->fuse_max_pages,
+                   "FUSE max_pages request size")
+@@ -7344,7 +7856,8 @@
+   metric_observe("client.fuse.write.requested_bytes",size);
+   return fuse_guard_fh<false>("client.fuse.write.latency_ns",ffi->fh,[&](RemoteHandle *handle) {
+     RequestCredentialsScope request_credentials(ctx);
+-    const int wrote = g_fs->write_fh(handle,data,size,off,ffi->writepage != 0);
++    const int wrote = g_fs->write_fh(handle,data,size,off,
++                                     ffi->writepage != 0,ffi->flags);
+     if(wrote > 0)
+       metric_observe("client.fuse.write.accepted_bytes",static_cast<uint64_t>(wrote));
+     return wrote;

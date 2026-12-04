@@ -1,0 +1,25 @@
+--- /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-sshfs-opt.sBHgBN/disjoint-work/candidate/src/client.cpp	2026-11-21 16:07:04.885585000 -0500
++++ src/client.cpp	2026-11-21 16:16:01.082350000 -0500
+@@ -3892,7 +3892,7 @@
+         lock->lock();
+       }
+     // A disjoint completion is not permission to drop alias buffers while
+-    // this handle still owns outstanding writes.  The final drained wait
++    // this handle still owns outstanding writes. The final drained wait
+     // performs that invalidation through the normal finish path.
+     if((wrote > 0) && !has_pending_write_data_locked(handle))
+       invalidate_read_buffers_after_remote_mutation_locked(handle,lock);
+@@ -3920,11 +3920,11 @@
+       return true;
+ 
+     // A positioned write owns its byte range; unrelated ranges need not be
+-    // serialized behind an earlier network completion.  Do not reorder an
++    // serialized behind an earlier network completion. Do not reorder an
+     // overlap with any outstanding write, including an earlier one that the
+     // network may already have completed but that the handle has not retired.
+     // Append-mode writes were rejected above: their server-assigned offsets
+-    // cannot be considered independent.  Subtraction avoids endpoint overflow.
++    // cannot be considered independent. Subtraction avoids endpoint overflow.
+     for(const auto &inflight : handle->write_inflights)
+       {
+         const bool overlaps = (handle->write_offset <= inflight.offset)

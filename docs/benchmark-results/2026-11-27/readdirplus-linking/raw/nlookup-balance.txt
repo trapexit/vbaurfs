@@ -1,0 +1,27 @@
+# instrumented client sha256 4e0d10d0edc3ca390ebf7126bdf850e28cbd25ee0008a760ed9c4395ab463eb4
+== fail_n=0
+nodes=308 given=909 forgotten=909 undone=0 eio_retries=0
+unbalanced=0 live_nlookup=0
+PASS
+== fail_n=1
+nodes=331 given=932 forgotten=909 undone=23 eio_retries=1
+unbalanced=0 live_nlookup=0
+PASS
+== fail_n=3
+nodes=333 given=982 forgotten=957 undone=25 eio_retries=1
+unbalanced=0 live_nlookup=0
+PASS
+== negative control: failed reply without undo, fail_n=1
+nodes=308 given=932 forgotten=909 undone=0 eio_retries=1
+unbalanced=23 live_nlookup=23
+  nodeid=3 given=4 forgotten=3 undone=0 nlookup=1 remembered=0
+  nodeid=4 given=4 forgotten=3 undone=0 nlookup=1 remembered=0
+  nodeid=5 given=4 forgotten=3 undone=0 nlookup=1 remembered=0
+  nodeid=6 given=4 forgotten=3 undone=0 nlookup=1 remembered=0
+  nodeid=7 given=4 forgotten=3 undone=0 nlookup=1 remembered=0
+  nodeid=8 given=4 forgotten=3 undone=0 nlookup=1 remembered=0
+  nodeid=9 given=4 forgotten=3 undone=0 nlookup=1 remembered=0
+  nodeid=10 given=4 forgotten=3 undone=0 nlookup=1 remembered=0
+  nodeid=11 given=4 forgotten=3 undone=0 nlookup=1 remembered=0
+  nodeid=12 given=4 forgotten=3 undone=0 nlookup=1 remembered=0
+FAIL

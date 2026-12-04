@@ -1,0 +1,21 @@
+workload                           baseline    candidate   best-sshfs   vs-ssh  vs-base
+write-buffered-1m                   1464.95      1593.77       797.51   199.8%   108.8%
+read-buffered-1m                     873.72       848.03       770.50   110.1%    97.1%
+read-direct-1m                      1419.27      1386.59       466.51   297.2%    97.7%
+write-fsync-1m                      1464.95      1477.63       788.30   187.4%   100.9%
+randread-4k-qd1                       28.24        31.03        17.76   174.7%   109.8%
+randread-4k-qd32                     215.81       255.31       154.40   165.4%   118.3%
+multi-read-1m-x4                    2873.20      2927.73      1280.60   228.6%   101.9%
+multi-write-1m-x4                   2830.21      2834.61      2555.83   110.9%   100.2%
+metadata.mkdir                      1459.69      1612.04      1258.58   128.1%   110.4%
+metadata.create_write_close         1323.18      1414.97       886.91   159.5%   106.9%
+metadata.stat                       5620.73      6371.69      4632.69   137.5%   113.4%
+metadata.open_read_close            3426.28      3763.33      2038.61   184.6%   109.8%
+metadata.chmod                      4777.76      4823.70      2279.95   211.6%   101.0%
+metadata.rename                     1409.49      1519.84      1370.54   110.9%   107.8%
+metadata.readdir                     688.79       745.50       645.50   115.5%   108.2%
+metadata.unlink                     2179.63      2406.08      2077.14   115.8%   110.4%
+metadata.rmdir                      2670.92      3000.74      2344.10   128.0%   112.3%
+wins: candidate=17/17 baseline=17/17 uncached-metadata=9/9
+direct-frame engagement: {"server.response.Chmod.direct_frames": 2000, "server.response.Create.direct_frames": 2000, "server.response.GetAttr.direct_frames": 16574, "server.response.Hello.direct_frames": 2, "server.response.Mkdir.direct_frames": 41, "server.response.Open.direct_frames": 41, "server.response.OpenReadFH.direct_frames": 1999, "server.response.ReadDirFH.direct_frames": 41, "server.response.ReadDirPlusFH.direct_frames": 41, "server.response.Release.direct_frames": 4040, "server.response.Rename.direct_frames": 2000, "server.response.Rmdir.direct_frames": 41, "server.response.Unlink.direct_frames": 2000, "server.response.WriteFH.direct_frames": 2000}
+receipt: /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/probe/tmpfs-comparison-20261121T131443Z-1073744640-207295723/analysis/comparison.json

@@ -1,0 +1,254 @@
+2deefb07a67824174266d2f96c53ad40e8d6083e45fbbc14d0980fd260f7879d  /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/base/build/vbaurfs-client
+596b10073be5cba5a357f0239cf4109cef0148af6943ddc522cd108565f2bdd1  /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/base/build/vbaurfs-server
+SERVER_READY pid=1464693 port=40231 owned_listener=yes
+1ddfef40433c11ad648b8a41057630adcf0b39d1838c3b23db840a6f90dfe13b  /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.server/append-probe
+596b10073be5cba5a357f0239cf4109cef0148af6943ddc522cd108565f2bdd1  /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.server/vbaurfs-server
+43.31 31.57 27.95 14/11595 1464805
+PHASE_START shared
++ set -euo pipefail
++ '[' 10 '!=' 10 ']'
++ client=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/vbaurfs-client
++ probe=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe
++ host=iml39.nyp-lab.ms.com
++ port=40231
++ work=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared
++ out=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/results
++ token=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/auth.token
++ mode=shared
++ records=1024
++ reps=4
++ mkdir -p /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/results
++ mount_a=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-a
++ mount_b=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-b
++ mkdir -p /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-b
++ pid_a=
++ pid_b=
++ cleaned=0
++ trap cleanup EXIT
++ trap 'exit 129' HUP
++ trap 'exit 130' INT
++ trap 'exit 143' TERM
++ pid_a=602443
++ env -u VBAURFS_METRICS_FILE -u VBAURFS_METRICS_INTERVAL_SECONDS VBAURFS_METRICS=1 /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:40231 --mount /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-a --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ pid_b=602444
++ wait_count=0
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-a
++ env -u VBAURFS_METRICS_FILE -u VBAURFS_METRICS_INTERVAL_SECONDS VBAURFS_METRICS=1 /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:40231 --mount /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-b --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ kill -0 602443
++ kill -0 602444
++ wait_count=1
++ '[' 1 = 200 ']'
++ sleep 0.1
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-a
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-b
++ stat -c %d /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-a
++ stat -c %d /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-b
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-a
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-b
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-b vbaurfs-probe-shared-warm 1024 shared --keep
++ :
++ (( rep=0 ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-b vbaurfs-probe-shared-0 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 0 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":165445689,"mib_per_second":193.416947}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-b vbaurfs-probe-shared-1 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 1 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":177701150,"mib_per_second":180.077619}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-b vbaurfs-probe-shared-2 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 2 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":182036368,"mib_per_second":175.789049}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-b vbaurfs-probe-shared-3 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 3 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":179373173,"mib_per_second":178.399030}'
++ (( ++rep ))
++ (( rep<reps ))
++ rm -f /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/results/trial.json
+++ wc -l
++ '[' 4 = 4 ']'
++ cleaned=1
++ timeout 60 fusermount3 -u /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-b
++ reap_client 602444
++ local pid=602444
++ local ticks
++ local wait_rc=0
++ '[' -n 602444 ']'
++ for ticks in {1..50}
++ kill -0 602444
++ sleep 0.1
++ for ticks in {1..50}
++ kill -0 602444
++ break
++ kill -0 602444
++ kill -0 602444
++ wait 602444
++ return 0
++ pid_b=
++ timeout 60 fusermount3 -u /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared/mount-a
++ reap_client 602443
++ local pid=602443
++ local ticks
++ local wait_rc=0
++ '[' -n 602443 ']'
++ for ticks in {1..50}
++ kill -0 602443
++ break
++ kill -0 602443
++ kill -0 602443
++ wait 602443
++ return 0
++ pid_a=
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/results/shared-client-a.log
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/results/shared-client-b.log
++ find /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared -mindepth 1 -maxdepth 1 -type d -empty -delete
++ rmdir /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared
+PHASE_COMPLETE shared
++ echo 'PHASE_COMPLETE shared'
++ cleanup
++ local rc=0
++ local mount pid
++ trap - EXIT
++ '[' 1 = 0 ']'
++ '[' 0 = 0 ']'
++ '[' -e /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-shared ']'
++ exit 0
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.server/export/vbaurfs-probe-shared-warm
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.server/export/vbaurfs-probe-shared-0
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.server/export/vbaurfs-probe-shared-1
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.server/export/vbaurfs-probe-shared-2
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.server/export/vbaurfs-probe-shared-3
+PHASE_START single
++ set -euo pipefail
++ '[' 10 '!=' 10 ']'
++ client=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/vbaurfs-client
++ probe=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe
++ host=iml39.nyp-lab.ms.com
++ port=40231
++ work=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single
++ out=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/results
++ token=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/auth.token
++ mode=single
++ records=1024
++ reps=4
++ mkdir -p /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/results
++ mount_a=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-a
++ mount_b=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-b
++ mkdir -p /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-b
++ pid_a=
++ pid_b=
++ cleaned=0
++ trap cleanup EXIT
++ trap 'exit 129' HUP
++ trap 'exit 130' INT
++ trap 'exit 143' TERM
++ pid_a=602837
++ env -u VBAURFS_METRICS_FILE -u VBAURFS_METRICS_INTERVAL_SECONDS VBAURFS_METRICS=1 /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:40231 --mount /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-a --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ pid_b=602838
++ wait_count=0
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-a
++ env -u VBAURFS_METRICS_FILE -u VBAURFS_METRICS_INTERVAL_SECONDS VBAURFS_METRICS=1 /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:40231 --mount /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-b --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ kill -0 602837
++ kill -0 602838
++ wait_count=1
++ '[' 1 = 200 ']'
++ sleep 0.1
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-a
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-b
++ stat -c %d /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-a
++ stat -c %d /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-b
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-a
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-b
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-b vbaurfs-probe-single-warm 1024 single --keep
++ :
++ (( rep=0 ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-b vbaurfs-probe-single-0 1024 single --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' single 0 '{"mode":"single","writers":1,"records_per_writer":1024,"wall_ns":176055521,"mib_per_second":90.880422}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-b vbaurfs-probe-single-1 1024 single --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' single 1 '{"mode":"single","writers":1,"records_per_writer":1024,"wall_ns":180302254,"mib_per_second":88.739878}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-b vbaurfs-probe-single-2 1024 single --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' single 2 '{"mode":"single","writers":1,"records_per_writer":1024,"wall_ns":175272214,"mib_per_second":91.286574}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-b vbaurfs-probe-single-3 1024 single --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' single 3 '{"mode":"single","writers":1,"records_per_writer":1024,"wall_ns":184143045,"mib_per_second":86.888973}'
++ (( ++rep ))
++ (( rep<reps ))
++ rm -f /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/results/trial.json
+++ wc -l
++ '[' 4 = 4 ']'
++ cleaned=1
++ timeout 60 fusermount3 -u /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-b
++ reap_client 602838
++ local pid=602838
++ local ticks
++ local wait_rc=0
++ '[' -n 602838 ']'
++ for ticks in {1..50}
++ kill -0 602838
++ sleep 0.1
++ for ticks in {1..50}
++ kill -0 602838
++ break
++ kill -0 602838
++ kill -0 602838
++ wait 602838
++ return 0
++ pid_b=
++ timeout 60 fusermount3 -u /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single/mount-a
++ reap_client 602837
++ local pid=602837
++ local ticks
++ local wait_rc=0
++ '[' -n 602837 ']'
++ for ticks in {1..50}
++ kill -0 602837
++ break
++ kill -0 602837
++ kill -0 602837
++ wait 602837
++ return 0
++ pid_a=
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/results/single-client-a.log
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/results/single-client-b.log
++ find /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single -mindepth 1 -maxdepth 1 -type d -empty -delete
++ rmdir /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single
+PHASE_COMPLETE single
++ echo 'PHASE_COMPLETE single'
++ cleanup
++ local rc=0
++ local mount pid
++ trap - EXIT
++ '[' 1 = 0 ']'
++ '[' 0 = 0 ']'
++ '[' -e /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.client/mounts-single ']'
++ exit 0
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.server/export/vbaurfs-probe-single-warm
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.server/export/vbaurfs-probe-single-0
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.server/export/vbaurfs-probe-single-1
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.server/export/vbaurfs-probe-single-2
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a.server/export/vbaurfs-probe-single-3
+NEGATIVE_CONTROL_REJECTED expected payload-byte mismatch
+counter,client.append.retry_before_write,1,15,15,15
+counter,client.append.retry_before_write,1,48,48,48
+RETRY_TOTALS mode=shared retries=63
+RETRY_TOTALS mode=single retries=0
+CONCURRENT_BASELINE_COMPLETE root=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness

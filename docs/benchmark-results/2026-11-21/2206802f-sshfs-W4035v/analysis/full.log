@@ -1,0 +1,19 @@
+metadata.chmod                vb=    2123.924 ssh377=    2260.662 best-cached=    2431.047 ratio=  0.874x
+metadata.create_write_close   vb=     956.604 ssh377=     887.963 best-cached=     904.185 ratio=  1.058x
+metadata.mkdir                vb=    1521.442 ssh377=    1239.040 best-cached=    1239.040 ratio=  1.228x
+metadata.open_read_close      vb=    1867.372 ssh377=    1983.946 best-cached=    2098.477 ratio=  0.890x
+metadata.readdir              vb=     603.599 ssh377=     619.603 best-cached=     639.889 ratio=  0.943x
+metadata.rename               vb=    1467.751 ssh377=    1322.930 best-cached=    1431.157 ratio=  1.026x
+metadata.rmdir                vb=    2779.808 ssh377=    2182.564 best-cached=    2368.057 ratio=  1.174x
+metadata.stat                 vb=    5690.932 ssh377=    4460.266 best-cached=    4782.353 ratio=  1.190x
+metadata.unlink               vb=    2735.876 ssh377=    2005.951 best-cached=    2106.693 ratio=  1.299x
+multi-read-1m-x4              vb=    2855.351 ssh377=    1090.085 best-cached=    1218.321 ratio=  2.344x
+multi-write-1m-x4             vb=     407.904 ssh377=    1032.751 best-cached=    2519.823 ratio=  0.162x
+randread-4k-qd1               vb=      28.163 ssh377=      16.371 best-cached=      16.771 ratio=  1.679x
+randread-4k-qd32              vb=      27.146 ssh377=      17.532 best-cached=      17.532 ratio=  1.548x
+read-buffered-1m              vb=     477.056 ssh377=     681.530 best-cached=     693.297 ratio=  0.688x
+read-direct-1m                vb=    1437.192 ssh377=     451.897 best-cached=     453.397 ratio=  3.170x
+write-buffered-1m             vb=     173.397 ssh377=     764.464 best-cached=     784.373 ratio=  0.221x
+write-fsync-1m                vb=     173.618 ssh377=     769.346 best-cached=     769.346 ratio=  0.226x
+validated: mode=full samples=515 fio_receipts=205 metadata_receipts=40 trial_receipts=240
+negative control: nonzero FIO job error rejected

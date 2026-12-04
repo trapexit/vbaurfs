@@ -1,0 +1,31 @@
+{
+  "candidate_client_sha256": "d08c2b3682d47c891d9b0b80fb03c245e4dda1922de0faa568d7b4e7b048376a",
+  "deferred_error_pass_count": 12,
+  "deferred_error_pass_lines": [
+    "PASS: reader on another fd sees every returned write (writer fd open)",
+    "PASS: close leg: async write failure reported at close (errno=EFBIG)",
+    "PASS: later-write leg: async write failure reported at later write (errno=EFBIG)",
+    "PASS: fsync leg: async write failure reported at fsync (errno=EFBIG)",
+    "PASS: overlap: return-before-response=False, expected False",
+    "PASS: overlap: fsync and readback preserved ordered bytes",
+    "PASS: disjoint: return-before-response=True, expected True",
+    "PASS: disjoint: fsync and readback preserved ordered bytes",
+    "PASS: O_SYNC: write waited while the server could not respond",
+    "PASS: O_SYNC: payload survived fsync and readback",
+    "PASS: O_DSYNC: write waited while the server could not respond",
+    "PASS: O_DSYNC: payload survived fsync and readback"
+  ],
+  "deferred_error_return_code": 0,
+  "remote_compiler": "g++ 11.5.0 20240719 (Red Hat 11.5.0-11)",
+  "schema": 1,
+  "transport_source_sha256": "7e573ec0c21198970870548c3a946beaa72275173d9cdbb0985b630c286e7754",
+  "ungated_negative_control": {
+    "assertion": "direct_path_count(after_dump) == direct_path_count(before_dump) + 1; observed lhs=6, rhs=5",
+    "failing_test": "test_pool_small_suffix_queues_with_outstanding_request",
+    "metrics_enabled": "188 passed, 1 failed (189 total)",
+    "ordinary": "189 passed, 0 failed (189 total)",
+    "source_sha256": "f70a4dd27d9ea9a23a8f56fa874670952decc4e58a5c32571b89ccc7fe5bedc5"
+  },
+  "unit_metrics_enabled": "189 passed, 0 failed (189 total)",
+  "unit_ordinary": "189 passed, 0 failed (189 total)"
+}

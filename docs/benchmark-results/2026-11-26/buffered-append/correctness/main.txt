@@ -1,0 +1,20 @@
+CASE: streams
+PASS: long tagged streams, remote prefix, cross-mount uniqueness and per-writer order
+CASE: backpressure
+PASS: two 256 KiB callbacks returned early; third blocked behind bounded queue
+PASS: resumed queue drained without loss or reordering
+CASE: idle
+PASS: idle dispatch reached remote EOF twice while writer fd stayed open
+CASE: drain
+PASS: fsync blocked while paused, then drained exact queued bytes
+PASS: close blocked while paused, then drained exact queued bytes
+CASE: sync
+PASS: O_SYNC did not return before a server response
+PASS: O_DSYNC did not return before a server response
+CASE: disconnect
+PASS: disconnected queued writes reported ambiguity at fsync/close
+PASS: reconnect preserved prefix plus new append, with no abandoned-write replay
+CASE: efbig
+PASS: over-limit write returned early; fsync/close reported real EFBIG
+PASS: RLIMIT_FSIZE backend retained the exact contiguous 1 MiB prefix
+PASS: buffered append mounted regression

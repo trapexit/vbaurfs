@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-perf-ops.j5HAfd/package-inline-server-validation/harness/analyze-full.py", line 271, in <module>
+    main()
+  File "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-perf-ops.j5HAfd/package-inline-server-validation/harness/analyze-full.py", line 182, in main
+    control = validate_receipt_set(raw, 'control-full', comparison, verifier)
+  File "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-perf-ops.j5HAfd/package-inline-server-validation/harness/analyze-full.py", line 106, in validate_receipt_set
+    measured = comparison.values(label)
+  File "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-perf-ops.j5HAfd/package-inline-server-validation/harness/reference-compare-full-results.py", line 33, in values
+    assert len(paths) == 5, (label, arm, workload, len(paths))
+AssertionError: ('control-full', 'vb', 'write-buffered-1m', 0)

@@ -1,0 +1,113 @@
+--- a/tools/test-deferred-write-error.sh
++++ b/tools/test-deferred-write-error.sh
+@@ -214,17 +214,32 @@
+     else:
+         judge("fsync leg", reported)
+ 
+-    # Leg 5: a disjoint positioned write can share the existing async window,
+-    # but an overlapping range must still wait for its predecessor's response.
+-    # Stopping the server makes response admission, not merely final bytes, an
+-    # observable contract. Every pause is resumed before fsync and readback.
++    # Leg 5: use a separate 4 KiB-coalescing mount so the first write is one
++    # complete FUSE request and exactly fills the async start gate. Open each
++    # file before pausing responses, leaving only WriteFH admission outstanding.
++    range_mnt = f"{out}/mnt-range"
++    os.makedirs(range_mnt)
++    range_cli = None
++    range_cli = subprocess.Popen(
++        [client_bin,"--server",f"127.0.0.1:{port}","--mount",range_mnt,
++         "--auth-token-file",tok,"--foreground","--min-connections","2",
++         "--max-connections","2","--write-max-in-flight","8",
++         "--write-coalesce-size","4096"],
++        stdout=open(f"{out}/cli-range.log","w"),stderr=subprocess.STDOUT)
++    for _ in range(80):
++        if os.path.ismount(range_mnt) or range_cli.poll() is not None:
++            break
++        time.sleep(0.1)
++    if not os.path.ismount(range_mnt):
++        raise RuntimeError(f"range client did not mount (exit={range_cli.poll()})")
++
++    # A disjoint positioned write can remain buffered while an earlier range
++    # is outstanding, but an overlapping range must wait for that response.
+     for label, other_offset, must_wait in (("overlap", 0, True),
+                                            ("disjoint", 512 * 1024, False)):
+-        path = f"{mnt}/ranges-{label}"
++        path = f"{range_mnt}/ranges-{label}"
+         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
+-        # This exactly fills the fixture's --write-coalesce-size=262144 buffer,
+-        # guaranteeing an in-flight RPC rather than a merely buffered write.
+-        first, other = b"A" * (256 * 1024), b"B" * 4096
++        first, other = b"A" * 4096, b"B" * 1024
+         paused = False
+         worker = None
+         try:
+@@ -252,7 +267,7 @@
+                 print(f"FAIL: {label}: return-before-response={returned}, expected {not must_wait}")
+                 rc = 2
+             else:
+-                print(f"PASS: {label}: correct admission while the server response is paused")
++                print(f"PASS: {label}: return-before-response={returned}, expected {not must_wait}")
+         finally:
+             if paused and srv.poll() is None:
+                 os.kill(srv.pid, signal.SIGCONT)
+@@ -275,32 +290,40 @@
+         else:
+             print(f"PASS: {label}: fsync and readback preserved ordered bytes")
+ finally:
++    mounted_clients = ((locals().get("range_cli"),locals().get("range_mnt")),(cli,mnt))
+     try:
+-        # Unmount while the client is alive, so it can service flush/release.
++        # Unmount while each client is alive, so it can service flush/release.
+         # If the bounded wait fails, try lazy unmount before killing anything.
+-        deadline = time.monotonic() + 10
+-        lazy_unmount = False
+-        while True:
+-            unmount = subprocess.run(
+-                ["fusermount3","-uz" if lazy_unmount else "-u",mnt],
+-                capture_output=True)
+-            if unmount.returncode == 0:
+-                break
+-            busy = b"Device or resource busy" in unmount.stderr
+-            denied = b"Permission denied" in unmount.stderr
+-            if not lazy_unmount and (denied or (busy and time.monotonic() >= deadline)):
+-                lazy_unmount = True
++        for mounted_cli, mounted_mnt in mounted_clients:
++            if mounted_cli is None or mounted_mnt is None:
+                 continue
+-            if not busy or time.monotonic() >= deadline:
+-                raise RuntimeError("failed to unmount %s: %r" % (mnt, unmount.stderr))
+-            time.sleep(0.05)
++            deadline = time.monotonic() + 10
++            lazy_unmount = False
++            while True:
++                unmount = subprocess.run(
++                    ["fusermount3","-uz" if lazy_unmount else "-u",mounted_mnt],
++                    capture_output=True)
++                if unmount.returncode == 0:
++                    break
++                busy = b"Device or resource busy" in unmount.stderr
++                denied = b"Permission denied" in unmount.stderr
++                if not lazy_unmount and (denied or (busy and time.monotonic() >= deadline)):
++                    lazy_unmount = True
++                    continue
++                if not busy or time.monotonic() >= deadline:
++                    raise RuntimeError("failed to unmount %s: %r" % (mounted_mnt, unmount.stderr))
++                time.sleep(0.05)
+     finally:
+-        cli.kill()
+-        cli.wait(timeout=10)
++        for mounted_cli, mounted_mnt in mounted_clients:
++            if mounted_cli is not None:
++                mounted_cli.kill()
++                mounted_cli.wait(timeout=10)
+         srv.kill()
+         srv.wait(timeout=10)
+-    if os.path.ismount(mnt):
+-        raise RuntimeError("mnt is still mounted after umount: " + mnt)
++    for mounted_cli, mounted_mnt in mounted_clients:
++        if mounted_mnt is not None and os.path.ismount(mounted_mnt):
++            raise RuntimeError("mount remains after umount: " + mounted_mnt)
++    print("TEARDOWN: both clients and server reaped; no fixture mount remains")
+     try:
+         subprocess.run(["rm","-rf",out],check=True)
+     except subprocess.CalledProcessError as rm_failure:

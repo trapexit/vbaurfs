@@ -1,0 +1,11 @@
+--- a/src/client.cpp
++++ b/src/client.cpp
+@@ -1718,7 +1718,7 @@
+         if(wrote != 0)
+           throw RpcError(EIO,"busy append response reported committed data");
+         metric_count("client.append.retry_before_write",1);
+-        std::this_thread::sleep_for(std::chrono::milliseconds(1));
++        std::this_thread::sleep_for(std::chrono::microseconds(50));
+       }
+   }
+ 

@@ -1,0 +1,84 @@
+--- run_buffered_append.py	2026-11-26 02:32:52.094929000 -0500
++++ ../bench-v17/run_buffered_append.py	2026-11-26 22:26:55.352260000 -0500
+@@ -13,7 +13,9 @@
+ HERE = pathlib.Path(__file__).resolve().parent
+ WORK = HERE.parent
+ BASELINE_CLIENT_SHA = "57db1de6a75bd13c7cace2a86ab7e5bce9c4233b694a31360a6f4a37cad548ca"
+-BASELINE_SERVER_SHA = "00a2613a09a497e0c0c094ff2bddba6833a7cc9017fd408c10d489b2ebe79b0d"
++# Protocol 17 (st_dev in stat records) cannot interoperate with the frozen
++# v16 server, so every vbaurfs arm uses the candidate's own server; the
++# frozen v16 client is staged only as a hash-verified, unmounted companion.
+ SAFE_PREFIX = "/dev/shm/vbaurfs-parity-impl.buffered-append."
+ 
+ 
+@@ -89,8 +91,8 @@
+                         default=WORK / "base/build/vbaurfs-client")
+     parser.add_argument("--baseline-client-sha256", default=BASELINE_CLIENT_SHA)
+     parser.add_argument("--server-binary", type=pathlib.Path,
+-                        default=WORK / "base/build/vbaurfs-server")
+-    parser.add_argument("--server-sha256", default=BASELINE_SERVER_SHA)
++                        default=WORK / "candidate/build/vbaurfs-server")
++    parser.add_argument("--server-sha256", required=True)
+     parser.add_argument("--buffered-arg", action="append", default=[],
+                         help="one candidate buffered argv token; repeat and use = for leading dashes")
+     parser.add_argument("--off-arg", action="append", default=[],
+@@ -117,7 +119,7 @@
+     binary_args = [
+         ("candidate client", args.candidate_client_binary, args.candidate_client_sha256),
+         ("baseline client", args.baseline_client_binary, args.baseline_client_sha256),
+-        ("baseline server", args.server_binary, args.server_sha256),
++        ("candidate server", args.server_binary, args.server_sha256),
+     ]
+     hashes = {}
+     for name, path, expected in binary_args:
+@@ -126,8 +128,8 @@
+             parser.error("%s hash mismatch: actual=%s expected=%s path=%s" %
+                          (name, actual, expected, path))
+         hashes[name] = actual
+-    if args.baseline_client_sha256 != BASELINE_CLIENT_SHA or args.server_sha256 != BASELINE_SERVER_SHA:
+-        parser.error("this experiment requires the exact frozen protocol-v16 baseline pins")
++    if args.baseline_client_sha256 != BASELINE_CLIENT_SHA:
++        parser.error("this experiment requires the exact frozen protocol-v16 client pin")
+     if args.candidate_client_sha256 == args.baseline_client_sha256:
+         parser.error("candidate and frozen v16 client executables must differ")
+     args.results_root.mkdir(parents=True, exist_ok=True)
+--- buffered_driver.py	2026-11-26 02:32:52.116962000 -0500
++++ ../bench-v17/buffered_driver.py	2026-11-26 22:28:00.415331000 -0500
+@@ -58,7 +58,6 @@
+         if not self.args.candidate_vb_extra:
+             raise RuntimeError("candidate buffered mode requires explicit option tokens")
+         self.arms = [
+-            base.Arm("v16-strict", "vb", vb_binary="vbaurfs-client-baseline"),
+             base.Arm("candidate-off", "vb", vb_extra=list(self.args.candidate_off_extra)),
+             base.Arm("candidate-buffered", "vb", vb_extra=list(self.args.candidate_vb_extra)),
+             base.Arm("ssh-cached", "ssh"),
+@@ -73,14 +72,13 @@
+             for arm in self.arms
+         ]
+         self.output["binary_roles"] = {
+-            "client": "new candidate used by candidate-off and candidate-buffered",
+-            "baseline_client": "frozen protocol-v16 client used by v16-strict",
+-            "server": "frozen protocol-v16 server shared by all vbaurfs arms",
++            "client": "protocol-17 candidate used by candidate-off and candidate-buffered",
++            "baseline_client": "frozen protocol-v16 client, hash-verified but not mounted (cannot speak protocol 17)",
++            "server": "protocol-17 candidate server shared by both vbaurfs arms",
+             "sshfs": "SSHFS 3.7.7 used by both SSHFS arms",
+         }
+         self.output["write_return_contracts"] = {
+-            "v16-strict": "direct-write O_APPEND: write returns after remote acknowledgement",
+-            "candidate-off": "candidate with opt-in buffered append disabled: strict remote acknowledgement",
++            "candidate-off": "protocol-17 candidate with opt-in buffered append disabled: strict remote acknowledgement",
+             "candidate-buffered": "opt-in buffered append: local acceptance until ordered bounded-queue backpressure; fsync and close drain and return delayed errors",
+             "ssh-cached": "default cached SSHFS: write may return at client cache acceptance; final fsync and close are completion boundaries",
+             "ssh-strict": "sshfs_sync,direct_io: synchronous SSHFS acknowledgement control",
+--- verify-timings.py	2026-11-26 02:32:52.024948000 -0500
++++ ../bench-v17/verify-timings.py	2026-11-26 22:26:55.626237000 -0500
+@@ -23,7 +23,7 @@
+     wk=run['append_workload']; mode=wk['mode']
+     check(mode in ('fsync-close','close-only'),'unknown completion boundary')
+     synced=mode=='fsync-close'
+-    arms=('v16-strict','candidate-off','candidate-buffered','ssh-cached','ssh-strict') if synced else ('candidate-off','candidate-buffered','ssh-cached')
++    arms=('candidate-off','candidate-buffered','ssh-cached','ssh-strict') if synced else ('candidate-off','candidate-buffered','ssh-cached')
+     check(run['status']=='COMPLETE' and not run['cleanup_errors'],'incomplete')
+     check(all(cleanup[k]==0 for k in ('driver_rc','analysis_rc','client_rescue_rc','server_rescue_rc','collection_rc','client_runtime_remove_rc','server_runtime_remove_rc')),'launcher or cleanup failure')
+     check({d['name'] for d in run['arms']}==set(arms),'incorrect arm set')

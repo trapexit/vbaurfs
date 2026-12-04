@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+    tags: [v*]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        # g++ builds; fuse3 provides the fusermount3 runtime helper that
+        # `make check`'s loopback and io-timeout legs need. The libfuse
+        # implementation itself is vendored (vendored/libfuse) - no system
+        # -dev package is linked.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ fuse3
+
+      - name: Build environment
+        run: |
+          uname -a
+          g++ --version | head -1
+          git rev-parse HEAD
+
+      - name: Build
+        run: make -j"$(nproc)" PREFIX=/usr all
+
+      - name: Version consistency
+        # CT-025 / PR-103: assert the binaries' --version matches the version
+        # the Makefile pins (fail the build on drift).
+        run: |
+          EXPECTED="$(sed -n 's/^VERSION := //p' Makefile)"
+          ./build/vbaurfs-server --version | grep -qx "vbaurfs-server $EXPECTED"
+          ./build/vbaurfs-client --version | grep -qx "vbaurfs-client $EXPECTED"
+
+      - name: Full check
+        # The modern-kernel arm covers direct-I/O mmap and the other paths
+        # whose behavior legitimately differs on pre-6.6 kernels. It is a
+        # capability gate, not a claim that older kernels cannot run vbaurfs.
+        # The exact checkout prevents an ambient or stale source revision
+        # from being tested as this event's candidate.
+        #
+        # PR-001 (review 2026-11-05): exit-77 FUSE skips cannot produce a
+        # green job with no executed FUSE coverage. CHECK_FUSE_REQUIRED=1
+        # makes any FUSE-unavailable skip a hard failure too.
+        run: |
+          python3 - <<'PY'
+          import os
+          release = os.uname().release
+          version = tuple(map(int, release.split("-", 1)[0].split(".")[:2]))
+          if version < (6, 6):
+              raise SystemExit("Linux 6.6+ required for direct-I/O mmap coverage: " + release)
+          print("Modern FUSE coverage kernel: " + release)
+          PY
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -c /dev/fuse || { echo "CI gate: /dev/fuse missing - FUSE legs cannot run" >&2; exit 1; }
+          command -v fusermount3 >/dev/null 2>&1 || { echo "CI gate: fusermount3 missing - fusermount3 is required" >&2; exit 1; }
+          command -v python3 >/dev/null 2>&1 || { echo "CI gate: python3 missing" >&2; exit 1; }
+          grep -qs "fuse$" /proc/filesystems || { echo "CI gate: kernel fuse filesystem not registered" >&2; exit 1; }
+          grep -qxF 'FUSERMOUNT_DIR=/usr/bin' vendored/libfuse/build/.build-flags
+          make PREFIX=/usr check CHECK_FUSE_REQUIRED=1
+
+      - name: Explicit writeback check
+        # This advertised mode is intentionally outside the aggregate check.
+        # Backend records are exact; the separately advertised writeback
+        # policy supplies mmap and direct-append verification.
+        run: python3 -B tools/test-hardlink-visibility.py --only writeback
+
+      - name: ASan/UBSan build and full check
+        # Verify compiled libfuse instrumentation, not just an ASan-flavored
+        # stamp or sanitizer coverage confined to application objects.
+        run: |
+          set -euo pipefail
+          make -j"$(nproc)" BUILD=asan PREFIX=/usr all
+          grep -qF -- '-fsanitize=address,undefined,leak' vendored/libfuse/build/.build-flags
+          nm -u vendored/libfuse/build/.objs/*.o > "$RUNNER_TEMP/libfuse-sanitizer-symbols.txt"
+          grep -qE '__asan_(init|report|stack_malloc|version_mismatch)' "$RUNNER_TEMP/libfuse-sanitizer-symbols.txt"
+          grep -q '__ubsan_' "$RUNNER_TEMP/libfuse-sanitizer-symbols.txt"
+          grep -qxF 'FUSERMOUNT_DIR=/usr/bin' vendored/libfuse/build/.build-flags
+          export ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
+          export UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1
+          make BUILD=asan PREFIX=/usr check CHECK_FUSE_REQUIRED=1

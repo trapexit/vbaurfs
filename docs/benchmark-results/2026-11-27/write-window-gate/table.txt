@@ -1,0 +1,25 @@
+[sweep]
+qd32  w16          n=7 iops=59523.8 p50_us=465 p95_us=807 p99_us=1647
+qd32  w32          n=7 iops=68493.2 p50_us=399 p95_us=741 p99_us=1712 rate_paired=1.152 favorable=7/7 p95_us_paired=0.92 lower=7/7 p99_us_paired=1.00 lower=2/7
+qd32  w64-b4m      n=7 iops=69444.4 p50_us=367 p95_us=758 p99_us=1696 rate_paired=1.167 favorable=6/7 p95_us_paired=0.91 lower=6/7 p99_us_paired=1.03 lower=1/7
+qd32  w64-b8m      n=7 iops=64102.6 p50_us=453 p95_us=774 p99_us=1679 rate_paired=1.064 favorable=7/7 p95_us_paired=0.95 lower=6/7 p99_us_paired=1.02 lower=2/7
+mw4   w16          n=7 complete_mib_s=934.4 p50_us=700 p95_us=6193 p99_us=11600
+mw4   w32          n=7 complete_mib_s=917.9 p50_us=700 p95_us=6193 p99_us=16056 rate_paired=0.991 favorable=2/7 p95_us_paired=1.01 lower=3/7 p99_us_paired=1.32 lower=1/7
+mw4   w64-b4m      n=7 complete_mib_s=907.1 p50_us=815 p95_us=4047 p99_us=5931 rate_paired=0.997 favorable=3/7 p95_us_paired=0.65 lower=7/7 p99_us_paired=0.49 lower=7/7
+mw4   w64-b8m      n=7 complete_mib_s=945.4 p50_us=709 p95_us=5145 p99_us=8716 rate_paired=1.044 favorable=4/7 p95_us_paired=0.83 lower=6/7 p99_us_paired=0.72 lower=7/7
+seq1  w16          n=7 mib_s=1470.9
+seq1  w32          n=7 mib_s=1435.4 rate_paired=1.018 favorable=4/7
+seq1  w64-b4m      n=7 mib_s=1429.5 rate_paired=0.993 favorable=2/7
+seq1  w64-b8m      n=7 mib_s=1535.6 rate_paired=1.052 favorable=5/7
+server_load_start min=15.01 max=19.78
+[confirm]
+qd32  w16          n=9 iops=60606.1 p50_us=457 p95_us=840 p99_us=1630
+qd32  w16-placebo  n=9 iops=58823.5 p50_us=473 p95_us=856 p99_us=1745 rate_paired=0.971 favorable=1/9 p95_us_paired=1.05 lower=2/9 p99_us_paired=1.07 lower=3/9
+qd32  w64-b8m      n=9 iops=73529.4 p50_us=350 p95_us=774 p99_us=1761 rate_paired=1.187 favorable=8/9 p95_us_paired=0.91 lower=9/9 p99_us_paired=1.08 lower=1/9
+mw4   w16          n=9 complete_mib_s=909.9 p50_us=684 p95_us=6259 p99_us=11338
+mw4   w16-placebo  n=9 complete_mib_s=936.9 p50_us=692 p95_us=6128 p99_us=11731 rate_paired=1.012 favorable=6/9 p95_us_paired=0.99 lower=5/9 p99_us_paired=1.04 lower=3/9
+mw4   w64-b8m      n=9 complete_mib_s=918.1 p50_us=692 p95_us=5145 p99_us=8716 rate_paired=0.995 favorable=4/9 p95_us_paired=0.81 lower=9/9 p99_us_paired=0.77 lower=9/9
+seq1  w16          n=9 mib_s=1481.7
+seq1  w16-placebo  n=9 mib_s=1509.8 rate_paired=0.998 favorable=4/9
+seq1  w64-b8m      n=9 mib_s=1492.1 rate_paired=1.013 favorable=5/9
+server_load_start min=16.44 max=39.04

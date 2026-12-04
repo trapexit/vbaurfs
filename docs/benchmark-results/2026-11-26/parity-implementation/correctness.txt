@@ -1,0 +1,21 @@
+189 passed, 0 failed (189 total)
+189 passed, 0 failed (189 total)
+PASS: positioned-only concurrent writes completed without append-gate retries
+PASS: cached cross-mount appends and unlinked mixed mmap/append bytes are exact
+PASS: fsync leg: async write failure reported at fsync (errno=EFBIG)
+PASS: older-overlap: return-before-response=False, expected False
+PASS: older-overlap: fsync and readback preserved ordered bytes
+PASS: O_SYNC: write waited while the server could not respond
+PASS: O_SYNC: payload survived fsync and readback
+PASS: O_DSYNC: write waited while the server could not respond
+PASS: O_DSYNC: payload survived fsync and readback
+PASS: variable-size sequential reads match the backing file through EOF
+SUMMARY: 21 ok, 2 gaps, 0 unverified
+CHECK_FUSE_REQUIRED=1: no FUSE leg skipped, full FUSE coverage ran
+PASS: mknod strips S_ISUID/S_ISGID
+PASS: chmod strips S_ISUID/S_ISGID
+PASS: setxattr security.* rejected (errno 1)
+PASS: user.* xattr accepted and read back (positive control)
+PASS: getxattr security.* rejected (errno 1)
+PASS: marked writeback is positional and ordinary append preserves EOF placement
+PASS: cached cross-mount appends and unlinked mixed mmap/append bytes are exact

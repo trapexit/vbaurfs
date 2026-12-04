@@ -1,0 +1,6 @@
+capacity rc= 0
+PASS: 16 handles accepted, 17th waited, freed slot reused; every file exact
+partial rc= 0
+PASS: 32768 bytes accepted; real short commit 8192; fsync errno=5; exact prefix and no replay
+alias rc= 1
+KNOWN VISIBILITY FAILURE: same-mount alias read completed while the server was paused: 4096

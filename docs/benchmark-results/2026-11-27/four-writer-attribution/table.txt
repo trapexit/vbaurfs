@@ -1,0 +1,16 @@
+default          vb-default n=5 complete_mib_s=955.9 wall_s=2.142 job_p95_ms=6.19 job_p99_ms=10.55 fallocate_calls=4 fallocate_sum_ms=510.6 fallocate_max_ms=176.4 window_wait_count=281 window_wait_bytes=0
+default          vb-bytes2m n=5 complete_mib_s=918.1 wall_s=2.231 job_p95_ms=3.01 job_p99_ms=3.69 fallocate_calls=4 fallocate_sum_ms=610.8 fallocate_max_ms=173.9 window_wait_count=0 window_wait_bytes=1819 paired_vs_vb_default=0.986 favorable=2/5
+default          vb-bytes4m n=5 complete_mib_s=933.2 wall_s=2.195 job_p95_ms=4.01 job_p99_ms=5.77 fallocate_calls=4 fallocate_sum_ms=607.1 fallocate_max_ms=176.8 window_wait_count=0 window_wait_bytes=1022 paired_vs_vb_default=0.971 favorable=1/5
+default          ssh377x4   n=5 complete_mib_s=519.3 wall_s=3.944 job_p95_ms=2.90 job_p99_ms=5.34 paired_vs_vb_default=0.545 favorable=0/5
+default-parallel vb-default n=5 complete_mib_s=1180.7 wall_s=1.735 job_p95_ms=5.80 job_p99_ms=10.88 fallocate_calls=4 fallocate_sum_ms=712.4 fallocate_max_ms=182.8 window_wait_count=309 window_wait_bytes=0
+default-parallel vb-bytes2m n=5 complete_mib_s=1162.6 wall_s=1.762 job_p95_ms=2.98 job_p99_ms=3.65 fallocate_calls=4 fallocate_sum_ms=715.6 fallocate_max_ms=183.6 window_wait_count=0 window_wait_bytes=1781 paired_vs_vb_default=0.972 favorable=1/5
+default-parallel vb-bytes4m n=5 complete_mib_s=1165.6 wall_s=1.757 job_p95_ms=4.03 job_p99_ms=5.87 fallocate_calls=4 fallocate_sum_ms=710.8 fallocate_max_ms=181.1 window_wait_count=0 window_wait_bytes=1028 paired_vs_vb_default=0.982 favorable=1/5
+default-parallel ssh377x4   n=5 complete_mib_s=518.1 wall_s=3.953 job_p95_ms=2.95 job_p99_ms=5.14 paired_vs_vb_default=0.436 favorable=0/5
+none             vb-default n=5 complete_mib_s=1260.6 wall_s=1.625 job_p95_ms=6.29 job_p99_ms=12.85 fallocate_calls=0 fallocate_sum_ms=0.0 fallocate_max_ms=0.0 window_wait_count=276 window_wait_bytes=0
+none             vb-bytes2m n=5 complete_mib_s=1268.5 wall_s=1.615 job_p95_ms=3.23 job_p99_ms=4.01 fallocate_calls=0 fallocate_sum_ms=0.0 fallocate_max_ms=0.0 window_wait_count=0 window_wait_bytes=1819 paired_vs_vb_default=1.006 favorable=3/5
+none             vb-bytes4m n=5 complete_mib_s=1290.3 wall_s=1.587 job_p95_ms=4.20 job_p99_ms=6.13 fallocate_calls=0 fallocate_sum_ms=0.0 fallocate_max_ms=0.0 window_wait_count=0 window_wait_bytes=1062 paired_vs_vb_default=1.016 favorable=4/5
+none             ssh377x4   n=5 complete_mib_s=513.8 wall_s=3.986 job_p95_ms=3.13 job_p99_ms=5.24 paired_vs_vb_default=0.408 favorable=0/5
+server.syscall.fallocate_ns count=144 mean_ms=162.618 min_ms=45.987 max_ms=213.693
+server.fallocate.lease_acquire_ns count=144 mean_ms=0.002 min_ms=0.001 max_ms=0.010
+server.dispatch.FAllocate.latency_ns count=144 mean_ms=162.625 min_ms=45.989 max_ms=213.699
+server_load_start min=15.90 max=35.29

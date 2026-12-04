@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-buffered-append.Lvn57e/edge_cases.py", line 117, in <module>
+    fn(Path(sys.argv[2]),Path(sys.argv[3]),int(sys.argv[4]))
+  File "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-buffered-append.Lvn57e/edge_cases.py", line 29, in exercise
+    direct = os.open(mnt/'direct', APP | os.O_CREAT | os.O_EXCL | os.O_DIRECT, 0o600)
+OSError: [Errno 22] Invalid argument: '/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-mounts.K4degrSf/vbaurfs-buffered-edges.7ae2o0f7/mnt/direct'
+Traceback (most recent call last):
+  File "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-buffered-append.Lvn57e/edge_cases.py", line 126, in <module>
+    if child.wait(timeout=55) != 0: raise RuntimeError(label+' gate failed')
+RuntimeError: edges gate failed

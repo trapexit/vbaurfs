@@ -1,0 +1,2379 @@
+{
+  "analysis": "bounded 50 microsecond O_APPEND paired confirmation",
+  "promotion": {
+    "criteria": {
+      "candidate_faster_all_9_pairs": true,
+      "candidate_median_delta_greater_than_placebo_max_absolute_delta": true,
+      "candidate_median_relative_gain_at_least_20_pct": false
+    },
+    "criterion_fixed_before_results": true,
+    "decision": "no demonstrated qualifying gain",
+    "observed": {
+      "candidate_median_delta_mib_per_second": 23.007051630995917,
+      "candidate_median_relative_gain_pct": 18.30560107720707,
+      "candidate_pair_wins": 9,
+      "placebo_max_absolute_delta_mib_per_second": 11.08127297961748
+    },
+    "qualifying_gain_demonstrated": false,
+    "required": {
+      "candidate_median_delta_strictly_greater_than_placebo_max_absolute_delta": true,
+      "candidate_median_relative_gain_pct_minimum": 20.0,
+      "candidate_pair_wins": 9
+    }
+  },
+  "raw_schema": {
+    "delta_convention": "B-arm median minus A-arm median; positive means B is faster",
+    "helper_mib_per_second_used": false,
+    "measured_repetitions_per_arm": 4,
+    "pairs_per_series": 9,
+    "rate_formula": "(writers * records_per_writer * 16384 / 1048576) * 1e9 / wall_ns",
+    "samples_per_series_side": 36,
+    "series": [
+      "candidate",
+      "placebo"
+    ]
+  },
+  "schema_version": 1,
+  "scope": {
+    "confidence_intervals_reported": false,
+    "earlier_exploratory_blocks_included": false,
+    "note": "Only these paired shared-mode measurements inform the decision.",
+    "universal_throughput_claim": false
+  },
+  "series": {
+    "candidate": {
+      "a": {
+        "median_mib_per_second": 124.69071199772506,
+        "range_mib_per_second": {
+          "maximum": 151.18296631723354,
+          "minimum": 102.23577858706697
+        },
+        "sample_count": 36
+      },
+      "arms": {
+        "a": [
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 0,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "28c271eab541c838f85b88b60670aba4ae57e0b15a0a1e30765e214e22822662",
+              "end.iml39.nyp-lab.ms.com": "e2ce53c92dd21c96bca9b2cdca65f35f5eeaa5c47eab5ab061124e3516586bae",
+              "execution": "50c62c308a40ec22a88c2248b43edfdbd646c2abbe6c2a2e65a1bf2626c8d7d6",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "487b2b93d20d30d3f2eb8e4722c72fa2bcdd955fca5ecbc1733236d302e5405b",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "9e76ef8011e1fa55bd85eaf1eec9818b5a07627e16b3e374cf51d3ca6da5cd53",
+              "runner_log": "c024692dd16d168ed071fa6c2769fe42e68d639bb2930da8e3cbc6cfb997cfba",
+              "shared-client-a.log": "e9b3b4822b211e1e1e2a20534cb2e1e2a58bcd19061035bb6c617ba184d2a9ce",
+              "shared-client-b.log": "180c44f974e4f4606ef308beced4523f277627c5cc8fcfd41c41baaa24088c2d",
+              "shared-warmup.json": "ecbdfdc21d3af20cd1aba2f09f3e4cb37a9f1e8006ea0a9093d44c8ff47417d0",
+              "shared.results.jsonl": "6726e0515563396944a9da4760d9413d7d9291cf1f817bd2e66c90e4d4c5f38c",
+              "start.iml310.nyp-lab.ms.com": "0b70569ca046ee44e587d9f74a66b4a0ff2f5943ca1464edd749ba5e7c044fa1",
+              "start.iml39.nyp-lab.ms.com": "261fde406af670000a09a56addfd4e6d2b013d197cd6b5c6c9348e5fc8a38dd9"
+            },
+            "retry_counters": {
+              "client_a": 442,
+              "client_b": 147
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 114.40171517343482,
+                "rep": 0,
+                "wall_ns": 279716086
+              },
+              {
+                "rate_mib_per_second": 112.2696134558612,
+                "rep": 1,
+                "wall_ns": 285028148
+              },
+              {
+                "rate_mib_per_second": 119.03185086999338,
+                "rep": 2,
+                "wall_ns": 268835608
+              },
+              {
+                "rate_mib_per_second": 110.15891504429493,
+                "rep": 3,
+                "wall_ns": 290489426
+              }
+            ],
+            "sequence": 0,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 114.84469541072917,
+              "wall_ns": 278637162
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 1,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "edb04040fb71d8515cba900f081b4dc63241c6e717af03fc5cefc0c36463b128",
+              "end.iml39.nyp-lab.ms.com": "3d6678f20ebbdc44ff8f024e0db162b516c9fbb4c16caaa3150eb15783a3d559",
+              "execution": "6f15be2f48c3234fd6caef5f836356041199d69f063e5aef8efc326a361f21e3",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "27ff05f5f79c294ba55872991ca450427ecb385f87c68454dafcf7e7db19b589",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "9ce1b0a94c398d725b4b55189f3f7f966077b6ff03b51c7c09df4c97757c8d28",
+              "runner_log": "39d15e31797fc743cc276b8a455d640cb2c40aeaceb47c7267eeb30bbf0e337a",
+              "shared-client-a.log": "48f04e71bbe381bf3ea61691e7f3b33eb436fd6a46ea0bdefad538d72122335e",
+              "shared-client-b.log": "70a95ad245d277db41b294b1132d3f98f6e9d760fb09c5ccbaf82d60c3d8cb77",
+              "shared-warmup.json": "509061962df6b64be14301a7c14fb90879fb104a914e5967fe8de94ec5770951",
+              "shared.results.jsonl": "e26cb52d627b4fc0d1f3a26639f935205c06378273d68efe84645d1bb5ae733b",
+              "start.iml310.nyp-lab.ms.com": "6918f7d4bfeec45f3c6f47279e0709215eb0bf6c47947e13c2835b66fbda822d",
+              "start.iml39.nyp-lab.ms.com": "9fb0d7a0dad1efe9a6e49795603ea270c46934aba99c0d618dd567fd0e89ec4b"
+            },
+            "retry_counters": {
+              "client_a": 218,
+              "client_b": 86
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 126.35111142563764,
+                "rep": 0,
+                "wall_ns": 253262513
+              },
+              {
+                "rate_mib_per_second": 151.18296631723354,
+                "rep": 1,
+                "wall_ns": 211664057
+              },
+              {
+                "rate_mib_per_second": 147.77675506001,
+                "rep": 2,
+                "wall_ns": 216542852
+              },
+              {
+                "rate_mib_per_second": 145.59042234862483,
+                "rep": 3,
+                "wall_ns": 219794678
+              }
+            ],
+            "sequence": 3,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 121.7229264009743,
+              "wall_ns": 262892135
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 2,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "140cbde2c33b162f07d3ebe3a8c828d7e0ebafa3a6846c80880ef92e0cb39e38",
+              "end.iml39.nyp-lab.ms.com": "2e00bccce61635c64e4cb5b5a64c77044b010840a075c82394a5d47a241d24eb",
+              "execution": "4c69443e4ddf59edeb674bac90c4c85228452819592a2ff9d03d6a985dd92e61",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "dd0ec6fbd2567d1a1c32a02aa21182fcd8d80abf8ec10e12903ed0bd9b00581c",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "b83b2099af35cd23d9d0080cbede560cf58162bd4ae7169a8f01371ad0d1a62c",
+              "runner_log": "4cee9d8ae2b1962f820a07fdbbb81418ac784e05b51dbc0969b5cac718cdb977",
+              "shared-client-a.log": "7245ee803abb34c5a70c2bf4db6f21bbc02a31f50494d55ddecc2742e3ea1a5c",
+              "shared-client-b.log": "cc80525326a3cca5b85ffa6b6aedd624ca1646c23f8e595fd5e789f35436e7ee",
+              "shared-warmup.json": "4fc35d81da383e00fb0035cd8ef45c5cb1f124c21fa45211f7631147dab4eea1",
+              "shared.results.jsonl": "b70bd9b7304d845188dbf65483c6c250e261b72582547970a49660742aab92b1",
+              "start.iml310.nyp-lab.ms.com": "54d7ffbfc5cd9c943fefedd39ae33defd861f98b92954c9d401d31cf1415f4ca",
+              "start.iml39.nyp-lab.ms.com": "433126f24bd6796a4aca55f7dda89919105b9dbda18e6d8d055f9fc19b2ae182"
+            },
+            "retry_counters": {
+              "client_a": 151,
+              "client_b": 221
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 128.84813096806926,
+                "rep": 0,
+                "wall_ns": 248354398
+              },
+              {
+                "rate_mib_per_second": 126.54644251078756,
+                "rep": 1,
+                "wall_ns": 252871589
+              },
+              {
+                "rate_mib_per_second": 136.9423584664029,
+                "rep": 2,
+                "wall_ns": 233674959
+              },
+              {
+                "rate_mib_per_second": 129.0073383203942,
+                "rep": 3,
+                "wall_ns": 248047905
+              }
+            ],
+            "sequence": 4,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 136.30691990618166,
+              "wall_ns": 234764310
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 3,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "2f3a200a27a5b93cedfa42b09bd4ea2f24380de70276623dd32da079619746b6",
+              "end.iml39.nyp-lab.ms.com": "2d7a983007471a0624c8780e700224b83fdb0c3f46e111e4f09524b117d817f3",
+              "execution": "1f09a75adcbc5ddc294281bb6f81156e3a37d2c9de3c8a6e854cab2c86900a99",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "d798251ee25b371a9ce01cc49d055a487e7464e71b01f64b09524eccfe96e53b",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "37cda914c37ab90add3ba13a2a6afec70836415c9fc0c64681b90d790bdf387c",
+              "runner_log": "f49afa7daddb37df4e19b753985abe27cd6d7b0310f4afb600e66c0114d40088",
+              "shared-client-a.log": "19c8b91cb0bb20dd0acf2e8d835d34260eb79e5bb4dc63f59e6ce2b7cc0e2a17",
+              "shared-client-b.log": "1cb5845f7e9172fc89ca129f60c5c35090006a36afd6e97a1b1ac1042cd4bf7d",
+              "shared-warmup.json": "5e4d7a57ee419b24155ce99ec8a73736d8fac1d410ffa594b0c8adce7ebf401a",
+              "shared.results.jsonl": "cb5b21e5a379fbc4a762eaa4bd4d7415266eb2d2cb04b6700b02ef42a5affa97",
+              "start.iml310.nyp-lab.ms.com": "21bda2a8af3f1b43bbb6a14fb653fce794fc5dc328c8e4b9f0afd92a86a3ae3b",
+              "start.iml39.nyp-lab.ms.com": "3bf76626651ab3936396d8315f5926a81f458f5b9603f9ab81a9efa7fbf3dcf8"
+            },
+            "retry_counters": {
+              "client_a": 77,
+              "client_b": 281
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 118.35762272782075,
+                "rep": 0,
+                "wall_ns": 270367039
+              },
+              {
+                "rate_mib_per_second": 116.61888031902494,
+                "rep": 1,
+                "wall_ns": 274398107
+              },
+              {
+                "rate_mib_per_second": 116.5815225660514,
+                "rep": 2,
+                "wall_ns": 274486036
+              },
+              {
+                "rate_mib_per_second": 130.94660609987838,
+                "rep": 3,
+                "wall_ns": 244374413
+              }
+            ],
+            "sequence": 7,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 147.94531580511136,
+              "wall_ns": 216296135
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 4,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "1ff7b4a4da7f5d4aea0a6a7b6b6237eb703219dd96fe8936a0e109cdbd80d521",
+              "end.iml39.nyp-lab.ms.com": "75652cde780dfa079cbf97d8c10fe5bde22215b85abe24cd5f0d36a42829455b",
+              "execution": "1dc98dafd9a0494202c20c300488abf91ca57334aeca54b3b840f4efda7338ff",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "45189f0f34a8b6520c0df43bfca2abf2486a2f2083841c7ff850b51db48a03e3",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "ab4254c3e6ad37b62460addf2f159d053d3b48d7ee798127efcb8400bae1f37d",
+              "runner_log": "ab8b9f09e66d5218bdb6e604a0f1b44e0d37f8f8bb3acbaa829767c04d2c0c02",
+              "shared-client-a.log": "52246b95684131bf127eb1fd48ccc79edbb78bb1411018fa1e11e473c2073bcf",
+              "shared-client-b.log": "642930c320faee03362cf729a7f2647faaac4006cd5074df9b609cc7fb9a8963",
+              "shared-warmup.json": "65e69aeaa242ec6bf278e97234238cb9aab40b192d9ec70641b7cb816e27a4cc",
+              "shared.results.jsonl": "09c971f560abd6b00fbd758901dd0c3148d0c6a391487fd47aed2b78a5d760b2",
+              "start.iml310.nyp-lab.ms.com": "5abde2020c12b796dd26b231bf0cf8085d5c5bb50d307e2ec078a113a8315ab0",
+              "start.iml39.nyp-lab.ms.com": "a2b28f47f7e0eab8601788a1c8a0387de0cc56c317a242aaefabf76f23e445fb"
+            },
+            "retry_counters": {
+              "client_a": 251,
+              "client_b": 226
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 123.0303125698125,
+                "rep": 0,
+                "wall_ns": 260098502
+              },
+              {
+                "rate_mib_per_second": 110.5275055417196,
+                "rep": 1,
+                "wall_ns": 289520693
+              },
+              {
+                "rate_mib_per_second": 128.62726888453307,
+                "rep": 2,
+                "wall_ns": 248780840
+              },
+              {
+                "rate_mib_per_second": 116.8339124041904,
+                "rep": 3,
+                "wall_ns": 273893079
+              }
+            ],
+            "sequence": 8,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 111.56828890480108,
+              "wall_ns": 286819851
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 5,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "fa507edd0270e5d1dbd8cb59db0997f778c9b8c1c1ea09eaeb00dac596e652f6",
+              "end.iml39.nyp-lab.ms.com": "c3f9c1531ac0c0fe3ff60b2020b03b583a80881edbd3bfb67fe0422db7b4c46a",
+              "execution": "de2a1ebbb140860139c451ee1003041e17a389007f48e039b32a647104f0605b",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "baffda8158745d36b36f7d327729e0848cda84cedae0ba2663855ee8d1ea69bc",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "da87578ea9685bf665895b7c3200f845f3079231a303c57cc0fc6cc54a938156",
+              "runner_log": "1cca3f8610046e3cb02c7f720ae64baee1623344c14392004e88f9ab3729ba8a",
+              "shared-client-a.log": "321cab8b4254f39278ed2514770196d84c541b959bb62ba9e1b07e6bcd572908",
+              "shared-client-b.log": "a53d205b8548d6fa11d434816a10bb478fe41eb584f8241ac6ff83fb43919adb",
+              "shared-warmup.json": "ffced98213f24bc7032aa2b0f51f0707fbdb98314bfecacb21fb8a6578ba1546",
+              "shared.results.jsonl": "d2b5f1d3d2011f11204b3945984e7661ff5aaa07d52997cacb3b3948ad21e3e7",
+              "start.iml310.nyp-lab.ms.com": "0bc8b0bc254a61683960a942c049dc5f8dfd34e649e3aa6ad007aa4ceda06461",
+              "start.iml39.nyp-lab.ms.com": "d189e91a027b8f3a01078f94ab8b56ceb2f19b1f249395a41bee6dc2fd048724"
+            },
+            "retry_counters": {
+              "client_a": 101,
+              "client_b": 452
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 106.011404872579,
+                "rep": 0,
+                "wall_ns": 301854315
+              },
+              {
+                "rate_mib_per_second": 111.19854444163286,
+                "rep": 1,
+                "wall_ns": 287773551
+              },
+              {
+                "rate_mib_per_second": 103.35219752093218,
+                "rep": 2,
+                "wall_ns": 309620896
+              },
+              {
+                "rate_mib_per_second": 108.26194723788367,
+                "rep": 3,
+                "wall_ns": 295579387
+              }
+            ],
+            "sequence": 11,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 108.61559023514074,
+              "wall_ns": 294617006
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 6,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "864e6a605f4f74977410f96de4a2818a98354de23a1ed96fa91c66736a9b51ba",
+              "end.iml39.nyp-lab.ms.com": "d31ad06e5b24d86207aaa3e34487caa543ca7ef3fb5b448295125d9e21c02d4d",
+              "execution": "59c70e62c92d037bbecb6cbd53e364b9df280e3d23b01861e3af3952d5bd3aa8",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "119e4c673d8ab962954aaef67b7c37762a84cbaf31791461ec08e00bdb72a1d0",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "6dde7d488333fb2389dd1bc34aea63e27dd23b07a4a1e5a400df649a94ba319b",
+              "runner_log": "175d37d6bdf19461600c19952cc1847a23c217a2729f02966eff46df9f115cb2",
+              "shared-client-a.log": "9088481ce8559a6c6409088dd226be65b0f9059050c5a268c8747630979134a5",
+              "shared-client-b.log": "0d695305b7f7debc7cd2ccd272b16c2da80f1ba1aa9330d37ca8b1e03957ba53",
+              "shared-warmup.json": "cd0126e67f7123ee6b1e3266af97c87653f368f2cbf6a0c6243b19ffb573283c",
+              "shared.results.jsonl": "e2497016d6186e2640b911532845f2d06185e5b8d936e788a3367fc9dc1453a5",
+              "start.iml310.nyp-lab.ms.com": "325a92f663027fd3fe51f4c047730a5a688f878f3d2268b936ddb9b7bc25befe",
+              "start.iml39.nyp-lab.ms.com": "2f478f49bbef1ff1a64aaa2847e07a6452c4584b8820f3844e8e4e5a78dda589"
+            },
+            "retry_counters": {
+              "client_a": 42,
+              "client_b": 463
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 102.23577858706697,
+                "rep": 0,
+                "wall_ns": 313001969
+              },
+              {
+                "rate_mib_per_second": 106.29318289269416,
+                "rep": 1,
+                "wall_ns": 301054114
+              },
+              {
+                "rate_mib_per_second": 118.68554996790168,
+                "rep": 2,
+                "wall_ns": 269620017
+              },
+              {
+                "rate_mib_per_second": 105.46245730801455,
+                "rep": 3,
+                "wall_ns": 303425511
+              }
+            ],
+            "sequence": 12,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 109.29027964807409,
+              "wall_ns": 292798226
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 7,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "89a250fa887483ea355e212316ad654544c6e5d734fe719603ef6927442c5fcd",
+              "end.iml39.nyp-lab.ms.com": "fa81b93df5154349e97e712fd9d1c1210dd10b9b81d4b90307f7607616c3f684",
+              "execution": "e59b53ba496f1903b17d43a6d87910e9d8de2926ad0341c4edc59999e8641c96",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "c8cf830800e3fe638ae17709922cf24fd501d2a9e69ee7669d342201e5b31142",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "80e5a8e8f705cc9b359b801a9d02d830db42069510e1e575392018e082647999",
+              "runner_log": "a595aa190fd92d4695fd7c29fdb48120098d99232b536c0eeb7cb5e6a88530c3",
+              "shared-client-a.log": "fd945fa8dec59b7aed858a03384d72e2411138d008dcc374adb73932a5136c45",
+              "shared-client-b.log": "05ad0e66e65ea63455df3c47b5e313fe4475c031a64df4a1faa879ec346fee70",
+              "shared-warmup.json": "2cde4d831aab5997741fc9928b67bdc857a307919114fab6a724fb46cfbdfa02",
+              "shared.results.jsonl": "e9282f7c9a253786b3c5ff8320ce2c19398cdee7674fa261cfc8805cde14334b",
+              "start.iml310.nyp-lab.ms.com": "c0a7b8d3b8915695d9a98da7b83b1d10dee27d88996e2b729ba2403ecea2e1ff",
+              "start.iml39.nyp-lab.ms.com": "3b369deca6d4a73d96f3ee452093ded5b7e4e65cacedaf6bffda8f25d9d0ea8b"
+            },
+            "retry_counters": {
+              "client_a": 176,
+              "client_b": 123
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 138.17536068195068,
+                "rep": 0,
+                "wall_ns": 231589770
+              },
+              {
+                "rate_mib_per_second": 141.52963594088493,
+                "rep": 1,
+                "wall_ns": 226101055
+              },
+              {
+                "rate_mib_per_second": 135.36088656913793,
+                "rep": 2,
+                "wall_ns": 236405071
+              },
+              {
+                "rate_mib_per_second": 144.94104240012402,
+                "rep": 3,
+                "wall_ns": 220779425
+              }
+            ],
+            "sequence": 15,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 124.52149211769226,
+              "wall_ns": 256983750
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 8,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "73d62078a2f3064cb1614fb1643fffeaee6e3807f321c4706e621252ac84762b",
+              "end.iml39.nyp-lab.ms.com": "3dc9cce30bb7725bdfc72a3f57cb85c56cc2d9f3661e52efea07c1cafb56e90c",
+              "execution": "f67e28569afe3a7c6ebb8010c4984d60bc054eed9b8a020673f07f3b00ee4559",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "0bb73bd2fa056803153e0214751c7c0b5e1e044dde942ffc51dbb7f320dbbff2",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "af99a7589b90cf50bc31238a8ca2e3e67beb20e54b8c2b26b309cb66d46c54b1",
+              "runner_log": "57d39b9a1cf13d9eccb1ac6897f5c91ebac6b8d001b23fe1ad7d44744a738b6d",
+              "shared-client-a.log": "8db6ba9017cba230182c3ac03f1cf9fe8e98649ec713a892624d09b1c75c23a9",
+              "shared-client-b.log": "c17dd55b284779ce19f4bae93e6f00d01cb95d71c5da3f2c88e27359641070a3",
+              "shared-warmup.json": "7556cc6f5ce52039b29dff7b0dcc4de3329b3fd7630b28a6a9ba0ae21d20005a",
+              "shared.results.jsonl": "538212beb536ee86325560c580bcdd9e9561510dad8a05b6c9fe3e2219d1fdfc",
+              "start.iml310.nyp-lab.ms.com": "9026b0df8214103443e8479029ae67ad3bd3bd73d6b37b4a7d14941649a99438",
+              "start.iml39.nyp-lab.ms.com": "5d72259a9e802ba28c93c2b697d1a0147f60ae2d5ca991dfff840bfd459c8973"
+            },
+            "retry_counters": {
+              "client_a": 208,
+              "client_b": 92
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 141.56127326650213,
+                "rep": 0,
+                "wall_ns": 226050524
+              },
+              {
+                "rate_mib_per_second": 136.74694212150206,
+                "rep": 1,
+                "wall_ns": 234008889
+              },
+              {
+                "rate_mib_per_second": 143.07397018150678,
+                "rep": 2,
+                "wall_ns": 223660530
+              },
+              {
+                "rate_mib_per_second": 134.2332914872233,
+                "rep": 3,
+                "wall_ns": 238390936
+              }
+            ],
+            "sequence": 16,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 118.95942134657894,
+              "wall_ns": 268999291
+            }
+          }
+        ],
+        "b": [
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "b91dde79ed72b0f19780561e2bdc307732fe6350c9b01284c52d4facc16ee4ca",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 0,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "end.iml310.nyp-lab.ms.com": "7e0db96b2437e189f22182c9803a0b37c82153a531f6b459979c8a4b52dc313a",
+              "end.iml39.nyp-lab.ms.com": "f4e9703c75bd465aa64256a43479a1ff261b7fba910c14d4ab8c09003815a306",
+              "execution": "1928598dd44614d53478fe388227ff72d6b617c992ad1e2a29d554bb2cd156ca",
+              "frozen-binary.sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "lab-identities.txt": "e8759afb2d6b277bc8f919f3bf990d61784a396bc9d22502f6746f814071c558",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "06e0bfea12ecd47a2f0910a51956cba24fd3664e64bd40659bcab8bc83c79ac7",
+              "runner_log": "787eee8e7adf42a3f09d89fa38acfd253c6c93449049fd36d210e221b5ddf129",
+              "shared-client-a.log": "156650f0f59721556b832f1a8409d27d1d091d12010234be985042beae61317c",
+              "shared-client-b.log": "05d4da4855753f4a0a62f1ddf6326f7998d7d5c8e755a0eeb863ca15a5de3777",
+              "shared-warmup.json": "5e44e7393959e15e260ccfd949396880bc884b7b44145a486969c084adb506cf",
+              "shared.results.jsonl": "d345748cec9a45c90ab1416dcc014b53ba996331a51f944de86204ffcb92d1d0",
+              "start.iml310.nyp-lab.ms.com": "5ec4de3c652e9cc6a25ca75c6e08039ff9c03d061579e4d7ca0ec16b0cd55eb4",
+              "start.iml39.nyp-lab.ms.com": "5a63c94ea68ada89995488750d045b3cb314cc7d898d2cc1ad1fa9302c0b57b4"
+            },
+            "retry_counters": {
+              "client_a": 699,
+              "client_b": 213
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 140.32638162285707,
+                "rep": 0,
+                "wall_ns": 228039800
+              },
+              {
+                "rate_mib_per_second": 129.5255210185333,
+                "rep": 1,
+                "wall_ns": 247055559
+              },
+              {
+                "rate_mib_per_second": 146.7572414448577,
+                "rep": 2,
+                "wall_ns": 218047162
+              },
+              {
+                "rate_mib_per_second": 144.00345795503588,
+                "rep": 3,
+                "wall_ns": 222216886
+              }
+            ],
+            "sequence": 1,
+            "side": "b",
+            "variant": "candidate",
+            "warmup": {
+              "rate_mib_per_second": 136.29678666184654,
+              "wall_ns": 234781764
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "b91dde79ed72b0f19780561e2bdc307732fe6350c9b01284c52d4facc16ee4ca",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 1,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "end.iml310.nyp-lab.ms.com": "cd699982ad4bb3f51761da7b08402d2bd5df1a01894a81b7fae14d59434ea125",
+              "end.iml39.nyp-lab.ms.com": "b8487d5830978010d8965ad237a0fdeb640e7d03fb5e12cb977eaf243fb3af3d",
+              "execution": "0025e0bedad05a27c6b56851be9e2b51139db2a6fe16ab0bc7ce7d69a9590bf4",
+              "frozen-binary.sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "lab-identities.txt": "2778703770f87bf13effac9fd2529165859b9722cba830d94ad1df5a5cd2c46e",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "f505ab1bd0c0056a913f6a899d8efb045e8feb7199d52c6d076f6daa587b0799",
+              "runner_log": "72c07de68ca9e260bd6062f5bab86b941ede4997bdefad7988eb16bb351527f6",
+              "shared-client-a.log": "844ba2fb622fbde1ba8bc467c1e097b5bc05290182c499acdbe443c8b42be9ff",
+              "shared-client-b.log": "2e81bc32f796fdbbf094b50a31e7caee0a7f08035a92d3c52860c430ad4e191f",
+              "shared-warmup.json": "5bfb240d59e8810fb69073d84d34f9e36a2d82e90269f4da3e515e5a81ecc556",
+              "shared.results.jsonl": "3a442d8f8a5fdf5c1177683ad6638c95cc572e19a168a52cb1b9fdead6f73b28",
+              "start.iml310.nyp-lab.ms.com": "2e0b921690d4562b291c1ecc7cbd779401d21c342e0bab91f52fe0a429cefcde",
+              "start.iml39.nyp-lab.ms.com": "27349ffa4c1c3e51b43e371e50212c7581e6df2ef58e54ebbecd109b47510069"
+            },
+            "retry_counters": {
+              "client_a": 336,
+              "client_b": 356
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 146.98063401998047,
+                "rep": 0,
+                "wall_ns": 217715757
+              },
+              {
+                "rate_mib_per_second": 147.43081057086468,
+                "rep": 1,
+                "wall_ns": 217050967
+              },
+              {
+                "rate_mib_per_second": 137.2690150155015,
+                "rep": 2,
+                "wall_ns": 233118887
+              },
+              {
+                "rate_mib_per_second": 156.26195846521009,
+                "rep": 3,
+                "wall_ns": 204784327
+              }
+            ],
+            "sequence": 2,
+            "side": "b",
+            "variant": "candidate",
+            "warmup": {
+              "rate_mib_per_second": 137.14915777516532,
+              "wall_ns": 233322614
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "b91dde79ed72b0f19780561e2bdc307732fe6350c9b01284c52d4facc16ee4ca",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 2,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "end.iml310.nyp-lab.ms.com": "6e939263629b260b96e8aabb1b678453e437c43fbfbd2f29978f5e0e98ccfdac",
+              "end.iml39.nyp-lab.ms.com": "3f8971d5d7c30546844a4ac0e2c2562e15735c556ebacfb5556f12f21c2688a8",
+              "execution": "31c7fa16a195261573df5fe0acd52403c90fe533f4b8493ae9614248746f2437",
+              "frozen-binary.sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "lab-identities.txt": "506421bb0449855ce8996e06e47283496a672efcd4292ba417d1b89f6a1c2b93",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "d45c48a2c3d59654a558f80f51bf890906fa74d515f77b6fd99511281b333065",
+              "runner_log": "770b200d0293a6b651023c15debbdc716ee9537c3950140e8a3524e7ec3ba35f",
+              "shared-client-a.log": "877b24375eaa747028a5346e4d464cca633113ca2c5c143a3884e537326e3767",
+              "shared-client-b.log": "2356169c0a1e86e0117aa781cde436631092ea9c19e886ef6157635fac2d1a89",
+              "shared-warmup.json": "982700dae6d830e817c64b476b90910427ff11d03c15a1c32db28cc99ba7cbc7",
+              "shared.results.jsonl": "c92acab12278cc576ab71b858d3b6d67881a7e619a40b5a80ffa21547ca48537",
+              "start.iml310.nyp-lab.ms.com": "c9c5e939508c31d7debac3d7c6e5752b5c03abb6d7be69793586a6ea29d8113a",
+              "start.iml39.nyp-lab.ms.com": "c1cdf3fd6bde8141cd7e794d34e85d11d9715ada60cd6fa356eb82acd052d194"
+            },
+            "retry_counters": {
+              "client_a": 368,
+              "client_b": 376
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 152.898201901378,
+                "rep": 0,
+                "wall_ns": 209289577
+              },
+              {
+                "rate_mib_per_second": 150.13474710845756,
+                "rep": 1,
+                "wall_ns": 213141865
+              },
+              {
+                "rate_mib_per_second": 141.64943283677755,
+                "rep": 2,
+                "wall_ns": 225909835
+              },
+              {
+                "rate_mib_per_second": 129.80320062160806,
+                "rep": 3,
+                "wall_ns": 246527049
+              }
+            ],
+            "sequence": 5,
+            "side": "b",
+            "variant": "candidate",
+            "warmup": {
+              "rate_mib_per_second": 155.50505939112404,
+              "wall_ns": 205781086
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "b91dde79ed72b0f19780561e2bdc307732fe6350c9b01284c52d4facc16ee4ca",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 3,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "end.iml310.nyp-lab.ms.com": "1beec0501a30d2841c33cfbc189512eca8080f07931a38dd4c99452157f0e140",
+              "end.iml39.nyp-lab.ms.com": "9412758b8fc024751a94cd3aeb95ea116d5f522c96e53afec7d6cfa2ffa31a9c",
+              "execution": "6cdd8ba449bb0efafbd0af5636bb5d2619d065d5aa07b4c6c2ef664320f7ba5a",
+              "frozen-binary.sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "lab-identities.txt": "3f7430aaddfe1ed2d938538142ea12385ba9e75798a10e7c16d08edc971fc0a4",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "7f1e8783b0f8ba8dcc5e0e7f217922e56a374fbeed091ab9276b694a3f14bb74",
+              "runner_log": "452f8d73884b30e482fe4ec15618dc551386fb2879d47132b585a84d9f8ceee6",
+              "shared-client-a.log": "67ae106ca5c0b5cd8c1bc28a00c2ef11d89e73a9843982bcaf7f6b4d25568293",
+              "shared-client-b.log": "bc646963bf7391d084f0616f96b7bf9a1c632d33eb530649dba45d7154098a2f",
+              "shared-warmup.json": "b3b0f9dc36929d6ad5bf7ff602b2ebbb7ace2998cb25dd499b4c85f1c394b97c",
+              "shared.results.jsonl": "b8f674682980782ee49075c8a74b68b40d6b10c01b29d85a6035908604a6ee42",
+              "start.iml310.nyp-lab.ms.com": "f98e86ddbf4cd6861db68a1fc7671f051693d6dbe5d0786cfc19d00fd1e9e9ea",
+              "start.iml39.nyp-lab.ms.com": "a3bc26b17066f97d19c58c042f81af49ef60210930dc64cc50598b755bb1d330"
+            },
+            "retry_counters": {
+              "client_a": 126,
+              "client_b": 628
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 156.00941033162178,
+                "rep": 0,
+                "wall_ns": 205115832
+              },
+              {
+                "rate_mib_per_second": 156.43831797227193,
+                "rep": 1,
+                "wall_ns": 204553465
+              },
+              {
+                "rate_mib_per_second": 144.2738645450738,
+                "rep": 2,
+                "wall_ns": 221800394
+              },
+              {
+                "rate_mib_per_second": 136.47954336060224,
+                "rep": 3,
+                "wall_ns": 234467373
+              }
+            ],
+            "sequence": 6,
+            "side": "b",
+            "variant": "candidate",
+            "warmup": {
+              "rate_mib_per_second": 144.52639693343892,
+              "wall_ns": 221412840
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "b91dde79ed72b0f19780561e2bdc307732fe6350c9b01284c52d4facc16ee4ca",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 4,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "end.iml310.nyp-lab.ms.com": "b06083553ea3da6ce50ac89870450d09f63899a3e5b1445dc754ccdc269bc7c7",
+              "end.iml39.nyp-lab.ms.com": "85e1c92c7ff6742d5e5f88456772616da04ad3ef2b23c490ce8fcd71246da6b4",
+              "execution": "1c4dcb7f357f3c5612a098f40605e38e9959242b6a5237ff5ce27f2840753591",
+              "frozen-binary.sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "lab-identities.txt": "54a6f192aacffa257d09d95185433c51987b1929f038bce332204484dd0fd527",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "43cc065caaff12e272eec7d0bdc3038f46f020e3d72b65a595d613d2f5eda41b",
+              "runner_log": "5fc4fd5abe960f628ee6818ae42365bd2c397ba4c6b37173dce84acbdbb315e7",
+              "shared-client-a.log": "227d7fb7145a85493fe255c25ebfbb04d5ab6539a2d4bb06e80884ef8c651042",
+              "shared-client-b.log": "28c06edf36c9d6a77fc6c9256273f48b88e7bccbe86fcc4999cd21876825cade",
+              "shared-warmup.json": "c06c986fe4bebde313f0cf77b4ae46f95f4dedd18a254f09524cd35eeaf58a9f",
+              "shared.results.jsonl": "7e793c1664cb1f92596b03f54ae8dc74324c0bf35a855573048419ffa4f958ea",
+              "start.iml310.nyp-lab.ms.com": "f1b1df232f937ac874d71bb3cde73a1014336d6d65b0a3b643cdb2b53b64416f",
+              "start.iml39.nyp-lab.ms.com": "7552de01d2e13d84849746b9f53344b0f2a2ed0abe2af310dc8b4267457a87e4"
+            },
+            "retry_counters": {
+              "client_a": 180,
+              "client_b": 707
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 126.77866254097204,
+                "rep": 0,
+                "wall_ns": 252408405
+              },
+              {
+                "rate_mib_per_second": 140.0329330327112,
+                "rep": 1,
+                "wall_ns": 228517673
+              },
+              {
+                "rate_mib_per_second": 145.84539520328352,
+                "rep": 2,
+                "wall_ns": 219410424
+              },
+              {
+                "rate_mib_per_second": 151.80747722605574,
+                "rep": 3,
+                "wall_ns": 210793306
+              }
+            ],
+            "sequence": 9,
+            "side": "b",
+            "variant": "candidate",
+            "warmup": {
+              "rate_mib_per_second": 141.6905275729014,
+              "wall_ns": 225844314
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "b91dde79ed72b0f19780561e2bdc307732fe6350c9b01284c52d4facc16ee4ca",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 5,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "end.iml310.nyp-lab.ms.com": "3b0df012d07cab665dfca7cb3c3709b6e0ba0296c4598b2f03c11fe4e8a12c7b",
+              "end.iml39.nyp-lab.ms.com": "1ef7caf72af5406bcfa16020248912f8d921ad0336eab733d71a276dafad527d",
+              "execution": "8a16bcee6e7def55a17cf8b18658f69fb985656d1f81bb0e73718ecb97cacc93",
+              "frozen-binary.sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "lab-identities.txt": "96fc638657ddda8b36b712d7bf4a986e80bf4145bb10241b2fba2791580ddc6b",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "7c1efc00c8fa71d5ef0ca0efe46f2155b339a863c6af45d7b24c1f19f20ef405",
+              "runner_log": "ce784085476a8ac5db39e1e282a350e1116db6648e1907610a3edc3501539f02",
+              "shared-client-a.log": "9d6a424f955698dd45ecbd3299b1103f4c183018077579303f3fe34f70292c2b",
+              "shared-client-b.log": "464d8741027818ceb075872bfe5554410bbd5ebfcdfb11250f48dc4f9d817c1f",
+              "shared-warmup.json": "2699a22e381a50d7704606a3b19a110033de77487aee2b09a21c854d8b8bdd58",
+              "shared.results.jsonl": "01ecec22b75813fffbf75fbb07f6d4a24934044277dc922f8ba270664a37089e",
+              "start.iml310.nyp-lab.ms.com": "27c33c7ef7c67605e46438d8b0d41d707bd5cb0091cda2577e61f8810ada41f3",
+              "start.iml39.nyp-lab.ms.com": "ec228d5fdad291a65209117291311e36ea262adcdd365a08e919ba15dac02431"
+            },
+            "retry_counters": {
+              "client_a": 426,
+              "client_b": 140
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 153.35932205134617,
+                "rep": 0,
+                "wall_ns": 208660286
+              },
+              {
+                "rate_mib_per_second": 158.62185839743424,
+                "rep": 1,
+                "wall_ns": 201737644
+              },
+              {
+                "rate_mib_per_second": 153.22960139430893,
+                "rep": 2,
+                "wall_ns": 208836933
+              },
+              {
+                "rate_mib_per_second": 143.00915584390134,
+                "rep": 3,
+                "wall_ns": 223761897
+              }
+            ],
+            "sequence": 10,
+            "side": "b",
+            "variant": "candidate",
+            "warmup": {
+              "rate_mib_per_second": 155.92417785347118,
+              "wall_ns": 205227954
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "b91dde79ed72b0f19780561e2bdc307732fe6350c9b01284c52d4facc16ee4ca",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 6,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "end.iml310.nyp-lab.ms.com": "ae9d636b877c8f5c0c6c3e243f449d6fc953df685696d4dee00dac57215a8834",
+              "end.iml39.nyp-lab.ms.com": "d178ff0ae437b425ca8636cde7de7ce25d575f222cddb13a22d1bc480284f5db",
+              "execution": "ab1e965a2574e9d6f77a6f50e50900ee052a18dfefe7ec9b06bf1440a98de083",
+              "frozen-binary.sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "lab-identities.txt": "eabdc0ed7d3ff23d55d57bb34ab387e18ad109b9e776291181da7bb863a144b3",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "ffbd7c4c2c298bf3c5cff97f684671467cda4ebeadcd4d43e35b1553aba3718f",
+              "runner_log": "87fc9ea422fc0395039fbb0e1c65b63bc470d5b7414795c6622a8d87b6ae5d79",
+              "shared-client-a.log": "5e0f1d463184a18af3f38da26382d334734d68e7a62c44827e80dce42fbb6f62",
+              "shared-client-b.log": "8cbc98f4bf6423677b86455df480dd8d3640c8c6d7d262000b0098a20d69d589",
+              "shared-warmup.json": "5cfd8a02367440271988e17a030b0bc8d16163d080897c3d8940fb662e6be060",
+              "shared.results.jsonl": "cd98f8d11e080c4c413065c9f2f8cefeed4674c5f97a36d6a570083e2bbf205d",
+              "start.iml310.nyp-lab.ms.com": "59a059964875e7483886eeded58dd0c4a1b474be373fe9837ff3aa427c4bec1a",
+              "start.iml39.nyp-lab.ms.com": "5197767d57fc0ccf5d600a895c41a2585d2d4592de0a6283d36def55e1394a94"
+            },
+            "retry_counters": {
+              "client_a": 246,
+              "client_b": 337
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 145.092292209565,
+                "rep": 0,
+                "wall_ns": 220549276
+              },
+              {
+                "rate_mib_per_second": 152.58007009900334,
+                "rep": 1,
+                "wall_ns": 209725949
+              },
+              {
+                "rate_mib_per_second": 150.49991415390835,
+                "rep": 2,
+                "wall_ns": 212624706
+              },
+              {
+                "rate_mib_per_second": 155.7514705713145,
+                "rep": 3,
+                "wall_ns": 205455524
+              }
+            ],
+            "sequence": 13,
+            "side": "b",
+            "variant": "candidate",
+            "warmup": {
+              "rate_mib_per_second": 154.31329952402882,
+              "wall_ns": 207370331
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "b91dde79ed72b0f19780561e2bdc307732fe6350c9b01284c52d4facc16ee4ca",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 7,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "end.iml310.nyp-lab.ms.com": "d604acf3113c2af5b39a012f9d4f0c01a1553eeb74002d5534141bfc857f19c9",
+              "end.iml39.nyp-lab.ms.com": "83f19939c64b4da25043bfcd14300fbf89229db772ede49ef4dbacc38e190094",
+              "execution": "ad08f73b8fc84dd5abaabb28b00a9969ea0507ffccdd62304c6e9f7f7e85aac3",
+              "frozen-binary.sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "lab-identities.txt": "f4aae98eda06968da5b130e0f54bfcccf289eef90eb7850826c7d8d56ecfdccf",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "22b9dcccbd07809340e79e77e9a57ab17af422a1c3c98cb245dc4830c5def955",
+              "runner_log": "692f2896410b22dc4c7ee2bd3002b0b96b511931f52b00f2606bb49399b95160",
+              "shared-client-a.log": "b57d1a894d98d81507634ad2f79d7ca7a6c1e5b72c380f5102c24230b4e564f4",
+              "shared-client-b.log": "b650fbae766344c8a9ba8314205b5824568c2701b33b37b395209d08cbdae41b",
+              "shared-warmup.json": "7749cae4c2bc494a936215a4945957e87dfd9f8229c16ec72245e944b6652e41",
+              "shared.results.jsonl": "068ef9b8635b9489e816eb7a1fab5b4e9d92c0f6e581b07780bcb6f6adb588f2",
+              "start.iml310.nyp-lab.ms.com": "f614667b9e8cfe5368a968144507e98e1cdd292390d45ec8ff883c71532ca4d8",
+              "start.iml39.nyp-lab.ms.com": "556ed012552f350475b8f50441d451f790616d075787e4f2b9363f269a24a1d2"
+            },
+            "retry_counters": {
+              "client_a": 394,
+              "client_b": 387
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 158.14816329120086,
+                "rep": 0,
+                "wall_ns": 202341901
+              },
+              {
+                "rate_mib_per_second": 142.42585511381836,
+                "rep": 1,
+                "wall_ns": 224678307
+              },
+              {
+                "rate_mib_per_second": 147.98340356880013,
+                "rep": 2,
+                "wall_ns": 216240465
+              },
+              {
+                "rate_mib_per_second": 151.32541008618662,
+                "rep": 3,
+                "wall_ns": 211464816
+              }
+            ],
+            "sequence": 14,
+            "side": "b",
+            "variant": "candidate",
+            "warmup": {
+              "rate_mib_per_second": 136.5750875789883,
+              "wall_ns": 234303346
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "b91dde79ed72b0f19780561e2bdc307732fe6350c9b01284c52d4facc16ee4ca",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 8,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "end.iml310.nyp-lab.ms.com": "0bac2f561859263674006df564d648483ab147fdf367595856a1a2856e7f9cdb",
+              "end.iml39.nyp-lab.ms.com": "091cb2fe31387cbc05b3dc849d16a1264c2cf6514f940fcba1fb0a40782471f3",
+              "execution": "125b097b5a5e89ec7a6c009d4deecca487d7bf73bef76632dd2f33c790978459",
+              "frozen-binary.sha256": "2c4def64513ce92bd166101699d25110fa83bf388be4e3b9233ba05fb2d926ff",
+              "lab-identities.txt": "defba86a5a1103a7fd465db1db861a1104596ce13d9d38d609795279520a93e8",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "d44919020b44e4abe9dadf13bdc8493430b8bd225b8b4e946b54634b1bb7a001",
+              "runner_log": "7df2d126e134e6705f0fafac4098fd8c97a905beb5b0fc839d1bdd8ebe8c4f06",
+              "shared-client-a.log": "841a45caa087eda2430804a613e14d56b66377465bc9cda1ef00e2353d707a9f",
+              "shared-client-b.log": "23d3d6b0c19edb653c22bd18ccad2757284e0453b5e89af211849b2e9d526c44",
+              "shared-warmup.json": "fe74b96e7cdfcc91be2593d87fab62964cd2192a1f324a14fb2e18a9fed7ad06",
+              "shared.results.jsonl": "2a288ae9296c9a836dada76e65b0ee64a393f9e82ec063cd4c5c001b8560870d",
+              "start.iml310.nyp-lab.ms.com": "2f920d75a0c8ae58e33f331aac78bd16d97a1abb8bae8455bbdae6c980d410cb",
+              "start.iml39.nyp-lab.ms.com": "1dc3932b967945f7817f7e1b561225b5c24d2b7d123109f28cc0cb6c1850426d"
+            },
+            "retry_counters": {
+              "client_a": 439,
+              "client_b": 89
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 140.3079804894913,
+                "rep": 0,
+                "wall_ns": 228069707
+              },
+              {
+                "rate_mib_per_second": 155.10549638477443,
+                "rep": 1,
+                "wall_ns": 206311193
+              },
+              {
+                "rate_mib_per_second": 147.6013820618509,
+                "rep": 2,
+                "wall_ns": 216800138
+              },
+              {
+                "rate_mib_per_second": 158.08801556194712,
+                "rep": 3,
+                "wall_ns": 202418886
+              }
+            ],
+            "sequence": 17,
+            "side": "b",
+            "variant": "candidate",
+            "warmup": {
+              "rate_mib_per_second": 169.47339859210186,
+              "wall_ns": 188820194
+            }
+          }
+        ]
+      },
+      "b": {
+        "median_mib_per_second": 147.5160963163578,
+        "range_mib_per_second": {
+          "maximum": 158.62185839743424,
+          "minimum": 126.77866254097204
+        },
+        "sample_count": 36
+      },
+      "b_faster_pair_count": 9,
+      "max_absolute_pair_delta_mib_per_second": 46.157785667596215,
+      "median_absolute_pair_delta_mib_per_second": 23.007051630995917,
+      "median_relative_gain_pct": 18.30560107720707,
+      "paired_median_delta_mib_per_second": 23.007051630995917,
+      "pairs": [
+        {
+          "a_median_mib_per_second": 113.33566431464801,
+          "b_median_mib_per_second": 142.16491978894646,
+          "b_relative_gain_pct": 25.437055183495684,
+          "delta_b_minus_a_mib_per_second": 28.82925547429845,
+          "delta_sign": "B_FASTER",
+          "pair": 0
+        },
+        {
+          "a_median_mib_per_second": 146.6835887043174,
+          "b_median_mib_per_second": 147.20572229542256,
+          "b_relative_gain_pct": 0.35595910607126857,
+          "delta_b_minus_a_mib_per_second": 0.5221335911051597,
+          "delta_sign": "B_FASTER",
+          "pair": 1
+        },
+        {
+          "a_median_mib_per_second": 128.92773464423175,
+          "b_median_mib_per_second": 145.89208997261755,
+          "b_relative_gain_pct": 13.158034130668561,
+          "delta_b_minus_a_mib_per_second": 16.964355328385807,
+          "delta_sign": "B_FASTER",
+          "pair": 2
+        },
+        {
+          "a_median_mib_per_second": 117.48825152342285,
+          "b_median_mib_per_second": 150.1416374383478,
+          "b_relative_gain_pct": 27.79289460139345,
+          "delta_b_minus_a_mib_per_second": 32.653385914924954,
+          "delta_sign": "B_FASTER",
+          "pair": 3
+        },
+        {
+          "a_median_mib_per_second": 119.93211248700145,
+          "b_median_mib_per_second": 142.93916411799736,
+          "b_relative_gain_pct": 19.183395634333955,
+          "delta_b_minus_a_mib_per_second": 23.007051630995917,
+          "delta_sign": "B_FASTER",
+          "pair": 4
+        },
+        {
+          "a_median_mib_per_second": 107.13667605523133,
+          "b_median_mib_per_second": 153.29446172282755,
+          "b_relative_gain_pct": 43.08308542613442,
+          "delta_b_minus_a_mib_per_second": 46.157785667596215,
+          "delta_sign": "B_FASTER",
+          "pair": 5
+        },
+        {
+          "a_median_mib_per_second": 105.87782010035436,
+          "b_median_mib_per_second": 151.53999212645584,
+          "b_relative_gain_pct": 43.12723097511966,
+          "delta_b_minus_a_mib_per_second": 45.66217202610149,
+          "delta_sign": "B_FASTER",
+          "pair": 6
+        },
+        {
+          "a_median_mib_per_second": 139.8524983114178,
+          "b_median_mib_per_second": 149.65440682749337,
+          "b_relative_gain_pct": 7.0087475264468235,
+          "delta_b_minus_a_mib_per_second": 9.80190851607557,
+          "delta_sign": "B_FASTER",
+          "pair": 7
+        },
+        {
+          "a_median_mib_per_second": 139.1541076940021,
+          "b_median_mib_per_second": 151.35343922331265,
+          "b_relative_gain_pct": 8.76677787775888,
+          "delta_b_minus_a_mib_per_second": 12.199331529310541,
+          "delta_sign": "B_FASTER",
+          "pair": 8
+        }
+      ]
+    },
+    "placebo": {
+      "a": {
+        "median_mib_per_second": 119.4978931734701,
+        "range_mib_per_second": {
+          "maximum": 143.42815595818308,
+          "minimum": 102.82138705029344
+        },
+        "sample_count": 36
+      },
+      "arms": {
+        "a": [
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 0,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "f9aebdc873fa303d4465762877aff4d91f19898bc7805996accf18355db1be1b",
+              "end.iml39.nyp-lab.ms.com": "a4b13d558d68e863020d067a892162e479a7fe2cc277fef215706e227907eb88",
+              "execution": "c2a5cd77d5081167326fe878d78a81b705250f3f39f6779a6aa8ed194f5175ec",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "8c59d76cbcd1f2fadb2dd50dd8e4099039c2cbd168557fa03d2957ecb21091aa",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "f956520d30f483c82c73896d8a8489e590d3aaffca177263e0d90f0847d4ae3a",
+              "runner_log": "c75e17fab63bba2dad1c72b0d83793ad0603e4ddae0fe5a2d50b1a44872cb441",
+              "shared-client-a.log": "911f6a977243458cf6a39c037e1f1268e59ae61920a711a338232d17e927255e",
+              "shared-client-b.log": "90eae73f123d3d5d028c9796eeb33be4b749ced0cc601e383da8c7f26f01af63",
+              "shared-warmup.json": "f67d29f43a02fe4b3a4cf576f9b7574c0a8fc434857a563550c4321753b7f302",
+              "shared.results.jsonl": "b992fa51edcf7a774f5eb4c0c31a96b6d970419337cf272d5b23e47bcc39edd3",
+              "start.iml310.nyp-lab.ms.com": "7a5cac5cdd26f68dced8fba28f2c924fa5c535ff139ee9c72324a0ecd0b6cb84",
+              "start.iml39.nyp-lab.ms.com": "2e4d41294915b3805926cf22344598ab04ffee84b299205f543fb09d78d0588c"
+            },
+            "retry_counters": {
+              "client_a": 218,
+              "client_b": 182
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 119.77509904511736,
+                "rep": 0,
+                "wall_ns": 267167385
+              },
+              {
+                "rate_mib_per_second": 117.65381137371087,
+                "rep": 1,
+                "wall_ns": 271984389
+              },
+              {
+                "rate_mib_per_second": 131.81758380823982,
+                "rep": 2,
+                "wall_ns": 242759722
+              },
+              {
+                "rate_mib_per_second": 117.93795452274144,
+                "rep": 3,
+                "wall_ns": 271329108
+              }
+            ],
+            "sequence": 18,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 136.49448649289803,
+              "wall_ns": 234441704
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 1,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "b4e4d1ffa379f79ae8799f72144f681ebd19a4d4c75cfb095a7d7e82a911307e",
+              "end.iml39.nyp-lab.ms.com": "9e8c184f8c0d0a9e9a98e898af61672c94b3268616b02494bef082f9f91b2fca",
+              "execution": "372c2e5a8999bc19604edcd8d3680aacc7b0a517cbf3f1a6f89a2355851bcffb",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "3282ef8791ecc072543312b75c1a42cc63b264d9c0ce6d695dfa3f1b4a319c70",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "aab74366b2e08b4363f9eae4d6e6ad1036825bee2dc8a09cd3670392ab1d4230",
+              "runner_log": "a96cb48ad596b66269578a95b72d3fd0087d47953591e3d4c9f018428dc13a47",
+              "shared-client-a.log": "b46b20fe8acf8532f5a014bcf7180b203085abec0cba83e7e414c1cbc49fd5bf",
+              "shared-client-b.log": "34bccea816ee3f4269b4180fed8b73924832b61f88e73a1a70ca5bbbb5b80e78",
+              "shared-warmup.json": "30c621c656fac6830054509099a03562562f02b02f0db332be60fce39c61c119",
+              "shared.results.jsonl": "51254210a1b0db1801eba206d57e93bee84342272fe97022a9eeda551a052356",
+              "start.iml310.nyp-lab.ms.com": "2ecd114238632d0cf1c5b47d3b6ceaeed5044ed94663d5e5aec63cf23fb9c555",
+              "start.iml39.nyp-lab.ms.com": "9134c8a50a0bce56eb9e1d4b2e6b4a648f04e5f82968928956070a2baab8cfde"
+            },
+            "retry_counters": {
+              "client_a": 201,
+              "client_b": 211
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 123.43701781812194,
+                "rep": 0,
+                "wall_ns": 259241519
+              },
+              {
+                "rate_mib_per_second": 107.10886705241077,
+                "rep": 1,
+                "wall_ns": 298761446
+              },
+              {
+                "rate_mib_per_second": 139.24054620654883,
+                "rep": 2,
+                "wall_ns": 229818116
+              },
+              {
+                "rate_mib_per_second": 121.63574580210619,
+                "rep": 3,
+                "wall_ns": 263080559
+              }
+            ],
+            "sequence": 21,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 117.39074519465295,
+              "wall_ns": 272593891
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 2,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "08fd9e59c41833f4c7eb469cd72cc6bcce67de6671ee50a3bcf6b737537b92e5",
+              "end.iml39.nyp-lab.ms.com": "fbd3a0351bb1a238bca538ddebae1bd24d715f8d9ab2eaebde81e104fee491dd",
+              "execution": "4549832a021cedd3c4211fc480beb55000b0ec711260be1505d901ebfb7d3aab",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "7c5efa072f1fce85be9135c371cbb86c65c6a1cfdee12d6b28e65ca6e34458bc",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "4aa4a317f4ae8303ece0e38b034d4258a91b5092234aafacb3daccf8dafdfe1b",
+              "runner_log": "d8c9a1028ce4cb0c5795057285f848d12ce34a19bf35881e5448e0bb8487064e",
+              "shared-client-a.log": "945fe50398867ae2d77e125fedabe122e9240d2a9c53140dd7288e11c2637061",
+              "shared-client-b.log": "23e82afe8c158af61d46907432e9e797cf60b44d3c026d6b075db193d446ebd4",
+              "shared-warmup.json": "199c1ec3552cff442c93c674dd25e9c12aa53057fed58344a1019d28ae48a414",
+              "shared.results.jsonl": "ed93a9dd28b6553c63c06b5df65603965c0b0304c31088115411f1d306a0f859",
+              "start.iml310.nyp-lab.ms.com": "7b042d5b894af2cd617dd3c2dca9b51e361afc4dbda239f3413ad144082c6fd5",
+              "start.iml39.nyp-lab.ms.com": "70c3dc9a5dc3898d92ab6755df392ff4abb10a0f0d54eecc8089d143d720c2d2"
+            },
+            "retry_counters": {
+              "client_a": 279,
+              "client_b": 118
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 133.4625857305782,
+                "rep": 0,
+                "wall_ns": 239767571
+              },
+              {
+                "rate_mib_per_second": 117.7258260574726,
+                "rep": 1,
+                "wall_ns": 271818012
+              },
+              {
+                "rate_mib_per_second": 111.61225828922356,
+                "rep": 2,
+                "wall_ns": 286706859
+              },
+              {
+                "rate_mib_per_second": 123.52335119592935,
+                "rep": 3,
+                "wall_ns": 259060329
+              }
+            ],
+            "sequence": 22,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 125.70416280294954,
+              "wall_ns": 254565953
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 3,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "06d08f889ae700537605eb85baee5903509297f3ca628a969823e5c11c3e49fc",
+              "end.iml39.nyp-lab.ms.com": "6b65191428c71c5c60017a5a92a4b3348e63a940f90d61dd09b2a8ad07adc275",
+              "execution": "2e40c89ea73045f4dc0002897900b4b8eec4c871a35bccf02f5e8bd488f877e5",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "872c4cd74cbc44f874ec029d71c2f9668c6ae09f88c837c6569a04084ca7204d",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "5ffc9b5a8614a68e5e41b6df2215bfda1b412a86cf29f9c64d867786196aadc1",
+              "runner_log": "64d1eb8e1487afd679ffd69f4cf4db648214e5830afb4f7f2ea4426ee46720a6",
+              "shared-client-a.log": "8d3bb2418becdb17e0d54502b01f06ff65e78708953ca91ff37ba273d759054a",
+              "shared-client-b.log": "61b63dd128f94ff4619edc6efbbbacf182cb81f5b9db3e18af20fc82ea452aef",
+              "shared-warmup.json": "f9b16b9bb23a2e487c06594a5d9e16a7fd39935476dee1bbdc91b728341b6287",
+              "shared.results.jsonl": "50c531c4fb2f0a5624e3cf502155e7e49d74c7333e257d4d913307bca655f732",
+              "start.iml310.nyp-lab.ms.com": "d42876cc97fd2882d5aa322e410adf052d1d8631e4b36102cb50c20add6f36cc",
+              "start.iml39.nyp-lab.ms.com": "8b2b6518dc4ab76a4fc93a761fd51a8a1cdfe158e6ed1bc7d0020955ae65f1d9"
+            },
+            "retry_counters": {
+              "client_a": 320,
+              "client_b": 197
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 110.825142223983,
+                "rep": 0,
+                "wall_ns": 288743144
+              },
+              {
+                "rate_mib_per_second": 128.82036726010398,
+                "rep": 1,
+                "wall_ns": 248407924
+              },
+              {
+                "rate_mib_per_second": 102.82138705029344,
+                "rep": 2,
+                "wall_ns": 311219299
+              },
+              {
+                "rate_mib_per_second": 113.8115501665913,
+                "rep": 3,
+                "wall_ns": 281166542
+              }
+            ],
+            "sequence": 25,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 128.78224602804968,
+              "wall_ns": 248481456
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 4,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "7003200d5a1badb90e7e707a8223714dc342de79c34ded6affe1a0e27041b853",
+              "end.iml39.nyp-lab.ms.com": "79f03f44570489fcd6697853ae18e539394317294949cadcdf881ff10a681fb3",
+              "execution": "a4835ac3f5504aa4c1e7f2db5112b2549b98fab9e707ed7a279f4586f0226bd3",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "026bee2283fa92d379d42191b9410c5f5ead65eb45844e04ae2560118c785793",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "97a96de14bd11b85a43ec3c86fcdfb8c0ea0c3af0948d6644e5d696c400a4473",
+              "runner_log": "efd14857110da3a2fa45b78a2d8a892d65ba833adc281c1e09acf00fd1af6e32",
+              "shared-client-a.log": "bd01dbf55659257bd2de48991924b05ade7e46ece125955f5e2f793a4fbeb837",
+              "shared-client-b.log": "c5b5e84ea76e737150689fba062ab37725ba96fa81274c071e66658da277dc03",
+              "shared-warmup.json": "e1bdd5762ca5d7a633b0dc7b16dbf86aa9baf64a1d983e1cd2cb5e6eb02625fd",
+              "shared.results.jsonl": "d73bbd3df5dbe0b68304154f981d7520d0aae63daa728efb33630e99e60b8732",
+              "start.iml310.nyp-lab.ms.com": "72220f06762aeec09c11821ec2f6ebe0d4c21af04ed4db9a59c4e2b2a17bd750",
+              "start.iml39.nyp-lab.ms.com": "2fcda1532151968ef18724575b3e732522b028c1f72fc6f93fa4b6cebbc81a1b"
+            },
+            "retry_counters": {
+              "client_a": 85,
+              "client_b": 337
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 136.34872980633767,
+                "rep": 0,
+                "wall_ns": 234692322
+              },
+              {
+                "rate_mib_per_second": 108.53813399489859,
+                "rep": 1,
+                "wall_ns": 294827254
+              },
+              {
+                "rate_mib_per_second": 113.56645170926986,
+                "rep": 2,
+                "wall_ns": 281773354
+              },
+              {
+                "rate_mib_per_second": 113.53821194872027,
+                "rep": 3,
+                "wall_ns": 281843438
+              }
+            ],
+            "sequence": 26,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 136.9084335261338,
+              "wall_ns": 233732862
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 5,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "96b3a508276dbbdae0f45a684b2ec9a493975f349db48081c2ef1ce98cc71019",
+              "end.iml39.nyp-lab.ms.com": "d183969624c70be26ec98736f2de78131c989ec092baac78046066f7ad1006a5",
+              "execution": "9dabe1e86113c3aaa26047769909271d169909a3cbf3ec9be2de5bd9c3431848",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "8429ebad2521c5ab1bb3d6bbcc430a9843ab8a31f90993c86a55e6014439b19a",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "f00d9a661d8eb28fd8f4df7b67921a92f68fe6a79709d785f2470f806d7ce259",
+              "runner_log": "344862f5357a2d28009c4983c32c1bd45ac81e5a620d3728461c3a9de43b17c9",
+              "shared-client-a.log": "943b455265fcb134030d7e4f058e056997875811d9f0f075ccc52450728b47ee",
+              "shared-client-b.log": "e40f4321eacb785ea8c5cbdd5dc9acc453fecf2231cb82cae3acb0540483ec7b",
+              "shared-warmup.json": "3e8692c5271dcbd07be208badb4e61fcaf47bdbddd82fc1de7d592f79f811d5a",
+              "shared.results.jsonl": "54a40f59a6f4a1c5f495a2c608d3080ab3898510f3dabca0f9f35903bb424e4e",
+              "start.iml310.nyp-lab.ms.com": "cfc579ed282f172d9de8fab8e696a4875a3e1605262b0dacdb95f66a725321f6",
+              "start.iml39.nyp-lab.ms.com": "de012304265ad31534dade5528182c0eb41d26896825fe0fe1f5da2855cf1855"
+            },
+            "retry_counters": {
+              "client_a": 117,
+              "client_b": 325
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 113.65612834021599,
+                "rep": 0,
+                "wall_ns": 281551030
+              },
+              {
+                "rate_mib_per_second": 120.38224749329832,
+                "rep": 1,
+                "wall_ns": 265819925
+              },
+              {
+                "rate_mib_per_second": 105.11451870408895,
+                "rep": 2,
+                "wall_ns": 304429877
+              },
+              {
+                "rate_mib_per_second": 132.85923787531888,
+                "rep": 3,
+                "wall_ns": 240856417
+              }
+            ],
+            "sequence": 29,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 104.75850584724004,
+              "wall_ns": 305464456
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 6,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "b6b949396992676fdd874df6e7a4de1b88fd21e3951292a079f72fd5959a737b",
+              "end.iml39.nyp-lab.ms.com": "5b0db348cb5675f9976c4d49f3ee0dfb7a09bc331ffb6f6ad84526cbb019eafa",
+              "execution": "9761d15e35a3db89f4d0e163bcd781022e1c3611a794e1fc69bec5f246417125",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "80360d51ef45604219b6d4abf626e8530a1e5a3cc9c8fc802a4c7ffeba5766d0",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "23e4852d1c58c065d3bbf8424e656e331425f26839d68900f2d841f25970482f",
+              "runner_log": "e7b8f692e4504bb6aa8d4ba1090f6856d272ddee28ae71a34295980d6cd8519c",
+              "shared-client-a.log": "545888e71f1be1d91e28b71d0237ab1586473876197dd1937da1f0ea4b8e76c5",
+              "shared-client-b.log": "834c9dba08b744b9e9e30844d026c94767df0a2006044384161044e762227ffd",
+              "shared-warmup.json": "2c6629b3707b751f86bfb6378b878d8fe01cefad4c021842dc3898c5b113cdac",
+              "shared.results.jsonl": "c68fceeba349506618e9ae3dd8e2a99676a405507ee7a72686d71885b5f2ae2b",
+              "start.iml310.nyp-lab.ms.com": "049725d896c4fc0fe0daf3cee5380a3a135825b928723c2c5a6dc7a414447b34",
+              "start.iml39.nyp-lab.ms.com": "3f37136ca0ea939e394eeca7731637b7c5c199b64e457ca6421710487a261a8d"
+            },
+            "retry_counters": {
+              "client_a": 198,
+              "client_b": 250
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 141.91655037196682,
+                "rep": 0,
+                "wall_ns": 225484624
+              },
+              {
+                "rate_mib_per_second": 136.00504245495154,
+                "rep": 1,
+                "wall_ns": 235285394
+              },
+              {
+                "rate_mib_per_second": 125.21451937324326,
+                "rep": 2,
+                "wall_ns": 255561417
+              },
+              {
+                "rate_mib_per_second": 111.85891201869408,
+                "rep": 3,
+                "wall_ns": 286074658
+              }
+            ],
+            "sequence": 30,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 119.38419453696284,
+              "wall_ns": 268042182
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 7,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "7b083367c24a42f050033f7a4ace89fdd0e0c3f5bda452b625f1a0982ba0cb99",
+              "end.iml39.nyp-lab.ms.com": "b7086961c2ccef2d4eca4efdc92f34eb92238acd7bf4f3ab2aa5a6500dd09540",
+              "execution": "3e275a807f5c5c283f8dd52ea3cb7d1a9a4d557a1af309e2e5ac3681df92e0a2",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "35cdf5f89bc43641fd427ecaa8d32dbfe08e42dc8e0a25625bbdda8eeb70878f",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "5f8dc484d9a56f984759cdca6c238bfc601a9ce13346811ef07dd36e3cbb06f3",
+              "runner_log": "cccc83f416cd4087c0bef3bc3f13cad35ba4b2ca68c40b6704495d30ca2c8d49",
+              "shared-client-a.log": "f25ee7395c108a7439b74ed4c3e5aafd1194b5fe68c3002987b207c461e12df2",
+              "shared-client-b.log": "b94fc6af227db9e5324c52e6d0ec89feb50953ab99087da52341b18c586c2a65",
+              "shared-warmup.json": "254d20c06f9939789ad3992002b139c1ec6f13bcf118e2d0fda61d640bb4a217",
+              "shared.results.jsonl": "835a527c470750dd54c7973c03346abbd3c88d2ebc24e279a4338ecada2cbfe9",
+              "start.iml310.nyp-lab.ms.com": "676e3193209768dab274dac097684626009257ccd897ff2ede05e62c8577b83b",
+              "start.iml39.nyp-lab.ms.com": "b70bc0207aa8d714e51fb887f47bbdb1875d0ef13aa49a1dac697e206e2bcf9e"
+            },
+            "retry_counters": {
+              "client_a": 164,
+              "client_b": 269
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 128.53591145951555,
+                "rep": 0,
+                "wall_ns": 248957662
+              },
+              {
+                "rate_mib_per_second": 135.1013130234854,
+                "rep": 1,
+                "wall_ns": 236859282
+              },
+              {
+                "rate_mib_per_second": 117.58886011938606,
+                "rep": 2,
+                "wall_ns": 272134622
+              },
+              {
+                "rate_mib_per_second": 143.42815595818308,
+                "rep": 3,
+                "wall_ns": 223108216
+              }
+            ],
+            "sequence": 33,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 118.2035293158069,
+              "wall_ns": 270719497
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 8,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "c13ce1803b221245528b9697bb7d7ecdbe62746697a81df8cbed177141489868",
+              "end.iml39.nyp-lab.ms.com": "ee96f64a373f7e7bc1b5c60d68f79866985996bf9e3c28e298bb927019dd463b",
+              "execution": "71072e14194ea92051b534c7a3ec99c0a0c9d8f1e0a9c8f05db16615cf75a590",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "b4bac7e9764b3f3b2469c529ed2a93178d0890fc2b198b2d652db32432a5d135",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "626b1f26314231ddf92cc5821035501b553fa4d94e34cfdf1aafc3616b6ed99a",
+              "runner_log": "0a7124dd8ce1881e6c11a85920c3585ce1a36f223b92a0df01d306ac02a8e004",
+              "shared-client-a.log": "49959b9fbaf0612929cf01782b622a0ea46ac9920c6592d8b7430ce4672fd0e3",
+              "shared-client-b.log": "46360d2934253016a6a53644caef2fdd4975ef0e96e01314d23966a4a6fc2968",
+              "shared-warmup.json": "5fa8f640eb6a4f6a61c011caf2ec382e4c89a95e1ab316f5e8480a68a0ba208e",
+              "shared.results.jsonl": "37ab6d156e882c626999d4b025cd840f1321927f56779c7d6e51079418381042",
+              "start.iml310.nyp-lab.ms.com": "612a9d63c4e2f11246005d48841a42e5eec08d557f982c8f01651ec6b3767935",
+              "start.iml39.nyp-lab.ms.com": "406aa1b428f7da9cdf4aeea06cb9fa6012a5b00a1587c9a695dc8ac49afd86d9"
+            },
+            "retry_counters": {
+              "client_a": 293,
+              "client_b": 177
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 119.22068730182285,
+                "rep": 0,
+                "wall_ns": 268409793
+              },
+              {
+                "rate_mib_per_second": 114.74447992813897,
+                "rep": 1,
+                "wall_ns": 278880518
+              },
+              {
+                "rate_mib_per_second": 121.38000447103246,
+                "rep": 2,
+                "wall_ns": 263634856
+              },
+              {
+                "rate_mib_per_second": 103.6483916435324,
+                "rep": 3,
+                "wall_ns": 308736098
+              }
+            ],
+            "sequence": 34,
+            "side": "a",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 135.22768386553201,
+              "wall_ns": 236637936
+            }
+          }
+        ],
+        "b": [
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 0,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "5d906f3d52562ba39b148ba11cebe923da28e52b4fa348c0954b8bb10af1e392",
+              "end.iml39.nyp-lab.ms.com": "ae79e331fcac90155958b146264169d8f27fcd4c6c4f894ee89fbdf878b7a1c2",
+              "execution": "19a856ebed34a7c4508851a7a2e22d92335d5be1730108d3e766c02a6faf08f7",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "2c96d83a9be97ddf71ed2a054b04c58bc60d592fb785c2dbc2024380759a2ba4",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "3d08b37f0eaaeca5170acdb854268432fa90b5543bae246eab0b86874eb0fe14",
+              "runner_log": "4d9d0399e5f35a85e87c713f4f97c50cfbbf24bac534269a9db79dc6ce5820c6",
+              "shared-client-a.log": "34dcb8feea38b3f820480d99e160ed97716f9181887d6620e56d7d4886a09ad6",
+              "shared-client-b.log": "aa9223fc6bf8dcaa676bc982cf4677934143205ee09c318e2fcc297c81e9882b",
+              "shared-warmup.json": "ecfac954aa23ec013092fa494b6b7848955500c11abe5085e1d558f466a11a3f",
+              "shared.results.jsonl": "69555693fa25e34df83a51909c8f105d49831a18be3087d6f315e608ee4b4e68",
+              "start.iml310.nyp-lab.ms.com": "fc6aa037ee89e5576e57850295714648ae5d4a617b5d6f54b2216064407466b8",
+              "start.iml39.nyp-lab.ms.com": "169c2c0d8a0bf83fcfe2ec3ffbc1c884aa0639277e8c22508a005c21887b82d0"
+            },
+            "retry_counters": {
+              "client_a": 48,
+              "client_b": 377
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 113.90269491391328,
+                "rep": 0,
+                "wall_ns": 280941553
+              },
+              {
+                "rate_mib_per_second": 122.29427686364143,
+                "rep": 1,
+                "wall_ns": 261663921
+              },
+              {
+                "rate_mib_per_second": 118.30495004103962,
+                "rep": 2,
+                "wall_ns": 270487414
+              },
+              {
+                "rate_mib_per_second": 113.13385567187358,
+                "rep": 3,
+                "wall_ns": 282850786
+              }
+            ],
+            "sequence": 19,
+            "side": "b",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 121.29419189471197,
+              "wall_ns": 263821371
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 1,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "0e53f3381cf95d5d53f0b24e503f6de8d8e379c0e509a199e7f04664456a91cb",
+              "end.iml39.nyp-lab.ms.com": "95813f15a146f1701578e0c07b7e1c408821ecad061155fce49c29dc296da5cc",
+              "execution": "fe9584cae2b73ec66788eeec2a51fd7ba8048dbb3b3bd7962b9a6fa3e67e6fb2",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "797aa9679f993cd9b138db413090603bb192f37278714358fc285c83bf324662",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "fc83ccb7184fbd6778e13c103a420442cf67608ef46c9158a2aba063cc73288d",
+              "runner_log": "d4bb73ead5634a6c6809aba2cc3103b990bf6235d805a6e63341015229e1077b",
+              "shared-client-a.log": "9fa682d6456a36b31ffd172305c9f1d78018f04d3baede15a2f2ac43218ee109",
+              "shared-client-b.log": "b77cd1f79ff2faac64e2764d44849dc8241d116499638b34c3cd8fd6db257bdf",
+              "shared-warmup.json": "9a9200dd8328727768807c4dd02160b8127305accb7978da0d67c402b8acdef9",
+              "shared.results.jsonl": "ea895745557aef019bfffaad36998ff6a95073dd937bc76eaaf7f72582f7316b",
+              "start.iml310.nyp-lab.ms.com": "0007307fd806d2e45603de79b082e0719d30b15b2bfda32527d9b5d9d75f7a14",
+              "start.iml39.nyp-lab.ms.com": "f6ce0d9d5b177e1d94547366ed5ee46f38c3a737567458b97a99ccc809c622a8"
+            },
+            "retry_counters": {
+              "client_a": 178,
+              "client_b": 193
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 138.4776547306689,
+                "rep": 0,
+                "wall_ns": 231084214
+              },
+              {
+                "rate_mib_per_second": 128.7576548487942,
+                "rep": 1,
+                "wall_ns": 248528913
+              },
+              {
+                "rate_mib_per_second": 151.7792654032488,
+                "rep": 2,
+                "wall_ns": 210832487
+              },
+              {
+                "rate_mib_per_second": 114.48509047965993,
+                "rep": 3,
+                "wall_ns": 279512379
+              }
+            ],
+            "sequence": 20,
+            "side": "b",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 120.59381616090016,
+              "wall_ns": 265353573
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 2,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "6c76254a2735e2d1e13eab689c6fe40f5dad3ede00de1b8fde80fbcce9cb2c32",
+              "end.iml39.nyp-lab.ms.com": "2e10ec0c10b3a5f264a9601b43bf027428d517c11932a5665379404afa8a49fe",
+              "execution": "ffd2ceaee4923bf5345b5f3f121db02b038ba0eb34c15f19b8b46eb91d1deb5b",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "7b668801e8f4b4275e8ea35b885c1ad84c2c913e4d81056f0658ed36ab3b09ce",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "97a96de14bd11b85a43ec3c86fcdfb8c0ea0c3af0948d6644e5d696c400a4473",
+              "runner_log": "6c4e71956cf3672345425d354ce0c13e2335d8ed8820c58fc29911e01f5d43da",
+              "shared-client-a.log": "84df079991c9085d26e4ed15fe07999141f9225dd5a682c753743692a2a3cb7a",
+              "shared-client-b.log": "89fd79eddccd1fbcf992de961a16a599d8ac1559c7288937d3848b6be5830e3e",
+              "shared-warmup.json": "d437025b1f16e12493797b69d024494605f18b219f26dd5dfd198547be9ece94",
+              "shared.results.jsonl": "f2709525d768d0ebfb2642945471bb007fda68b080b12b86a80d437e6c60d10c",
+              "start.iml310.nyp-lab.ms.com": "f9012104def6b02c9ad6d075a5b4835d12a19038ec12653c554915c4ee3cb6a5",
+              "start.iml39.nyp-lab.ms.com": "ebd7a58b0dabd06a5458dca0989f5d5c4648917302b99accb652b215340c4a08"
+            },
+            "retry_counters": {
+              "client_a": 261,
+              "client_b": 161
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 107.20315808175346,
+                "rep": 0,
+                "wall_ns": 298498669
+              },
+              {
+                "rate_mib_per_second": 134.4295322324462,
+                "rep": 1,
+                "wall_ns": 238042932
+              },
+              {
+                "rate_mib_per_second": 145.12713533887697,
+                "rep": 2,
+                "wall_ns": 220496325
+              },
+              {
+                "rate_mib_per_second": 117.56355973744486,
+                "rep": 3,
+                "wall_ns": 272193187
+              }
+            ],
+            "sequence": 23,
+            "side": "b",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 113.62168239156428,
+              "wall_ns": 281636386
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 3,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "82f76ac625222fae6ba6960113892a81d2b55405761d5460bd667eb4e8184d11",
+              "end.iml39.nyp-lab.ms.com": "78ee1d2577a14301d8e1de588513ea00c1e3884bbfd11ac2b2d33e7fbde49c5e",
+              "execution": "18dc1b59e6cc8df55aaa281045b09e96ef2e346e8b982e57943021e88826b9b0",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "9f6581e70049670b077a8778a193e489a00b57aca4342abfbedb2635b537f2a4",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "d44919020b44e4abe9dadf13bdc8493430b8bd225b8b4e946b54634b1bb7a001",
+              "runner_log": "5380122cd7718f3e8ff9287e64555236755ae5f506ee6396e5e1cdd62dee1663",
+              "shared-client-a.log": "0a14acef519c2e4e48ab115207e190eac7482cb6edb8b71f9ecd844a986b7807",
+              "shared-client-b.log": "88de49c4fb94f556af30a939a028507b71276cd7be970207b06faa96e5c40e29",
+              "shared-warmup.json": "ee9d5508d7f9f18fa4bfe34c7775ce9a1d2ceb655ac118c6444aa25239d5ce23",
+              "shared.results.jsonl": "dd0d7036bca0c263aedaa8b850a40a6fb5b36f9e137d42a8bde94e6f35cfc001",
+              "start.iml310.nyp-lab.ms.com": "438894027653d8b5947edd96bfaaf0d88d4432669727df32c5fa363a73215b03",
+              "start.iml39.nyp-lab.ms.com": "247b610ee88359cd4aac2d544e8ee2460c3a476dc4ce790ff3170205760ebcae"
+            },
+            "retry_counters": {
+              "client_a": 143,
+              "client_b": 385
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 106.40418562943042,
+                "rep": 0,
+                "wall_ns": 300740049
+              },
+              {
+                "rate_mib_per_second": 112.75109139533,
+                "rep": 1,
+                "wall_ns": 283811000
+              },
+              {
+                "rate_mib_per_second": 113.8210933307071,
+                "rep": 2,
+                "wall_ns": 281142968
+              },
+              {
+                "rate_mib_per_second": 105.59373924160663,
+                "rep": 3,
+                "wall_ns": 303048270
+              }
+            ],
+            "sequence": 24,
+            "side": "b",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 133.30819696189454,
+              "wall_ns": 240045254
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 4,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "be05af0baca9d019b1a61272aae1dae0a396bd3ef0875539d50d7c170be8e64b",
+              "end.iml39.nyp-lab.ms.com": "76fecd3da4596ad7fa9d97be0ce83bbf6f976345f24a5d60fbbb4479a400f218",
+              "execution": "a65b48ed1a0958fbb7338f5d61c81ddfbaae1e786f5e2447f3969bff6367f556",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "8912524777484a06ab0872bff27db5a4657799b9e715241a687f255875ded2a0",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "44b245c9cbead5879658acdb6d30ca9da267bf2953be6cb0025babcae5fda37a",
+              "runner_log": "16960b89ee203dde4769f8974a78243c78ebde013697a23ba7169194cfcd1625",
+              "shared-client-a.log": "52477ebdb9694537c8b40e9cef284e871a32b0225f82e4ad29ef9f52fc2345a0",
+              "shared-client-b.log": "f4001ca3c2b900fd04b631dfe02050c85ed30bfcc84d1a5e01e2401d57902003",
+              "shared-warmup.json": "0be993f331b028c44faff46c75b46093ea6ed149967c5a5be267c66f2b0f64e0",
+              "shared.results.jsonl": "20e4dc1fc1c3a5f57bbacfef1551f7abf62f3242680a54bf4dd038a2980fb860",
+              "start.iml310.nyp-lab.ms.com": "3c6986e573e08bde8067e0b684ac9494df0ac84dea80574c25b19423f35a27c9",
+              "start.iml39.nyp-lab.ms.com": "1170c421dac1b7f78edf7fcc1193af63e223a0f6116b4c5ce98d82097755bfef"
+            },
+            "retry_counters": {
+              "client_a": 344,
+              "client_b": 158
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 117.16538975248142,
+                "rep": 0,
+                "wall_ns": 273118197
+              },
+              {
+                "rate_mib_per_second": 135.17638048572312,
+                "rep": 1,
+                "wall_ns": 236727747
+              },
+              {
+                "rate_mib_per_second": 100.31701210343874,
+                "rep": 2,
+                "wall_ns": 318988767
+              },
+              {
+                "rate_mib_per_second": 102.45698542777669,
+                "rep": 3,
+                "wall_ns": 312326191
+              }
+            ],
+            "sequence": 27,
+            "side": "b",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 136.01022885327626,
+              "wall_ns": 235276422
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 5,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "a338ba14d231f7d7539cfb6909a4604f1a3c70ffd920c2a2718f8e6c4ac3a556",
+              "end.iml39.nyp-lab.ms.com": "a866b473ef444eb29ef2fb00ca30f0b3954f45b2467fb616e98c1f7ea9fbf1b2",
+              "execution": "887aac8a01ec4c475de6ae3e893fef124ae482be414570f65a8f920221429cfa",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "afc90cea93c81939fcf212db071fd041c9336b51dffe367eef73090696d85bac",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "4ef87f192e4fabdf0c17f8d80ad1ae06db7451227d756138bc0639ad7e38cd90",
+              "runner_log": "e2c34204bcf71cfeab9aaf116c8ebd7c63b30ee413703153f59c027a5393e90b",
+              "shared-client-a.log": "2e18f80da1f6afb60fedb302fa415ee7beec4fce38dc5a0a2105a13744012412",
+              "shared-client-b.log": "95278a53b16c1183e6fd4d3d748bc64a9f3f3e904773d08beb5dc0ded1b66c05",
+              "shared-warmup.json": "d6311ce7080f01f59ce5263749d41790d3e0b010a201597d57c0dbe8d8723d25",
+              "shared.results.jsonl": "bc5c7ac94f029fde23ba0ef85b0301611ede12ca1abfdecc2a43ecab87c491ea",
+              "start.iml310.nyp-lab.ms.com": "aa40e14a5b2ab11fc014a28a88aa3bad4040f851f1224c5dfb06c899e6473972",
+              "start.iml39.nyp-lab.ms.com": "62c69f06a1c8de111be3a4e69aa24b5847bb77e9f58087e1fcbcdfea3326e1d5"
+            },
+            "retry_counters": {
+              "client_a": 99,
+              "client_b": 340
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 125.07609316818119,
+                "rep": 0,
+                "wall_ns": 255844256
+              },
+              {
+                "rate_mib_per_second": 108.83415176502092,
+                "rep": 1,
+                "wall_ns": 294025354
+              },
+              {
+                "rate_mib_per_second": 115.7298990157899,
+                "rep": 2,
+                "wall_ns": 276505901
+              },
+              {
+                "rate_mib_per_second": 120.51758703167191,
+                "rep": 3,
+                "wall_ns": 265521413
+              }
+            ],
+            "sequence": 28,
+            "side": "b",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 128.45563676801908,
+              "wall_ns": 249113241
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 6,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "efe79163efc0dd1ccd8c39ab5a18d7655fbb77d439114371751654e3fcbc78ab",
+              "end.iml39.nyp-lab.ms.com": "fd57a925021603f9246b0f19c689aafdd220eacf44965a2aa39376e04fd90e38",
+              "execution": "5680d465670f693f3f00514a8ad13fef1856bc086057227dccaa1a1e3babbfba",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "f395760f00887fdeae8bcf199a0dd6b04f051bad7398134516a40419c4b1e675",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "2ff3b4f90e850803e6430feadce82fae795ca9faa460c2874a45b34c71ddb6f1",
+              "runner_log": "d99f67af3e0979ec8619f58c8915081233cd5a99897f510a7b76b4db2c3c4c19",
+              "shared-client-a.log": "b748ef831da6a342547d0a47f1e9e2152863a65cda4faffe2be4f18df8c24223",
+              "shared-client-b.log": "d439031ab934b8aba42b55de91bd10842aab4ccd19265a02da58ca94100eae1c",
+              "shared-warmup.json": "ea7be8b772d2cd550c7ef60e7706ca3a7bb4aead122215eb0c4b4b8c788ac71c",
+              "shared.results.jsonl": "024529e4661acaaa326802531f59eae1455879d8a2ac1502bc401d6857041a20",
+              "start.iml310.nyp-lab.ms.com": "11d4d82cd10baddd36a2306adb5ba5c8d956ad2f8de78a8002c47ac301935108",
+              "start.iml39.nyp-lab.ms.com": "43461a6fe641a7e6061be7e90a2d4d94a8ac466400477d56a8e64cbdb96c1921"
+            },
+            "retry_counters": {
+              "client_a": 234,
+              "client_b": 202
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 118.06282923019006,
+                "rep": 0,
+                "wall_ns": 271042124
+              },
+              {
+                "rate_mib_per_second": 127.41473823796726,
+                "rep": 1,
+                "wall_ns": 251148340
+              },
+              {
+                "rate_mib_per_second": 127.21873499104672,
+                "rep": 2,
+                "wall_ns": 251535279
+              },
+              {
+                "rate_mib_per_second": 120.8338773060513,
+                "rep": 3,
+                "wall_ns": 264826394
+              }
+            ],
+            "sequence": 31,
+            "side": "b",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 118.0101160779217,
+              "wall_ns": 271163194
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 7,
+            "position_in_pair": 0,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "72f86aeb9b7221cec4ee1a434db3fc6e21020d9123b43c939b0b53ba69587869",
+              "end.iml39.nyp-lab.ms.com": "1840dc403fe43ef7abbc7f63954cc128e44fbf72c5ecc4db1ec212f45f7f97d6",
+              "execution": "c370c3f19389921a8fe5f1dfb92f25c51e7a3b97579bb87d771bfed46a3c33e0",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "2b3d58d5b7e54c0879e6d354591f029f77f79fa30cf3e93034b86c11845ae8be",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "77443b9995f8f5654cf510c81701a690f3651ccb11ca2c1a12ba4b5b92a7faf6",
+              "runner_log": "9bc60435766e2658485e1f465064808a26267ddaa290c65428b1564b4d2230e4",
+              "shared-client-a.log": "5e641560fcccb2eaf5517fc88290f8c4589c9b2c7bf6bad8e91eaee139edcfd4",
+              "shared-client-b.log": "714eab2e8694b20861e0861a35dd1e14eb9161d97f694b2f7c0b5ebcff568a2c",
+              "shared-warmup.json": "1e1e774b10e1f9f8965d35024167f7a3038ddc1644bdc61cbe9b5584dd9d6010",
+              "shared.results.jsonl": "59f0ac6b191ac7cf753b7453438944f6ec81dc0fc6e508f1365bddcd1e39730f",
+              "start.iml310.nyp-lab.ms.com": "fe3c6dfc27cb38f12a0f5b568223b206c959469fdbb27d9a2e75a7470e369a0d",
+              "start.iml39.nyp-lab.ms.com": "b504bdb86f259c7af6ab00d9216f2fe5849c5d882036cfc0f11dad759a30970d"
+            },
+            "retry_counters": {
+              "client_a": 201,
+              "client_b": 195
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 136.47548694261823,
+                "rep": 0,
+                "wall_ns": 234474342
+              },
+              {
+                "rate_mib_per_second": 138.2298379394676,
+                "rep": 1,
+                "wall_ns": 231498499
+              },
+              {
+                "rate_mib_per_second": 124.60599632635822,
+                "rep": 2,
+                "wall_ns": 256809471
+              },
+              {
+                "rate_mib_per_second": 139.96504390524098,
+                "rep": 3,
+                "wall_ns": 228628514
+              }
+            ],
+            "sequence": 32,
+            "side": "b",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 124.81345556450252,
+              "wall_ns": 256382614
+            }
+          },
+          {
+            "frozen_binary_sha256": {
+              "vbaurfs-client": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+              "vbaurfs-server": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+            },
+            "negative_control_rejected": true,
+            "pair": 8,
+            "position_in_pair": 1,
+            "raw_sha256": {
+              "driver_executable_sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "end.iml310.nyp-lab.ms.com": "1221265e5820be725f53078eb072ed44edbadfe0f89f323e92f776fc3b7f4739",
+              "end.iml39.nyp-lab.ms.com": "a7f49db5b541a560e45bd2b3f4f29afacae2f029844e63c1efccba09a7c2cd3c",
+              "execution": "0605a4b57bcecabb999560703fdc93cc27acdff961a672ddb7e113bb870b19c4",
+              "frozen-binary.sha256": "0ff2da12550c85511ae1928e416373ef77891beeb8e341315766171631c9b5a5",
+              "lab-identities.txt": "f769a51d2a5601feac11395a50c3c4f4f33cbe812ff7d03a3c3971f5fc92aff2",
+              "negative-control.log": "34d936c2225737dc8fa9e311b3ea45f499afa1bbc2bcc53d192f544a9cc90506",
+              "retry-totals.txt": "6cb43e539162b6419562b4bb182a4540e57e279ee080a41f7e5d9121056a529c",
+              "runner_log": "6c9cc6561103db73a3b5d9db37282a5e912703af6dcd34281760a0229a1ab43f",
+              "shared-client-a.log": "b6110bce5a7fcb12d3b9b38f32862d7c72a2bab7195ecadb67ab36014b863eb6",
+              "shared-client-b.log": "9e8cdb815679ceee962de521a70d0c8aff2604d37a6554a911a0542529192ef0",
+              "shared-warmup.json": "f2f24e1c60c31421e3597b66c34cdc61c13948a03bd225e148f60def9bc46103",
+              "shared.results.jsonl": "375f5e255b6062e9cc33fa642b62096739ab8f42e10e937376d3d999d1824816",
+              "start.iml310.nyp-lab.ms.com": "50a5a2b5d48b3722da9499eacb01de743bdc07679509b40090206cbe35a97c3f",
+              "start.iml39.nyp-lab.ms.com": "12eeeb3536dc30d1408ebf26d2c0445f179181d6699693a7f5df2ce8787a7fa3"
+            },
+            "retry_counters": {
+              "client_a": 216,
+              "client_b": 212
+            },
+            "samples": [
+              {
+                "rate_mib_per_second": 128.0930719136802,
+                "rep": 0,
+                "wall_ns": 249818351
+              },
+              {
+                "rate_mib_per_second": 127.12677533336296,
+                "rep": 1,
+                "wall_ns": 251717232
+              },
+              {
+                "rate_mib_per_second": 134.7978405402795,
+                "rep": 2,
+                "wall_ns": 237392527
+              },
+              {
+                "rate_mib_per_second": 123.01857063738628,
+                "rep": 3,
+                "wall_ns": 260123328
+              }
+            ],
+            "sequence": 35,
+            "side": "b",
+            "variant": "baseline",
+            "warmup": {
+              "rate_mib_per_second": 130.98518163002905,
+              "wall_ns": 244302444
+            }
+          }
+        ]
+      },
+      "b": {
+        "median_mib_per_second": 121.56407708484636,
+        "range_mib_per_second": {
+          "maximum": 151.7792654032488,
+          "minimum": 100.31701210343874
+        },
+        "sample_count": 36
+      },
+      "b_faster_pair_count": 5,
+      "max_absolute_pair_delta_mib_per_second": 11.08127297961748,
+      "median_absolute_pair_delta_mib_per_second": 5.3719573582445435,
+      "median_relative_gain_pct": 1.7290546774551663,
+      "paired_median_delta_mib_per_second": 1.1045551069737485,
+      "pairs": [
+        {
+          "a_median_mib_per_second": 118.8565267839294,
+          "b_median_mib_per_second": 116.10382247747646,
+          "b_relative_gain_pct": -2.3159891853958614,
+          "delta_b_minus_a_mib_per_second": -2.752704306452941,
+          "delta_sign": "B_SLOWER",
+          "pair": 0
+        },
+        {
+          "a_median_mib_per_second": 122.53638181011407,
+          "b_median_mib_per_second": 133.61765478973155,
+          "b_relative_gain_pct": 9.043251331501967,
+          "delta_b_minus_a_mib_per_second": 11.08127297961748,
+          "delta_sign": "B_FASTER",
+          "pair": 1
+        },
+        {
+          "a_median_mib_per_second": 120.62458862670098,
+          "b_median_mib_per_second": 125.99654598494553,
+          "b_relative_gain_pct": 4.453451339734094,
+          "delta_b_minus_a_mib_per_second": 5.3719573582445435,
+          "delta_sign": "B_FASTER",
+          "pair": 2
+        },
+        {
+          "a_median_mib_per_second": 112.31834619528715,
+          "b_median_mib_per_second": 109.5776385123802,
+          "b_relative_gain_pct": -2.4401246775319296,
+          "delta_b_minus_a_mib_per_second": -2.740707682906944,
+          "delta_sign": "B_SLOWER",
+          "pair": 3
+        },
+        {
+          "a_median_mib_per_second": 113.55233182899507,
+          "b_median_mib_per_second": 109.81118759012905,
+          "b_relative_gain_pct": -3.294643252681073,
+          "delta_b_minus_a_mib_per_second": -3.7411442388660134,
+          "delta_sign": "B_SLOWER",
+          "pair": 4
+        },
+        {
+          "a_median_mib_per_second": 117.01918791675715,
+          "b_median_mib_per_second": 118.1237430237309,
+          "b_relative_gain_pct": 0.9439093935256881,
+          "delta_b_minus_a_mib_per_second": 1.1045551069737485,
+          "delta_sign": "B_FASTER",
+          "pair": 5
+        },
+        {
+          "a_median_mib_per_second": 130.6097809140974,
+          "b_median_mib_per_second": 124.02630614854901,
+          "b_relative_gain_pct": -5.04056795706469,
+          "delta_b_minus_a_mib_per_second": -6.583474765548388,
+          "delta_sign": "B_SLOWER",
+          "pair": 6
+        },
+        {
+          "a_median_mib_per_second": 131.8186122415005,
+          "b_median_mib_per_second": 137.35266244104292,
+          "b_relative_gain_pct": 4.198231270561159,
+          "delta_b_minus_a_mib_per_second": 5.534050199542435,
+          "delta_sign": "B_FASTER",
+          "pair": 7
+        },
+        {
+          "a_median_mib_per_second": 116.98258361498091,
+          "b_median_mib_per_second": 127.60992362352158,
+          "b_relative_gain_pct": 9.084548896199717,
+          "delta_b_minus_a_mib_per_second": 10.62734000854067,
+          "delta_sign": "B_FASTER",
+          "pair": 8
+        }
+      ]
+    }
+  },
+  "source_manifest_sha256": {
+    "driver-complete.json": "2b09d86325ded3a603e383d7add82fe9fdc66039e55f7b1f2d9bb4a02d52783d",
+    "recipe.json": "b8a92f77b564e841b4637a9045534db6692a3a92d3aaeffea79bbc4938e2a1cc"
+  }
+}

@@ -1,0 +1,26 @@
+--- a/src/client.cpp
++++ b/src/client.cpp
+@@ -4298,6 +4298,23 @@
+     while(!handle->write_inflights.empty() &&
+           handle->write_inflights.front().request.ready())
+       wait_inflight_write_locked(handle,lock);
++    while(!handle->write_buffer.empty())
++      {
++        bool overlaps = false;
++        for(const auto &inflight : handle->write_inflights)
++          {
++            // Ordered-start differences cannot wrap and avoid overflowing an
++            // interval end even for a valid range reaching the offset limit.
++            overlaps = (handle->write_offset <= inflight.offset)
++              ? (inflight.offset - handle->write_offset < handle->write_buffer.size())
++              : (handle->write_offset - inflight.offset < inflight.size);
++            if(overlaps)
++              break;
++          }
++        if(!overlaps)
++          break;
++        advance_write_window_locked(handle,lock);
++      }
+     if(handle->write_buffer.size() == _write_coalesce_size)
+       start_async_write_locked(handle);
+     if(has_pending_write_data_locked(handle))

@@ -1,0 +1,19 @@
+full receipts: 205 FIO + 40 metadata per leg; 103 workload-arm metrics x 5 per leg
+write-buffered-1m              control=779.508 inline=802.465 sshfs_control=553.510 sshfs_inline=569.029 inline_ratio=1.4102
+read-buffered-1m               control=608.604 inline=603.886 sshfs_control=580.726 sshfs_inline=577.443 inline_ratio=1.0399
+read-direct-1m                 control=904.138 inline=923.317 sshfs_control=394.395 sshfs_inline=402.201 inline_ratio=2.2957
+write-fsync-1m                 control=571.270 inline=574.040 sshfs_control=442.626 sshfs_inline=459.248 inline_ratio=1.2500
+randread-4k-qd1                control=18.364 inline=18.774 sshfs_control=12.688 sshfs_inline=12.676 inline_ratio=1.4797
+randread-4k-qd32               control=38.110 inline=39.258 sshfs_control=34.834 sshfs_inline=35.871 inline_ratio=1.0944
+multi-read-1m-x4               control=1247.327 inline=1304.161 sshfs_control=852.472 sshfs_inline=832.429 inline_ratio=1.5299
+multi-write-1m-x4              control=892.029 inline=881.292 sshfs_control=1155.508 sshfs_inline=1189.347 inline_ratio=0.7410
+metadata.mkdir                 control=1607.782 inline=1711.461 sshfs_control=1228.539 sshfs_inline=1227.663 inline_ratio=1.3931
+metadata.create_write_close    control=1447.926 inline=1552.270 sshfs_control=873.263 sshfs_inline=894.808 inline_ratio=1.7348
+metadata.stat                  control=6129.631 inline=6403.497 sshfs_control=4581.166 sshfs_inline=4723.345 inline_ratio=1.3557
+metadata.open_read_close       control=3357.547 inline=3668.793 sshfs_control=2079.728 sshfs_inline=2058.949 inline_ratio=1.7641
+metadata.chmod                 control=4945.932 inline=4868.035 sshfs_control=2331.855 sshfs_inline=2366.504 inline_ratio=2.0571
+metadata.rename                control=1456.664 inline=1543.652 sshfs_control=1357.916 sshfs_inline=1396.324 inline_ratio=1.1055
+metadata.readdir               control=713.443 inline=760.365 sshfs_control=628.244 sshfs_inline=642.162 inline_ratio=1.1841
+metadata.unlink                control=2391.944 inline=2471.741 sshfs_control=2135.777 sshfs_inline=2117.605 inline_ratio=1.1573
+metadata.rmdir                 control=3042.779 inline=3138.693 sshfs_control=2352.029 sshfs_inline=2268.534 inline_ratio=1.3345
+inline wins: same-leg 16/17; strongest across both legs 16/17; uncached same-leg 9/9; uncached across both legs 9/9

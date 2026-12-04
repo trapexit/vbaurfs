@@ -1,0 +1,58 @@
+build/
+
+# Generated files
+*.d
+
+# Profiling artifacts
+perf.data*
+build.log
+
+# Backup / alternate build directories
+build.old.*/
+build.before.*/
+build.stale.*/
+build.bak/
+build2/
+
+# Scratch
+.tmp/
+.test-output/
+.claude/
+
+# Shared-secret token files (README quick start creates vbaurfs.token in
+# the repo directory; never stage the credential).
+*.token
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Editor files
+*.swp
+*.swo
+.vscode/
+.idea/
+# Emacs backup/lock/autosave
+*~
+\#*\#
+.\#*
+
+# Tool + agent droppings (PGO profiles live under build/pgo-profile/)
+.codegraph/
+.pi-subagents/
+
+# Preserve this receipt as part of its hash-sealed evidence bundle.
+!docs/benchmark-results/2026-11-21/write-path-paired/gates/build.log
+
+# Preserve the exact rejected-candidate executable pins in this evidence bundle.
+!docs/benchmark-results/2026-11-25/append-gate-wait/build/
+
+# Preserve required compiler receipts and exact executable pins in evidence.
+!docs/benchmark-results/2026-11-21/2206802f-sshfs-W4035v/artifacts/full/receipts/build.log
+!docs/benchmark-results/2026-11-21/direct-response/tmpfs-validation/provenance/binaries/base/build/
+!docs/benchmark-results/2026-11-21/direct-response/tmpfs-validation/provenance/binaries/candidate/build/
+!docs/benchmark-results/2026-11-23/latency-optimization/build/
+!docs/benchmark-results/2026-11-23/latency-optimization/build/build.log
+!docs/benchmark-results/2026-11-23/append-protocol-evaluation/build.log
+!docs/benchmark-results/2026-11-24/append-immediate-retry/baseline/build/
+!docs/benchmark-results/2026-11-24/append-immediate-retry/source/baseline-source/build/

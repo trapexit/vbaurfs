@@ -1,0 +1,10 @@
+--- /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-write-cause.pGQ5UvOk/legacy/src/client.cpp	2026-11-21 18:18:45.000000000 -0500
++++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-write-cause.pGQ5UvOk/instrumented/src/client.cpp	2026-11-23 02:05:09.819170000 -0500
+@@ -3734,6 +3734,7 @@
+       {
+         if(wrote != 0)
+           throw RpcError(EIO,"busy async write reported committed data");
++        metric_count("client.write.exclusive_gate_retry",1);
+         // The server proved that this RPC wrote nothing. It is therefore
+         // safe to reissue the same payload; unlike transport-failure replay,
+         // this cannot duplicate an accepted append or positioned write.

@@ -1,0 +1,13 @@
+--- /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-write-cause.pGQ5UvOk/current/src/server.cpp	2026-11-21 04:44:26.000000000 -0500
++++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-write-cause.pGQ5UvOk/server-exclusive-current/src/server.cpp	2026-11-23 02:31:33.577058000 -0500
+@@ -1654,7 +1654,9 @@
+     // order-independent, so they only take a shared participation slot; the
+     // previous use of the exclusive gate for them made every concurrent write
+     // to one file return busy and be re-sent synchronously by the client.
+-    const bool positioned_write = !has_tx && ((entry->flags & O_APPEND) == 0);
++    // Probe-only negative control: use the conservative pre-shared-participation
++    // server gate for ordinary writes. Append behavior is unchanged.
++    const bool positioned_write = false;
+     bool positioned_registered = false;
+     if(positioned_write)
+       {

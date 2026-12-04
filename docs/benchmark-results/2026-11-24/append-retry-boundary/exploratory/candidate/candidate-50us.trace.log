@@ -1,0 +1,607 @@
++ set -euo pipefail
++++ dirname -- /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/run-baseline.sh
+++ cd -- /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i
+++ pwd
++ root=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i
++ source_root=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/control-client-build
++ client_host=iml310.nyp-lab.ms.com
++ server_host=iml39.nyp-lab.ms.com
++ port=29741
++ records=1024
++ reps=4
++ runtime=/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1
++ client_runtime=/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client
++ server_runtime=/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server
++ out=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results
++ server_pid=
++ mkdir -p /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results
++ trap cleanup EXIT
++ trap 'exit 130' INT
++ trap 'exit 143' TERM
++ '[' -e /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/single.results.jsonl ']'
++ ssh -T -o BatchMode=yes iml310.nyp-lab.ms.com 'test -e '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client'\'''
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com 'test -e '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server'\'''
++ umask 077
++ python3 -c 'import secrets; print(secrets.token_hex(32))'
++ chmod 600 /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token
++ sha256sum /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/control-client-build/build/vbaurfs-client /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/control-client-build/build/vbaurfs-server
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/frozen-binary.sha256
+b91dde79ed72b0f19780561e2bdc307732fe6350c9b01284c52d4facc16ee4ca  /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/control-client-build/build/vbaurfs-client
+ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979  /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/control-client-build/build/vbaurfs-server
++ ssh -T -o BatchMode=yes iml310.nyp-lab.ms.com 'mkdir -p '\''/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results'\'''
++ scp -T -p -q /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/run-mount-phase.sh /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe.cpp /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/control-client-build/build/vbaurfs-client /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token iml310.nyp-lab.ms.com:/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/
++ ssh -T -o BatchMode=yes iml310.nyp-lab.ms.com '/bin/bash -s -- '\''/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i'\'''
++ scp -T -p -q iml310.nyp-lab.ms.com:/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe.from-client
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/bin/bash -c '\''set -eu; mkdir -p "/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export"; test ! -e "/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/vbaurfs-server"; test ! -e "/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/auth.token"'\'''
++ scp -T -p -q /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/control-client-build/build/vbaurfs-server /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token iml39.nyp-lab.ms.com:/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/
++ scp -T -p -q /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe.from-client iml39.nyp-lab.ms.com:/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/bin/bash -s -- '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server'\'' '\''29741'\'''
+SERVER_READY pid=909409 port=29741
+++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com 'cat '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/server.pid'\'''
++ server_pid=909409
++ printf '%s\n' 909409
++ printf '%s\n' /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com 'sh -c '\''sha256sum "/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe" "/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/vbaurfs-server"; cat /proc/loadavg'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/lab-identities.txt
+1ddfef40433c11ad648b8a41057630adcf0b39d1838c3b23db840a6f90dfe13b  /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe
+ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979  /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/vbaurfs-server
+20.14 20.16 19.18 21/10654 909919
++ for mode in single shared separate
++ echo 'PHASE_START single'
+PHASE_START single
++ timeout -k 10 240 ssh -T -o BatchMode=yes iml310.nyp-lab.ms.com 'bash -x '\''/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/run-mount-phase.sh'\''' /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe iml39.nyp-lab.ms.com 29741 /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token single 1024 4
++ ssh -T -o BatchMode=yes iml310.nyp-lab.ms.com 'bash -x '\''/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/run-mount-phase.sh'\''' /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe iml39.nyp-lab.ms.com 29741 /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token single 1024 4
++ set -euo pipefail
++ '[' 10 '!=' 10 ']'
++ client=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client
++ probe=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe
++ host=iml39.nyp-lab.ms.com
++ port=29741
++ work=/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single
++ out=/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results
++ token=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token
++ mode=single
++ records=1024
++ reps=4
++ mkdir -p /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results
++ mount_a=/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-a
++ mount_b=/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-b
++ mkdir -p /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-b
++ pid_a=
++ pid_b=
++ cleaned=0
++ trap cleanup EXIT
++ trap 'exit 129' HUP
++ trap 'exit 130' INT
++ trap 'exit 143' TERM
++ pid_a=1474388
++ VBAURFS_METRICS=1
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:29741 --mount /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-a --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ pid_b=1474389
++ wait_count=0
++ mountpoint -q /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-a
++ VBAURFS_METRICS=1
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:29741 --mount /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-b --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ kill -0 1474388
++ kill -0 1474389
++ wait_count=1
++ '[' 1 = 200 ']'
++ sleep 0.1
++ mountpoint -q /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-a
++ mountpoint -q /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-b
++ stat -c %d /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-a
++ stat -c %d /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-b
++ mountpoint -q /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-a
++ mountpoint -q /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-b
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-b vbaurfs-probe-single-warm 1024 single --keep
++ :
++ (( rep=0 ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-b vbaurfs-probe-single-0 1024 single --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' single 0 '{"mode":"single","writers":1,"records_per_writer":1024,"wall_ns":198502999,"mib_per_second":80.603316}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-b vbaurfs-probe-single-1 1024 single --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' single 1 '{"mode":"single","writers":1,"records_per_writer":1024,"wall_ns":187731136,"mib_per_second":85.228270}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-b vbaurfs-probe-single-2 1024 single --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' single 2 '{"mode":"single","writers":1,"records_per_writer":1024,"wall_ns":193684095,"mib_per_second":82.608745}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-b vbaurfs-probe-single-3 1024 single --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' single 3 '{"mode":"single","writers":1,"records_per_writer":1024,"wall_ns":200869569,"mib_per_second":79.653678}'
++ (( ++rep ))
++ (( rep<reps ))
++ rm -f /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results/trial.json
+++ wc -l
++ '[' 4 = 4 ']'
++ cleaned=1
++ timeout 60 fusermount3 -u /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-b
++ reap_client 1474389
++ local pid=1474389
++ local ticks
++ local wait_rc=0
++ '[' -n 1474389 ']'
++ for ticks in {1..50}
++ kill -0 1474389
++ sleep 0.1
++ for ticks in {1..50}
++ kill -0 1474389
++ break
++ kill -0 1474389
++ kill -0 1474389
++ wait 1474389
++ return 0
++ pid_b=
++ timeout 60 fusermount3 -u /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single/mount-a
++ reap_client 1474388
++ local pid=1474388
++ local ticks
++ local wait_rc=0
++ '[' -n 1474388 ']'
++ for ticks in {1..50}
++ kill -0 1474388
++ break
++ kill -0 1474388
++ kill -0 1474388
++ wait 1474388
++ return 0
++ pid_a=
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results/single-client-a.log
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results/single-client-b.log
++ find /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single -mindepth 1 -maxdepth 1 -type d -empty -delete
++ rmdir /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single
+PHASE_COMPLETE single
++ echo 'PHASE_COMPLETE single'
++ cleanup
++ local rc=0
++ local mount pid
++ trap - EXIT
++ '[' 1 = 0 ']'
++ '[' 0 = 0 ']'
++ '[' -e /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-single ']'
++ exit 0
++ scp -T -q -r iml310.nyp-lab.ms.com:/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results/. /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/
++ test -s /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/single.results.jsonl
+++ wc -l
++ '[' 4 = 4 ']'
++ for name in "vbaurfs-probe-$mode-warm" "vbaurfs-probe-$mode-0" "vbaurfs-probe-$mode-1" "vbaurfs-probe-$mode-2" "vbaurfs-probe-$mode-3"
++ selection=writer0
++ '[' single = shared ']'
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-single-warm'\'' '\''1024'\'' '\''writer0'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-single-warm.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-single-warm'\'' '\''1024'\'' '\''writer0'\'''
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-single-warm
++ '[' single = separate ']'
++ for name in "vbaurfs-probe-$mode-warm" "vbaurfs-probe-$mode-0" "vbaurfs-probe-$mode-1" "vbaurfs-probe-$mode-2" "vbaurfs-probe-$mode-3"
++ selection=writer0
++ '[' single = shared ']'
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-single-0'\'' '\''1024'\'' '\''writer0'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-single-0.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-single-0'\'' '\''1024'\'' '\''writer0'\'''
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-single-0
++ '[' single = separate ']'
++ for name in "vbaurfs-probe-$mode-warm" "vbaurfs-probe-$mode-0" "vbaurfs-probe-$mode-1" "vbaurfs-probe-$mode-2" "vbaurfs-probe-$mode-3"
++ selection=writer0
++ '[' single = shared ']'
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-single-1'\'' '\''1024'\'' '\''writer0'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-single-1.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-single-1'\'' '\''1024'\'' '\''writer0'\'''
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-single-1
++ '[' single = separate ']'
++ for name in "vbaurfs-probe-$mode-warm" "vbaurfs-probe-$mode-0" "vbaurfs-probe-$mode-1" "vbaurfs-probe-$mode-2" "vbaurfs-probe-$mode-3"
++ selection=writer0
++ '[' single = shared ']'
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-single-2'\'' '\''1024'\'' '\''writer0'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-single-2.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-single-2'\'' '\''1024'\'' '\''writer0'\'''
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-single-2
++ '[' single = separate ']'
++ for name in "vbaurfs-probe-$mode-warm" "vbaurfs-probe-$mode-0" "vbaurfs-probe-$mode-1" "vbaurfs-probe-$mode-2" "vbaurfs-probe-$mode-3"
++ selection=writer0
++ '[' single = shared ']'
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-single-3'\'' '\''1024'\'' '\''writer0'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-single-3.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-single-3'\'' '\''1024'\'' '\''writer0'\'''
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-single-3
++ '[' single = separate ']'
++ for mode in single shared separate
++ echo 'PHASE_START shared'
+PHASE_START shared
++ timeout -k 10 240 ssh -T -o BatchMode=yes iml310.nyp-lab.ms.com 'bash -x '\''/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/run-mount-phase.sh'\''' /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe iml39.nyp-lab.ms.com 29741 /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token shared 1024 4
++ ssh -T -o BatchMode=yes iml310.nyp-lab.ms.com 'bash -x '\''/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/run-mount-phase.sh'\''' /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe iml39.nyp-lab.ms.com 29741 /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token shared 1024 4
++ set -euo pipefail
++ '[' 10 '!=' 10 ']'
++ client=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client
++ probe=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe
++ host=iml39.nyp-lab.ms.com
++ port=29741
++ work=/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared
++ out=/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results
++ token=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token
++ mode=shared
++ records=1024
++ reps=4
++ mkdir -p /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results
++ mount_a=/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-a
++ mount_b=/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-b
++ mkdir -p /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-b
++ pid_a=
++ pid_b=
++ cleaned=0
++ trap cleanup EXIT
++ trap 'exit 129' HUP
++ trap 'exit 130' INT
++ trap 'exit 143' TERM
++ pid_a=1474743
++ VBAURFS_METRICS=1
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:29741 --mount /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-a --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ pid_b=1474744
++ wait_count=0
++ mountpoint -q /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-a
++ VBAURFS_METRICS=1
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:29741 --mount /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-b --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ kill -0 1474743
++ kill -0 1474744
++ wait_count=1
++ '[' 1 = 200 ']'
++ sleep 0.1
++ mountpoint -q /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-a
++ mountpoint -q /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-b
++ stat -c %d /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-a
++ stat -c %d /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-b
++ mountpoint -q /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-a
++ mountpoint -q /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-b
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-b vbaurfs-probe-shared-warm 1024 shared --keep
++ :
++ (( rep=0 ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-b vbaurfs-probe-shared-0 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 0 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":215729107,"mib_per_second":148.334179}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-b vbaurfs-probe-shared-1 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 1 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":224682930,"mib_per_second":142.422925}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-b vbaurfs-probe-shared-2 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 2 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":235051759,"mib_per_second":136.140228}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-b vbaurfs-probe-shared-3 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 3 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":210770901,"mib_per_second":151.823614}'
++ (( ++rep ))
++ (( rep<reps ))
++ rm -f /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results/trial.json
+++ wc -l
++ '[' 4 = 4 ']'
++ cleaned=1
++ timeout 60 fusermount3 -u /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-b
++ reap_client 1474744
++ local pid=1474744
++ local ticks
++ local wait_rc=0
++ '[' -n 1474744 ']'
++ for ticks in {1..50}
++ kill -0 1474744
++ sleep 0.1
++ for ticks in {1..50}
++ kill -0 1474744
++ break
++ kill -0 1474744
++ kill -0 1474744
++ wait 1474744
++ return 0
++ pid_b=
++ timeout 60 fusermount3 -u /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared/mount-a
++ reap_client 1474743
++ local pid=1474743
++ local ticks
++ local wait_rc=0
++ '[' -n 1474743 ']'
++ for ticks in {1..50}
++ kill -0 1474743
++ break
++ kill -0 1474743
++ kill -0 1474743
++ wait 1474743
++ return 0
++ pid_a=
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results/shared-client-a.log
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results/shared-client-b.log
++ find /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared -mindepth 1 -maxdepth 1 -type d -empty -delete
++ rmdir /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared
+PHASE_COMPLETE shared
++ echo 'PHASE_COMPLETE shared'
++ cleanup
++ local rc=0
++ local mount pid
++ trap - EXIT
++ '[' 1 = 0 ']'
++ '[' 0 = 0 ']'
++ '[' -e /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-shared ']'
++ exit 0
++ scp -T -q -r iml310.nyp-lab.ms.com:/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results/. /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/
++ test -s /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/shared.results.jsonl
+++ wc -l
++ '[' 4 = 4 ']'
++ for name in "vbaurfs-probe-$mode-warm" "vbaurfs-probe-$mode-0" "vbaurfs-probe-$mode-1" "vbaurfs-probe-$mode-2" "vbaurfs-probe-$mode-3"
++ selection=writer0
++ '[' shared = shared ']'
++ selection=both
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-warm'\'' '\''1024'\'' '\''both'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-shared-warm.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-warm'\'' '\''1024'\'' '\''both'\'''
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-warm
++ '[' shared = separate ']'
++ for name in "vbaurfs-probe-$mode-warm" "vbaurfs-probe-$mode-0" "vbaurfs-probe-$mode-1" "vbaurfs-probe-$mode-2" "vbaurfs-probe-$mode-3"
++ selection=writer0
++ '[' shared = shared ']'
++ selection=both
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-0'\'' '\''1024'\'' '\''both'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-shared-0.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-0'\'' '\''1024'\'' '\''both'\'''
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-0
++ '[' shared = separate ']'
++ for name in "vbaurfs-probe-$mode-warm" "vbaurfs-probe-$mode-0" "vbaurfs-probe-$mode-1" "vbaurfs-probe-$mode-2" "vbaurfs-probe-$mode-3"
++ selection=writer0
++ '[' shared = shared ']'
++ selection=both
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-1'\'' '\''1024'\'' '\''both'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-shared-1.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-1'\'' '\''1024'\'' '\''both'\'''
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-1
++ '[' shared = separate ']'
++ for name in "vbaurfs-probe-$mode-warm" "vbaurfs-probe-$mode-0" "vbaurfs-probe-$mode-1" "vbaurfs-probe-$mode-2" "vbaurfs-probe-$mode-3"
++ selection=writer0
++ '[' shared = shared ']'
++ selection=both
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-2'\'' '\''1024'\'' '\''both'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-shared-2.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-2'\'' '\''1024'\'' '\''both'\'''
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-2
++ '[' shared = separate ']'
++ for name in "vbaurfs-probe-$mode-warm" "vbaurfs-probe-$mode-0" "vbaurfs-probe-$mode-1" "vbaurfs-probe-$mode-2" "vbaurfs-probe-$mode-3"
++ selection=writer0
++ '[' shared = shared ']'
++ selection=both
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-3'\'' '\''1024'\'' '\''both'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-shared-3.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-3'\'' '\''1024'\'' '\''both'\'''
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-3
++ '[' shared = separate ']'
++ for mode in single shared separate
++ echo 'PHASE_START separate'
+PHASE_START separate
++ timeout -k 10 240 ssh -T -o BatchMode=yes iml310.nyp-lab.ms.com 'bash -x '\''/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/run-mount-phase.sh'\''' /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe iml39.nyp-lab.ms.com 29741 /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token separate 1024 4
++ ssh -T -o BatchMode=yes iml310.nyp-lab.ms.com 'bash -x '\''/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/run-mount-phase.sh'\''' /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe iml39.nyp-lab.ms.com 29741 /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token separate 1024 4
++ set -euo pipefail
++ '[' 10 '!=' 10 ']'
++ client=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client
++ probe=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe
++ host=iml39.nyp-lab.ms.com
++ port=29741
++ work=/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate
++ out=/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results
++ token=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token
++ mode=separate
++ records=1024
++ reps=4
++ mkdir -p /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results
++ mount_a=/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-a
++ mount_b=/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-b
++ mkdir -p /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-b
++ pid_a=
++ pid_b=
++ cleaned=0
++ trap cleanup EXIT
++ trap 'exit 129' HUP
++ trap 'exit 130' INT
++ trap 'exit 143' TERM
++ pid_a=1475119
++ VBAURFS_METRICS=1
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:29741 --mount /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-a --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ pid_b=1475120
++ wait_count=0
++ mountpoint -q /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-a
++ VBAURFS_METRICS=1
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:29741 --mount /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-b --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ kill -0 1475119
++ kill -0 1475120
++ wait_count=1
++ '[' 1 = 200 ']'
++ sleep 0.1
++ mountpoint -q /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-a
++ mountpoint -q /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-b
++ stat -c %d /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-a
++ stat -c %d /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-b
++ mountpoint -q /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-a
++ mountpoint -q /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-b
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-b vbaurfs-probe-separate-warm 1024 separate --keep
++ :
++ (( rep=0 ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-b vbaurfs-probe-separate-0 1024 separate --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' separate 0 '{"mode":"separate","writers":2,"records_per_writer":1024,"wall_ns":207069142,"mib_per_second":154.537753}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-b vbaurfs-probe-separate-1 1024 separate --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' separate 1 '{"mode":"separate","writers":2,"records_per_writer":1024,"wall_ns":202289804,"mib_per_second":158.188892}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-b vbaurfs-probe-separate-2 1024 separate --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' separate 2 '{"mode":"separate","writers":2,"records_per_writer":1024,"wall_ns":191807249,"mib_per_second":166.834153}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --run /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-a /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-b vbaurfs-probe-separate-3 1024 separate --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' separate 3 '{"mode":"separate","writers":2,"records_per_writer":1024,"wall_ns":199079405,"mib_per_second":160.739882}'
++ (( ++rep ))
++ (( rep<reps ))
++ rm -f /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results/trial.json
+++ wc -l
++ '[' 4 = 4 ']'
++ cleaned=1
++ timeout 60 fusermount3 -u /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-b
++ reap_client 1475120
++ local pid=1475120
++ local ticks
++ local wait_rc=0
++ '[' -n 1475120 ']'
++ for ticks in {1..50}
++ kill -0 1475120
++ break
++ kill -0 1475120
++ kill -0 1475120
++ wait 1475120
++ return 0
++ pid_b=
++ timeout 60 fusermount3 -u /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate/mount-a
++ reap_client 1475119
++ local pid=1475119
++ local ticks
++ local wait_rc=0
++ '[' -n 1475119 ']'
++ for ticks in {1..50}
++ kill -0 1475119
++ break
++ kill -0 1475119
++ kill -0 1475119
++ wait 1475119
++ return 0
++ pid_a=
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results/separate-client-a.log
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results/separate-client-b.log
++ find /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate -mindepth 1 -maxdepth 1 -type d -empty -delete
++ rmdir /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate
+PHASE_COMPLETE separate
++ echo 'PHASE_COMPLETE separate'
++ cleanup
++ local rc=0
++ local mount pid
++ trap - EXIT
++ '[' 1 = 0 ']'
++ '[' 0 = 0 ']'
++ '[' -e /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/mounts-separate ']'
++ exit 0
++ scp -T -q -r iml310.nyp-lab.ms.com:/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.client/results/. /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/
++ test -s /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/separate.results.jsonl
+++ wc -l
++ '[' 4 = 4 ']'
++ for name in "vbaurfs-probe-$mode-warm" "vbaurfs-probe-$mode-0" "vbaurfs-probe-$mode-1" "vbaurfs-probe-$mode-2" "vbaurfs-probe-$mode-3"
++ selection=writer0
++ '[' separate = shared ']'
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-warm'\'' '\''1024'\'' '\''writer0'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-separate-warm.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-warm'\'' '\''1024'\'' '\''writer0'\'''
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-warm
++ '[' separate = separate ']'
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-warm.other'\'' '\''1024'\'' writer1'
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-separate-warm.other.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-warm.other'\'' '\''1024'\'' writer1'
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-warm.other
++ for name in "vbaurfs-probe-$mode-warm" "vbaurfs-probe-$mode-0" "vbaurfs-probe-$mode-1" "vbaurfs-probe-$mode-2" "vbaurfs-probe-$mode-3"
++ selection=writer0
++ '[' separate = shared ']'
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-0'\'' '\''1024'\'' '\''writer0'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-separate-0.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-0'\'' '\''1024'\'' '\''writer0'\'''
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-0
++ '[' separate = separate ']'
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-0.other'\'' '\''1024'\'' writer1'
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-separate-0.other.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-0.other'\'' '\''1024'\'' writer1'
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-0.other
++ for name in "vbaurfs-probe-$mode-warm" "vbaurfs-probe-$mode-0" "vbaurfs-probe-$mode-1" "vbaurfs-probe-$mode-2" "vbaurfs-probe-$mode-3"
++ selection=writer0
++ '[' separate = shared ']'
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-1'\'' '\''1024'\'' '\''writer0'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-separate-1.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-1'\'' '\''1024'\'' '\''writer0'\'''
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-1
++ '[' separate = separate ']'
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-1.other'\'' '\''1024'\'' writer1'
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-separate-1.other.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-1.other'\'' '\''1024'\'' writer1'
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-1.other
++ for name in "vbaurfs-probe-$mode-warm" "vbaurfs-probe-$mode-0" "vbaurfs-probe-$mode-1" "vbaurfs-probe-$mode-2" "vbaurfs-probe-$mode-3"
++ selection=writer0
++ '[' separate = shared ']'
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-2'\'' '\''1024'\'' '\''writer0'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-separate-2.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-2'\'' '\''1024'\'' '\''writer0'\'''
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-2
++ '[' separate = separate ']'
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-2.other'\'' '\''1024'\'' writer1'
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-separate-2.other.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-2.other'\'' '\''1024'\'' writer1'
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-2.other
++ for name in "vbaurfs-probe-$mode-warm" "vbaurfs-probe-$mode-0" "vbaurfs-probe-$mode-1" "vbaurfs-probe-$mode-2" "vbaurfs-probe-$mode-3"
++ selection=writer0
++ '[' separate = shared ']'
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-3'\'' '\''1024'\'' '\''writer0'\'''
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-separate-3.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-3'\'' '\''1024'\'' '\''writer0'\'''
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-3
++ '[' separate = separate ']'
++ timeout 90 ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-3.other'\'' '\''1024'\'' writer1'
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/vbaurfs-probe-separate-3.other.backend-verify.txt
++ ssh -T -o BatchMode=yes iml39.nyp-lab.ms.com '/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/append-probe --verify '\''/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-3.other'\'' '\''1024'\'' writer1'
+VERIFY_OK /dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-separate-3.other
++ cp /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe.cpp /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/append-probe.cpp.reference
++ scp -T -q iml39.nyp-lab.ms.com:/dev/shm/vbaurfs-concurrent-append.kges0i.candidate50us1.server/export/vbaurfs-probe-shared-warm /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/negative-control.bin
++ last=33554431
++ printf '\0'
++ dd of=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/negative-control.bin bs=1 seek=33554431 count=1 conv=notrunc status=none
++ scp -T -q /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/negative-control.bin iml310.nyp-lab.ms.com:/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/negative-control.bin
++ ssh -T -o BatchMode=yes iml310.nyp-lab.ms.com '/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/append-probe --verify '\''/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/negative-control.bin'\'' '\''1024'\'' both'
++ grep -F 'payload byte mismatch' /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/negative-control.log
++ printf 'NEGATIVE_CONTROL_REJECTED expected payload-byte mismatch\n'
++ tee -a /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/negative-control.log
+NEGATIVE_CONTROL_REJECTED expected payload-byte mismatch
++ for metrics in "$out"/shared-client-a.log "$out"/shared-client-b.log "$out"/single-client-a.log "$out"/separate-client-a.log "$out"/separate-client-b.log
++ grep -F client.append.retry_before_write /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/shared-client-a.log
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/retry-counters.txt
++ for metrics in "$out"/shared-client-a.log "$out"/shared-client-b.log "$out"/single-client-a.log "$out"/separate-client-a.log "$out"/separate-client-b.log
++ grep -F client.append.retry_before_write /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/shared-client-b.log
++ for metrics in "$out"/shared-client-a.log "$out"/shared-client-b.log "$out"/single-client-a.log "$out"/separate-client-a.log "$out"/separate-client-b.log
++ grep -F client.append.retry_before_write /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/single-client-a.log
+counter,client.append.retry_before_write,1,588,588,588
+counter,client.append.retry_before_write,1,293,293,293
++ true
++ for metrics in "$out"/shared-client-a.log "$out"/shared-client-b.log "$out"/single-client-a.log "$out"/separate-client-a.log "$out"/separate-client-b.log
++ grep -F client.append.retry_before_write /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/separate-client-a.log
++ true
++ for metrics in "$out"/shared-client-a.log "$out"/shared-client-b.log "$out"/single-client-a.log "$out"/separate-client-a.log "$out"/separate-client-b.log
++ grep -F client.append.retry_before_write /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/separate-client-b.log
++ true
+++ awk -F, '$2=="client.append.retry_before_write" {sum += $4} END {print sum + 0}' /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/shared-client-a.log /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/shared-client-b.log
++ same=881
+++ awk -F, '$2=="client.append.retry_before_write" {sum += $4} END {print sum + 0}' /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/single-client-a.log
++ single=0
+++ awk -F, '$2=="client.append.retry_before_write" {sum += $4} END {print sum + 0}' /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/separate-client-a.log /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/separate-client-b.log
++ separate=0
++ '[' 881 -gt 0 ']'
++ printf 'RETRY_TOTALS single=%s shared_same_file=%s separate_files=%s\n' 0 881 0
++ tee /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/results/retry-totals.txt
+RETRY_TOTALS single=0 shared_same_file=881 separate_files=0
++ printf 'CONCURRENT_BASELINE_COMPLETE root=%s\n' /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i
+CONCURRENT_BASELINE_COMPLETE root=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i

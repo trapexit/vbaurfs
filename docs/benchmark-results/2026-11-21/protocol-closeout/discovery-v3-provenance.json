@@ -1,0 +1,442 @@
+{
+  "kind": "Discovery-v3 source and workload provenance supplement",
+  "measured_client_sha256": "1407ee66db82e7bbe1311b5a6012b9d4ddc700995747a240c761913587107853",
+  "measured_server_sha256": "8c25c8c4b168210b729e4712a3499f4a4adff8dcd37cb3805303df4d5fc1ec38",
+  "measured_client_matches_retained_pristine_binary": true,
+  "after_overlap_fix_client_sha256": "a214bc6aec1cfc376d47af614f321f9ea6a0a12de83d1d247323609ff189b3dd",
+  "measured_source_archive_sha256": "db9b3cd3e0dec8d0458f7fcaa488847c5371eae97f32cc4fc56f9dcc9371b6ce",
+  "measured_source_contains_new_overlap_guard": false,
+  "source_archive_recorded_hash_matches_actual_bytes": true,
+  "measured_source_archive_member": "./current-source.tar inside discovery-v3-results.tar.gz",
+  "matrix_execution_config": {
+    "server": "iml39.nyp-lab.ms.com",
+    "client": "iml310.nyp-lab.ms.com",
+    "server_ip": "10.253.3.139",
+    "remote_root": "/dev/shm/vbaurfs-discovery-20261121T163002Z-1073742054-183862409",
+    "label": "discovery-v3",
+    "reps": "3",
+    "runtime_seconds": "5"
+  },
+  "total_measured_trials_excluding_warmup_and_capability_checks": 147,
+  "qd1_qd32_receipts_checked": 42,
+  "qd1_definition": "One synchronous FIO job, depth 1, direct=1, 10000 writes per repetition, end_fsync=0",
+  "qd32_definition": "One external libaio FIO job, depth 32, direct=1, five-second time_based run; not 32 jobs",
+  "all_qd1_qd32_single_job_and_error_zero": true,
+  "qd_samples": {
+    "randwrite-4k-qd1": {
+      "single_job": true,
+      "zero_job_errors": true,
+      "samples": [
+        {
+          "arm": "local",
+          "rep": 1,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "local",
+          "rep": 2,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "local",
+          "rep": 3,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "ssh373",
+          "rep": 1,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "ssh373",
+          "rep": 2,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "ssh373",
+          "rep": 3,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "ssh377",
+          "rep": 1,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "ssh377",
+          "rep": 2,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "ssh377",
+          "rep": 3,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "ssh377-uncached",
+          "rep": 1,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "ssh377-uncached",
+          "rep": 2,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "ssh377-uncached",
+          "rep": 3,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "ssh377x4",
+          "rep": 1,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "ssh377x4",
+          "rep": 2,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "ssh377x4",
+          "rep": 3,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "vb",
+          "rep": 1,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "vb",
+          "rep": 2,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "vb",
+          "rep": 3,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "vb-uncached",
+          "rep": 1,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "vb-uncached",
+          "rep": 2,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        },
+        {
+          "arm": "vb-uncached",
+          "rep": 3,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 40960000
+        }
+      ]
+    },
+    "randwrite-4k-qd32": {
+      "single_job": true,
+      "zero_job_errors": true,
+      "samples": [
+        {
+          "arm": "local",
+          "rep": 1,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 12915355648
+        },
+        {
+          "arm": "local",
+          "rep": 2,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 12516974592
+        },
+        {
+          "arm": "local",
+          "rep": 3,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 13075140608
+        },
+        {
+          "arm": "ssh373",
+          "rep": 1,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 35012608
+        },
+        {
+          "arm": "ssh373",
+          "rep": 2,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 51236864
+        },
+        {
+          "arm": "ssh373",
+          "rep": 3,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 63631360
+        },
+        {
+          "arm": "ssh377",
+          "rep": 1,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 35426304
+        },
+        {
+          "arm": "ssh377",
+          "rep": 2,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 50921472
+        },
+        {
+          "arm": "ssh377",
+          "rep": 3,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 62406656
+        },
+        {
+          "arm": "ssh377-uncached",
+          "rep": 1,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 667467776
+        },
+        {
+          "arm": "ssh377-uncached",
+          "rep": 2,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 46759936
+        },
+        {
+          "arm": "ssh377-uncached",
+          "rep": 3,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 60579840
+        },
+        {
+          "arm": "ssh377x4",
+          "rep": 1,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 171323392
+        },
+        {
+          "arm": "ssh377x4",
+          "rep": 2,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 48852992
+        },
+        {
+          "arm": "ssh377x4",
+          "rep": 3,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 61456384
+        },
+        {
+          "arm": "vb",
+          "rep": 1,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 148496384
+        },
+        {
+          "arm": "vb",
+          "rep": 2,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 148496384
+        },
+        {
+          "arm": "vb",
+          "rep": 3,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 151605248
+        },
+        {
+          "arm": "vb-uncached",
+          "rep": 1,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 142880768
+        },
+        {
+          "arm": "vb-uncached",
+          "rep": 2,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 149262336
+        },
+        {
+          "arm": "vb-uncached",
+          "rep": 3,
+          "job_count": 1,
+          "error": 0,
+          "bytes": 155021312
+        }
+      ]
+    }
+  },
+  "client_launch_reference_in_harness": "client_bin=${VB_CLIENT_BIN:-$r/base/build/vbaurfs-client}",
+  "rows": [
+    {
+      "workload": "append",
+      "vbaurfs_median": 76.37283342361451,
+      "vbaurfs_range": [
+        72.94019385623932,
+        84.28307541275025
+      ],
+      "sshfs_median": 329.6610041809082,
+      "sshfs_arm": "ssh373",
+      "sshfs_range": [
+        325.86079706382753,
+        347.2039107570648
+      ],
+      "ratio": 0.2316708147309512
+    },
+    {
+      "workload": "append-reopen",
+      "vbaurfs_median": 28.967770141601562,
+      "vbaurfs_range": [
+        28.775493050575257,
+        30.4701113986969
+      ],
+      "sshfs_median": 9.243364647865295,
+      "sshfs_arm": "ssh377-uncached",
+      "sshfs_range": [
+        8.989566311836242,
+        9.291496264457702
+      ],
+      "ratio": 3.13389888262079
+    },
+    {
+      "workload": "mmap-read",
+      "vbaurfs_median": 9386.522694587708,
+      "vbaurfs_range": [
+        8401.519695281982,
+        9481.503698348999
+      ],
+      "sshfs_median": 8147.970405578613,
+      "sshfs_arm": "ssh377",
+      "sshfs_range": [
+        8067.386522293091,
+        8939.812037467957
+      ],
+      "ratio": 1.1520074604297903
+    },
+    {
+      "workload": "randwrite-4k-qd1",
+      "vbaurfs_median": 29.151119232177734,
+      "vbaurfs_range": [
+        26.976863861083984,
+        29.37030029296875
+      ],
+      "sshfs_median": 107.90745830535889,
+      "sshfs_arm": "ssh377",
+      "sshfs_range": [
+        39.25879383087158,
+        108.80919170379639
+      ],
+      "ratio": 0.2701492527947907
+    },
+    {
+      "workload": "randwrite-4k-qd32",
+      "vbaurfs_median": 28.29514217376709,
+      "vbaurfs_range": [
+        28.29514217376709,
+        28.88751792907715
+      ],
+      "sshfs_median": 9.664178848266602,
+      "sshfs_arm": "ssh377",
+      "sshfs_range": [
+        6.736820220947266,
+        11.834484100341797
+      ],
+      "ratio": 2.9278371828603107
+    },
+    {
+      "workload": "sync-write",
+      "vbaurfs_median": 50.05610025691986,
+      "vbaurfs_range": [
+        49.72208705711365,
+        51.97547386169433
+      ],
+      "sshfs_median": 29.115742582321168,
+      "sshfs_arm": "ssh377",
+      "sshfs_range": [
+        28.1185382270813,
+        30.380334257125856
+      ],
+      "ratio": 1.7192108398194694
+    },
+    {
+      "workload": "warm-reread",
+      "vbaurfs_median": 4571.085782051086,
+      "vbaurfs_range": [
+        4413.917216300964,
+        4596.880623817444
+      ],
+      "sshfs_median": 1298.9402112960815,
+      "sshfs_arm": "ssh377-uncached",
+      "sshfs_range": [
+        1240.3519287109375,
+        1329.5340929031372
+      ],
+      "ratio": 3.519088671132954
+    }
+  ],
+  "interpretation_boundary": "This matrix predates the later overlap-admission correction. It is not a post-fix A/B comparison, and its rows are medians over three repetitions with raw ranges retained; no universal ranking or causality claim is made."
+}

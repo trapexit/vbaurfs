@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-25",
+  "candidate": "bounded server append-gate wait, 250 microseconds",
+  "source_scope": "src/server.cpp only in the candidate; client.cpp and connection_pool.cpp unchanged",
+  "server_workers": 16,
+  "client_hosts": ["iml310.nyp-lab.ms.com"],
+  "server_host": "iml39.nyp-lab.ms.com",
+  "client_mounts_per_arm": 2,
+  "server_listener": "resolved server IPv4 only, not 0.0.0.0",
+  "export_storage": "fresh host-local tmpfs for each arm",
+  "probe": {
+    "source": "docs/benchmark-results/2026-11-24/append-immediate-retry/harness/append-probe.cpp",
+    "open_flags": "O_WRONLY|O_CREAT|O_TRUNC|O_APPEND",
+    "record_bytes": 16384,
+    "records_per_writer_per_phase": 1024,
+    "warmups_per_mode": 1,
+    "measured_repetitions_per_mode": 4,
+    "modes": ["shared", "single"],
+    "backend_verification": "every writer sequence and every payload byte for every warmup and measured file",
+    "negative_control": "one corrupted byte in the final shared warmup payload must be rejected",
+    "wall_clock": "_start_gate release through joined writers; helper rate is not authoritative"
+  },
+  "metrics": {
+    "initial_comparison_enabled": true,
+    "scope": "metrics-on A/B only; collect client logs and final server CSV",
+    "production_scope_gate": "a passing candidate must also be checked with metrics disabled"
+  },
+  "pair_design": {
+    "pairs": 9,
+    "alternating_arm_order": true,
+    "candidate_modes": ["shared", "single"],
+    "placebo_modes": ["shared", "single"],
+    "placebo": "baseline server on both sides, with the identical client",
+    "planned_arms": 36,
+    "samples_per_arm_per_mode": 4,
+    "samples_per_series_side_per_mode": 36,
+    "statistics": "median of four trials per arm, then equal-weight per-pair B-minus-A medians",
+    "shared_rate_gain_basis": "median pooled candidate-B shared rate divided by median pooled candidate-A shared rate, minus one",
+    "wall_clock_source": "accepted JSON wall_ns, total logical payload bytes, verified backend contents"
+  },
+  "acceptance": {
+    "engagement": "candidate shared arms must execute server.write.append_gate.waits; report baseline and candidate retry counts and the reduction",
+    "shared_speed": "median shared throughput relative gain >= 1.5 percent, >= 8 of 9 positive pair deltas, and median shared pair delta strictly greater than the largest absolute placebo pair delta in shared mode",
+    "single_safety": "candidate must not regress against the same-binary single-mode placebo bound",
+    "correctness": "all payload verifications, corruption negative controls, and scoped process/mount cleanup must pass",
+    "metrics_reduction_gate": "shared busy-retry count reduced by at least 90 percent across accepted paired candidate comparisons",
+    "scope_limit": "no durability, O_SYNC, WAN, disk-backend, single-client sequential-write, or production-wide speedup claim"
+  }
+}

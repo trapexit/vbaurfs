@@ -1,0 +1,27 @@
+{
+  "scope": "runtime entries matching /dev/shm/vbaurfs-parity-impl.* only",
+  "hosts": {
+    "iml310.nyp-lab.ms.com": {
+      "leftover_runtime_roots": 0,
+      "leftover_executables": 0,
+      "leftover_mounts": 0,
+      "result": "SCOPED_CLEAN_OK"
+    },
+    "iml39.nyp-lab.ms.com": {
+      "leftover_runtime_roots": 0,
+      "leftover_executables": 0,
+      "leftover_mounts": 0,
+      "result": "SCOPED_CLEAN_OK"
+    }
+  },
+  "checks": "Exact-prefix /dev/shm root enumeration, /proc executable readlinks, and /proc/self/mounts after the final launcher completed; no destructive cleanup operation was performed during this verification.",
+  "final_launcher_status": {
+    "driver_rc": 0,
+    "analysis_rc": 0,
+    "collection_rc": 0,
+    "client_rescue_rc": 0,
+    "server_rescue_rc": 0,
+    "client_runtime_remove_rc": 0,
+    "server_runtime_remove_rc": 0
+  }
+}

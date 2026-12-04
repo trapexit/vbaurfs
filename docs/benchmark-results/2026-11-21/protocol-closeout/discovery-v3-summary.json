@@ -1,0 +1,204 @@
+{
+  "artifact": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-dominance.aSbcUq/discovery/results/discovery-v3/artifacts/discovery-v3",
+  "trial_order_sha256": "cb087ef8453e27871010d606c6f7a1a215d35854eab1c811d20a476fce0c9729",
+  "measured_trials_excluding_warmup_and_capability_checks": 147,
+  "reference_rule": "Strongest median across ssh373, ssh377, ssh377x4 and ssh377-uncached",
+  "rows": [
+    {
+      "workload": "append",
+      "unit": "MiB/s",
+      "vbaurfs_median": 76.37283342361451,
+      "vbaurfs_values": [
+        76.37283342361451,
+        72.94019385623932,
+        84.28307541275025
+      ],
+      "vbaurfs_range": [
+        72.94019385623932,
+        84.28307541275025
+      ],
+      "sshfs_arm": "ssh373",
+      "sshfs_median": 329.6610041809082,
+      "sshfs_values": [
+        325.86079706382753,
+        329.6610041809082,
+        347.2039107570648
+      ],
+      "sshfs_range": [
+        325.86079706382753,
+        347.2039107570648
+      ],
+      "ratio": 0.2316708147309512,
+      "vb_exceeds": false,
+      "vb_exceeds_reps": 0
+    },
+    {
+      "workload": "append-reopen",
+      "unit": "MiB/s",
+      "vbaurfs_median": 28.967770141601562,
+      "vbaurfs_values": [
+        28.775493050575257,
+        28.967770141601562,
+        30.4701113986969
+      ],
+      "vbaurfs_range": [
+        28.775493050575257,
+        30.4701113986969
+      ],
+      "sshfs_arm": "ssh377-uncached",
+      "sshfs_median": 9.243364647865295,
+      "sshfs_values": [
+        9.243364647865295,
+        9.291496264457702,
+        8.989566311836242
+      ],
+      "sshfs_range": [
+        8.989566311836242,
+        9.291496264457702
+      ],
+      "ratio": 3.13389888262079,
+      "vb_exceeds": true,
+      "vb_exceeds_reps": 3
+    },
+    {
+      "workload": "mmap-read",
+      "unit": "MiB/s",
+      "vbaurfs_median": 9386.522694587708,
+      "vbaurfs_values": [
+        9386.522694587708,
+        9481.503698348999,
+        8401.519695281982
+      ],
+      "vbaurfs_range": [
+        8401.519695281982,
+        9481.503698348999
+      ],
+      "sshfs_arm": "ssh377",
+      "sshfs_median": 8147.970405578613,
+      "sshfs_values": [
+        8939.812037467957,
+        8067.386522293091,
+        8147.970405578613
+      ],
+      "sshfs_range": [
+        8067.386522293091,
+        8939.812037467957
+      ],
+      "ratio": 1.1520074604297903,
+      "vb_exceeds": true,
+      "vb_exceeds_reps": 3
+    },
+    {
+      "workload": "randwrite-4k-qd1",
+      "unit": "MiB/s",
+      "vbaurfs_median": 29.151119232177734,
+      "vbaurfs_values": [
+        29.151119232177734,
+        26.976863861083984,
+        29.37030029296875
+      ],
+      "vbaurfs_range": [
+        26.976863861083984,
+        29.37030029296875
+      ],
+      "sshfs_arm": "ssh377",
+      "sshfs_median": 107.90745830535889,
+      "sshfs_values": [
+        39.25879383087158,
+        107.90745830535889,
+        108.80919170379639
+      ],
+      "sshfs_range": [
+        39.25879383087158,
+        108.80919170379639
+      ],
+      "ratio": 0.2701492527947907,
+      "vb_exceeds": false,
+      "vb_exceeds_reps": 0
+    },
+    {
+      "workload": "randwrite-4k-qd32",
+      "unit": "MiB/s",
+      "vbaurfs_median": 28.29514217376709,
+      "vbaurfs_values": [
+        28.29514217376709,
+        28.29514217376709,
+        28.88751792907715
+      ],
+      "vbaurfs_range": [
+        28.29514217376709,
+        28.88751792907715
+      ],
+      "sshfs_arm": "ssh377",
+      "sshfs_median": 9.664178848266602,
+      "sshfs_values": [
+        6.736820220947266,
+        9.664178848266602,
+        11.834484100341797
+      ],
+      "sshfs_range": [
+        6.736820220947266,
+        11.834484100341797
+      ],
+      "ratio": 2.9278371828603107,
+      "vb_exceeds": true,
+      "vb_exceeds_reps": 3
+    },
+    {
+      "workload": "sync-write",
+      "unit": "MiB/s",
+      "vbaurfs_median": 50.05610025691986,
+      "vbaurfs_values": [
+        51.97547386169433,
+        49.72208705711365,
+        50.05610025691986
+      ],
+      "vbaurfs_range": [
+        49.72208705711365,
+        51.97547386169433
+      ],
+      "sshfs_arm": "ssh377",
+      "sshfs_median": 29.115742582321168,
+      "sshfs_values": [
+        28.1185382270813,
+        30.380334257125856,
+        29.115742582321168
+      ],
+      "sshfs_range": [
+        28.1185382270813,
+        30.380334257125856
+      ],
+      "ratio": 1.7192108398194694,
+      "vb_exceeds": true,
+      "vb_exceeds_reps": 3
+    },
+    {
+      "workload": "warm-reread",
+      "unit": "MiB/s",
+      "vbaurfs_median": 4571.085782051086,
+      "vbaurfs_values": [
+        4596.880623817444,
+        4571.085782051086,
+        4413.917216300964
+      ],
+      "vbaurfs_range": [
+        4413.917216300964,
+        4596.880623817444
+      ],
+      "sshfs_arm": "ssh377-uncached",
+      "sshfs_median": 1298.9402112960815,
+      "sshfs_values": [
+        1298.9402112960815,
+        1240.3519287109375,
+        1329.5340929031372
+      ],
+      "sshfs_range": [
+        1240.3519287109375,
+        1329.5340929031372
+      ],
+      "ratio": 3.519088671132954,
+      "vb_exceeds": true,
+      "vb_exceeds_reps": 3
+    }
+  ]
+}

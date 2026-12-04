@@ -1,0 +1,22 @@
+Candidate outer controller status
+================================
+Label: loadgate-controlled-full
+Observed tool return code: 0
+Observed controller output: FULL_MATRIX_EXIT=0
+
+The outer tool invocation ran the preserved run-loadgate-comparison.sh controller
+(script SHA-256 515e1196a9fd3c055932c894696dbbabfef003969e827cd0c5b05be0809bd47e),
+redirected its stdout and stderr to loadgate-controlled-full.corrected.stdout-stderr.log,
+and printed FULL_MATRIX_EXIT=0 after its successful zero return. The process return
+code was observed directly in the tool completion receipt.
+
+The controller's inner harness status is separately preserved at
+../harness-logs/loadgate-controlled-full.exit-status.txt and is 0. The redirected
+stdout/stderr receipt ends with validated_fio_receipts=205,
+validated_metadata_receipts=40, and the COMPARISON_COMPLETE marker for this label.
+Selected frozen server: snapshot/build/vbaurfs-server (source inputs.txt records this
+path). 
+This bundle's top-level ../exit-status.txt records that directly observed zero return.
+It was supplied by this offline packaging step because the invoking shell did not
+create the legacy outer status file. No performance measurement was rerun or edited,
+and the original scratch capture was not modified to supply this receipt.

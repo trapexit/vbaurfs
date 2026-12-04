@@ -1,0 +1,11 @@
+--- original/tools/test-deferred-write-error.sh
++++ staged/tools/test-deferred-write-error.sh
+@@ -45,7 +45,7 @@
+   exit 77
+ fi
+ 
+-SERVER_WRAPPER=$(mktemp /tmp/vbaurfs-deferred-srv.XXXXXX.sh)
++SERVER_WRAPPER=$(mktemp "${TMPDIR:-/tmp}/vbaurfs-deferred-srv.XXXXXX.sh")
+ cat > "$SERVER_WRAPPER" <<WRAPEOF
+ #!/usr/bin/env bash
+ trap '' XFSZ

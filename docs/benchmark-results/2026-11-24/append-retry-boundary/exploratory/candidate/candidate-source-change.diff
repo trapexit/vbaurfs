@@ -1,0 +1,11 @@
+--- /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-base.b35006f5/source/src/client.cpp	2026-11-22 22:05:09.000000000 -0500
++++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/control-client-build/src/client.cpp	2026-11-24 02:05:13.548202000 -0500
+@@ -1718,7 +1718,7 @@
+         if(wrote != 0)
+           throw RpcError(EIO,"busy append response reported committed data");
+         metric_count("client.append.retry_before_write",1);
+-        std::this_thread::sleep_for(std::chrono::milliseconds(1));
++        std::this_thread::sleep_for(std::chrono::microseconds(50));
+       }
+   }
+ 

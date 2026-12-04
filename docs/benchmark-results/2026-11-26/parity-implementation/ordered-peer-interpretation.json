@@ -1,0 +1,13 @@
+{
+  "source": "results.json",
+  "scope": "Interpretation of the one authorized long QD32 run; raw measurements and five-percent descriptive fields are unchanged",
+  "ordered_write_iops_by_rep": {
+    "vb-default": [59642.147, 59582.920, 57636.888, 57251.908, 60240.964],
+    "vb-d32-t4": [86206.897, 88495.575, 85592.011, 89418.778, 88626.292],
+    "ssh-x4": [70093.458, 716.983, 121212.121, 111731.844, 122950.820],
+    "ssh-default": [74719.801, 733.263, 114942.529, 123966.942, 115384.615]
+  },
+  "observation": "Both ssh arms changed markedly across repetitions, including a shared severe slowdown in rep 1, rather than having one isolated outlier. Both vbaurfs write-IOPS series remained comparatively flat.",
+  "interpretation": "QD32 peer parity remains unresolved. The approximately -20% t4-versus-ssh-x4 paired median is descriptive of these five rounds only and must not be presented as a stable performance deficit; paired medians mix changing peer behavior. The five-percent band is descriptive only, not an equivalence or parity verdict.",
+  "unchanged": "All trials, slow peers, medians, ranges, balanced per-rep directions, CRC results, and no-retry cleanup receipts are retained. No further lab workload was run."
+}

@@ -1,0 +1,790 @@
+{
+  "schema": "vbaurfs-interleave-read-attribution-v1",
+  "analysis_date": "2026-11-21",
+  "root": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7",
+  "source_parser": "probe/interleave-read01.sh",
+  "scope": "Four fresh interleaved QD32 random-read pairs (eight cases) only.",
+  "execution_order_rule": "Derived per pair by sorting the qd32 trial-order.jsonl records by start_epoch_ns: pairs 1 and 3 ran base then candidate; pairs 2 and 4 ran candidate then base.",
+  "execution_order_provenance": "Observed case-receipt start_epoch_ns timestamps, not loop parity or the prior analysis brief.",
+  "units": {
+    "duration_us": "Each *_us mean is CSV total_ns / count / 1000. _us denotes microseconds; 1000 us = 1 ms.",
+    "response_queue_depth": "mean = CSV total / count; dimensionless queue entries.",
+    "iops": "fio read.iops, unscaled I/O operations per second.",
+    "loadavg": "Verbatim trial-order loadavg captured for the fio trial.",
+    "direct_send": "mean_us covers all direct response opcodes, dominated by ReadFH; its count equals all_direct_frames, not ReadFH direct_frames alone. Base is null because the CSV has no direct_send_ns row."
+  },
+  "metrics_provenance": {
+    "artifact_run_byte_identity_verified_for_all_cases": true,
+    "snapshot_after_trial_end_verified_for_all_cases": true,
+    "counter_identity_verified_for_all_cases": "all per-op direct_frames + server.response.enqueued == server.scheduler.batch_enqueued == sum(dispatch requests); direct_send_ns.count == all per-op direct_frames.",
+    "unavailable_marker_interpretation": "The artifact server-metrics.unavailable marker records post-teardown unavailability, but a final artifact server-metrics.csv is present and byte-identical to the run copy for every case; consumed metrics are not missing."
+  },
+  "coverage": {
+    "pairs": 4,
+    "cases": 8,
+    "completed_random_reads": 80000,
+    "base_direct_frames": 0,
+    "candidate_direct_frames": 39696,
+    "candidate_direct_frames_all_cases_nonzero": true,
+    "base_direct_frames_all_cases_zero": true
+  },
+  "pairs": [
+    {
+      "pair": 1,
+      "execution_order": [
+        "base",
+        "candidate"
+      ],
+      "base": {
+        "label": "interleave-read02-base-r1",
+        "arm": "base",
+        "pair": 1,
+        "iops": 257.287673,
+        "read_fh_requests": 10000,
+        "completed_random_reads": 10000,
+        "iodepth_32_percent": 99.69,
+        "direct_frames": 0,
+        "all_direct_frames": 0,
+        "enqueued": 10063,
+        "non_direct_read_fh_requests": 10000,
+        "pread_handle": {
+          "count": 10000,
+          "total_ns": 155279467025,
+          "min_us": 1576.558,
+          "max_us": 732518.489,
+          "mean_us": 15527.946702500001
+        },
+        "read_fh_dispatch": {
+          "count": 10000,
+          "total_ns": 155297461144,
+          "min_us": 1578.449,
+          "max_us": 732521.321,
+          "mean_us": 15529.746114399999
+        },
+        "read_fh_worker": {
+          "count": 10000,
+          "total_ns": 155309481655,
+          "min_us": 1579.887,
+          "max_us": 732523.817,
+          "mean_us": 15530.9481655
+        },
+        "direct_send": null,
+        "frontend_read_to_submit": {
+          "count": 9879,
+          "total_ns": 32503468,
+          "min_us": 0.905,
+          "max_us": 80.208,
+          "mean_us": 3.2901577082700677
+        },
+        "response_queue_depth": {
+          "count": 9530,
+          "total": 10058,
+          "mean": 1.0554039874081846
+        },
+        "loadavg": "5.18 4.21 3.97",
+        "server": {
+          "executable": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/base/vbaurfs-server",
+          "sha256": "6a3bbd52fb4a2a84586a726b4f16ed508aea9c00ec0c95effbb6c930b487fa55",
+          "shared_export_root": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/export",
+          "listen": "10.253.3.139:61705"
+        },
+        "inputs": {
+          "fio": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r1/receipts/fio/randread-4k-qd32-vb-r1.json",
+            "sha256": "4bf040b56489606ab154f261a856dd84b4ffa3d54e8a869376e7de201b9ccbac"
+          },
+          "metrics": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r1/server-metrics.csv",
+            "sha256": "25ec773a745dc399f108cbeb7ece45ea1f267c47d715a66a0fec0657412d9fb6"
+          },
+          "trial_order": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r1/receipts/trial-order.jsonl",
+            "sha256": "b4979ffb776f9475048d68a26d266a124ef02693877434a8d4ac1c484ec75f4a"
+          },
+          "config": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r1/runtime/config.txt",
+            "sha256": "dbabc6b3d5e268c53d8aaa8204493d97695dff0cbfbd3615b238251ef54c794d"
+          },
+          "server_argv": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r1/runtime/server.argv",
+            "sha256": "27b0c0eac6b206e488640baceeb472adebd6e8a56b6daa0836e85506cbe8bfeb"
+          },
+          "server_hashes": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r1/runtime/server-hashes.txt",
+            "sha256": "3cf2e8264eb24d4b4ab9aa7428b7aea950b0831f11fdcda3b979e108c124335d"
+          }
+        }
+      },
+      "candidate": {
+        "label": "interleave-read02-candidate-r1",
+        "arm": "candidate",
+        "pair": 1,
+        "iops": 450.045005,
+        "read_fh_requests": 10000,
+        "completed_random_reads": 10000,
+        "iodepth_32_percent": 99.69,
+        "direct_frames": 9916,
+        "all_direct_frames": 9979,
+        "enqueued": 84,
+        "non_direct_read_fh_requests": 84,
+        "pread_handle": {
+          "count": 10000,
+          "total_ns": 88563776091,
+          "min_us": 1547.374,
+          "max_us": 525429.891,
+          "mean_us": 8856.3776091
+        },
+        "read_fh_dispatch": {
+          "count": 10000,
+          "total_ns": 88582488381,
+          "min_us": 1549.187,
+          "max_us": 525431.977,
+          "mean_us": 8858.248838099998
+        },
+        "read_fh_worker": {
+          "count": 10000,
+          "total_ns": 88594411781,
+          "min_us": 1550.789,
+          "max_us": 525433.689,
+          "mean_us": 8859.4411781
+        },
+        "direct_send": {
+          "count": 9979,
+          "total_ns": 186632154,
+          "min_us": 8.173,
+          "max_us": 180.852,
+          "mean_us": 18.702490630323677
+        },
+        "frontend_read_to_submit": {
+          "count": 9999,
+          "total_ns": 32072229,
+          "min_us": 1.38,
+          "max_us": 81.795,
+          "mean_us": 3.2075436543654363
+        },
+        "response_queue_depth": {
+          "count": 9510,
+          "total": 156,
+          "mean": 0.016403785488958992
+        },
+        "loadavg": "5.23 4.33 4.02",
+        "server": {
+          "executable": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/candidate/vbaurfs-server",
+          "sha256": "7aaa46a005b538cd9e087cfb20e34852777e4fd9a711aac752725a17150dccff",
+          "shared_export_root": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/export",
+          "listen": "10.253.3.139:51573"
+        },
+        "inputs": {
+          "fio": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r1/receipts/fio/randread-4k-qd32-vb-r1.json",
+            "sha256": "d83dd96d64f27d2ae3565bb96a01cfbca365b5281d9c2b788c25e4eeda037ca0"
+          },
+          "metrics": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r1/server-metrics.csv",
+            "sha256": "65eb80bf212d9e8bf6289245b5e0291d4d42a0f6300cdc287776361487417052"
+          },
+          "trial_order": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r1/receipts/trial-order.jsonl",
+            "sha256": "ab51ed5bf558dc6c30e72c386d841b7fc4ba29b03dbad0819b081bf0f11cf6fd"
+          },
+          "config": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r1/runtime/config.txt",
+            "sha256": "2ae272d20af89ff22ca25a596e3f40fcb59b10562580de78873cd86da76b4631"
+          },
+          "server_argv": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r1/runtime/server.argv",
+            "sha256": "c3a99743e41d86795b2a4bae702e29f552c1e88a04994e0e105a4deae0264de5"
+          },
+          "server_hashes": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r1/runtime/server-hashes.txt",
+            "sha256": "21b229760f1177a880ecbd3ed4147beeae4cec4a96e345dea18697029ee5f3fe"
+          }
+        }
+      },
+      "candidate_base_iops_ratio": 1.7491899232964807,
+      "candidate_minus_base_iops": 192.75733200000002
+    },
+    {
+      "pair": 2,
+      "execution_order": [
+        "candidate",
+        "base"
+      ],
+      "base": {
+        "label": "interleave-read02-base-r2",
+        "arm": "base",
+        "pair": 2,
+        "iops": 146.119789,
+        "read_fh_requests": 10000,
+        "completed_random_reads": 10000,
+        "iodepth_32_percent": 99.69,
+        "direct_frames": 0,
+        "all_direct_frames": 0,
+        "enqueued": 10061,
+        "non_direct_read_fh_requests": 10000,
+        "pread_handle": {
+          "count": 10000,
+          "total_ns": 273487302927,
+          "min_us": 1605.832,
+          "max_us": 1021922.393,
+          "mean_us": 27348.730292700002
+        },
+        "read_fh_dispatch": {
+          "count": 10000,
+          "total_ns": 273505105007,
+          "min_us": 1607.575,
+          "max_us": 1021925.288,
+          "mean_us": 27350.510500700002
+        },
+        "read_fh_worker": {
+          "count": 10000,
+          "total_ns": 273517880783,
+          "min_us": 1608.974,
+          "max_us": 1021927.767,
+          "mean_us": 27351.7880783
+        },
+        "direct_send": null,
+        "frontend_read_to_submit": {
+          "count": 10002,
+          "total_ns": 30665339,
+          "min_us": 0.404,
+          "max_us": 80.877,
+          "mean_us": 3.0659207158568287
+        },
+        "response_queue_depth": {
+          "count": 9587,
+          "total": 10050,
+          "mean": 1.0482945655575258
+        },
+        "loadavg": "4.19 4.39 4.23",
+        "server": {
+          "executable": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/base/vbaurfs-server",
+          "sha256": "6a3bbd52fb4a2a84586a726b4f16ed508aea9c00ec0c95effbb6c930b487fa55",
+          "shared_export_root": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/export",
+          "listen": "10.253.3.139:35471"
+        },
+        "inputs": {
+          "fio": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r2/receipts/fio/randread-4k-qd32-vb-r1.json",
+            "sha256": "12f847a85fe6f1dc27acc42c0c4e6ef830d9762c45247e478d7a42a3550c5272"
+          },
+          "metrics": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r2/server-metrics.csv",
+            "sha256": "a47b50e4c4847303692288fc65b81c3bec41f10cf3b3ce693bd6d311eb35632b"
+          },
+          "trial_order": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r2/receipts/trial-order.jsonl",
+            "sha256": "adb34d586d0007694a6204688d0cd6255735871175ab3fd24bdf04042a548b51"
+          },
+          "config": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r2/runtime/config.txt",
+            "sha256": "b1768ac970f6d557a2b54802ffeb335ec9cb639a8e7695ff262ce3902581b814"
+          },
+          "server_argv": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r2/runtime/server.argv",
+            "sha256": "72340817df8d2df95f13d2a8b3d5ed567e080217e19253e3d163e086847b4522"
+          },
+          "server_hashes": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r2/runtime/server-hashes.txt",
+            "sha256": "3cf2e8264eb24d4b4ab9aa7428b7aea950b0831f11fdcda3b979e108c124335d"
+          }
+        }
+      },
+      "candidate": {
+        "label": "interleave-read02-candidate-r2",
+        "arm": "candidate",
+        "pair": 2,
+        "iops": 357.015352,
+        "read_fh_requests": 10000,
+        "completed_random_reads": 10000,
+        "iodepth_32_percent": 99.69,
+        "direct_frames": 9986,
+        "all_direct_frames": 10047,
+        "enqueued": 14,
+        "non_direct_read_fh_requests": 14,
+        "pread_handle": {
+          "count": 10000,
+          "total_ns": 111759466880,
+          "min_us": 1577.069,
+          "max_us": 551412.202,
+          "mean_us": 11175.946688
+        },
+        "read_fh_dispatch": {
+          "count": 10000,
+          "total_ns": 111776917686,
+          "min_us": 1579.134,
+          "max_us": 551414.036,
+          "mean_us": 11177.6917686
+        },
+        "read_fh_worker": {
+          "count": 10000,
+          "total_ns": 111788644094,
+          "min_us": 1580.668,
+          "max_us": 551415.525,
+          "mean_us": 11178.8644094
+        },
+        "direct_send": {
+          "count": 10047,
+          "total_ns": 183739583,
+          "min_us": 8.548,
+          "max_us": 119.643,
+          "mean_us": 18.288004678013337
+        },
+        "frontend_read_to_submit": {
+          "count": 10020,
+          "total_ns": 29229721,
+          "min_us": 1.24,
+          "max_us": 577.723,
+          "mean_us": 2.9171378243512973
+        },
+        "response_queue_depth": {
+          "count": 9429,
+          "total": 28,
+          "mean": 0.002969561989606533
+        },
+        "loadavg": "5.02 4.59 4.18",
+        "server": {
+          "executable": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/candidate/vbaurfs-server",
+          "sha256": "7aaa46a005b538cd9e087cfb20e34852777e4fd9a711aac752725a17150dccff",
+          "shared_export_root": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/export",
+          "listen": "10.253.3.139:59031"
+        },
+        "inputs": {
+          "fio": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r2/receipts/fio/randread-4k-qd32-vb-r1.json",
+            "sha256": "e9e2867259c55e081de249425c8330eedd2c5389fd78a36af9313e85270749ab"
+          },
+          "metrics": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r2/server-metrics.csv",
+            "sha256": "d10d6f54aafc372f6a2c2877624cce44b12205584bad20da7d930097be9e7643"
+          },
+          "trial_order": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r2/receipts/trial-order.jsonl",
+            "sha256": "c3101f5c641a89bb830b6c302ffe4ccd135c917d8f3871d1b5d9ed820e48398f"
+          },
+          "config": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r2/runtime/config.txt",
+            "sha256": "1759e5eca7ba9670a647f9904b19d59f764da8460c0112e8663ca475a71e589e"
+          },
+          "server_argv": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r2/runtime/server.argv",
+            "sha256": "53fda59e2df1cf1b18dbcf7e39bc38b6fa7a01fdd925a7233c9b18dd81570d0a"
+          },
+          "server_hashes": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r2/runtime/server-hashes.txt",
+            "sha256": "21b229760f1177a880ecbd3ed4147beeae4cec4a96e345dea18697029ee5f3fe"
+          }
+        }
+      },
+      "candidate_base_iops_ratio": 2.4433059645329767,
+      "candidate_minus_base_iops": 210.895563
+    },
+    {
+      "pair": 3,
+      "execution_order": [
+        "base",
+        "candidate"
+      ],
+      "base": {
+        "label": "interleave-read02-base-r3",
+        "arm": "base",
+        "pair": 3,
+        "iops": 721.292556,
+        "read_fh_requests": 10000,
+        "completed_random_reads": 10000,
+        "iodepth_32_percent": 99.69,
+        "direct_frames": 0,
+        "all_direct_frames": 0,
+        "enqueued": 10061,
+        "non_direct_read_fh_requests": 10000,
+        "pread_handle": {
+          "count": 10000,
+          "total_ns": 55259646499,
+          "min_us": 1570.344,
+          "max_us": 135501.875,
+          "mean_us": 5525.9646499
+        },
+        "read_fh_dispatch": {
+          "count": 10000,
+          "total_ns": 55276520258,
+          "min_us": 1572.184,
+          "max_us": 135503.554,
+          "mean_us": 5527.6520258
+        },
+        "read_fh_worker": {
+          "count": 10000,
+          "total_ns": 55287773719,
+          "min_us": 1573.204,
+          "max_us": 135505.247,
+          "mean_us": 5528.7773719
+        },
+        "direct_send": null,
+        "frontend_read_to_submit": {
+          "count": 9966,
+          "total_ns": 33891498,
+          "min_us": 1.273,
+          "max_us": 76.68,
+          "mean_us": 3.4007122215532815
+        },
+        "response_queue_depth": {
+          "count": 9602,
+          "total": 10053,
+          "mean": 1.0469693813788794
+        },
+        "loadavg": "3.81 4.29 4.20",
+        "server": {
+          "executable": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/base/vbaurfs-server",
+          "sha256": "6a3bbd52fb4a2a84586a726b4f16ed508aea9c00ec0c95effbb6c930b487fa55",
+          "shared_export_root": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/export",
+          "listen": "10.253.3.139:42807"
+        },
+        "inputs": {
+          "fio": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r3/receipts/fio/randread-4k-qd32-vb-r1.json",
+            "sha256": "99344bda4bcbcbbd42e681e27194d3123f8d41cd8148b9e999338999f23a4c67"
+          },
+          "metrics": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r3/server-metrics.csv",
+            "sha256": "d9ab24230fc28e22f6a694999ba99b4f23fff57129f80e9960d8c61c6dba3e17"
+          },
+          "trial_order": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r3/receipts/trial-order.jsonl",
+            "sha256": "a275105047ace8c4d61989cd188c082e8ef3e7032301d4e963ad5a7373f826d3"
+          },
+          "config": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r3/runtime/config.txt",
+            "sha256": "2e3eae74d038456d58bbb4c26bd40dd7065ec1b5052a552a5cbbccde705f9195"
+          },
+          "server_argv": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r3/runtime/server.argv",
+            "sha256": "a07ac6a6926a0ba41e8d4473231b339baacbb0e5c260cc1d1575e557db711a85"
+          },
+          "server_hashes": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r3/runtime/server-hashes.txt",
+            "sha256": "3cf2e8264eb24d4b4ab9aa7428b7aea950b0831f11fdcda3b979e108c124335d"
+          }
+        }
+      },
+      "candidate": {
+        "label": "interleave-read02-candidate-r3",
+        "arm": "candidate",
+        "pair": 3,
+        "iops": 2356.267672,
+        "read_fh_requests": 10000,
+        "completed_random_reads": 10000,
+        "iodepth_32_percent": 99.69,
+        "direct_frames": 9910,
+        "all_direct_frames": 9971,
+        "enqueued": 90,
+        "non_direct_read_fh_requests": 90,
+        "pread_handle": {
+          "count": 10000,
+          "total_ns": 16671959239,
+          "min_us": 1556.266,
+          "max_us": 6950.685,
+          "mean_us": 1667.1959239
+        },
+        "read_fh_dispatch": {
+          "count": 10000,
+          "total_ns": 16689603531,
+          "min_us": 1558.167,
+          "max_us": 6952.912,
+          "mean_us": 1668.9603531
+        },
+        "read_fh_worker": {
+          "count": 10000,
+          "total_ns": 16701109777,
+          "min_us": 1559.608,
+          "max_us": 6954.565,
+          "mean_us": 1670.1109777
+        },
+        "direct_send": {
+          "count": 9971,
+          "total_ns": 180737727,
+          "min_us": 7.977,
+          "max_us": 115.36,
+          "mean_us": 18.126339083341694
+        },
+        "frontend_read_to_submit": {
+          "count": 10003,
+          "total_ns": 29524049,
+          "min_us": 1.23,
+          "max_us": 46.583,
+          "mean_us": 2.95151944416675
+        },
+        "response_queue_depth": {
+          "count": 9422,
+          "total": 168,
+          "mean": 0.017830609212481426
+        },
+        "loadavg": "14.41 6.46 4.90",
+        "server": {
+          "executable": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/candidate/vbaurfs-server",
+          "sha256": "7aaa46a005b538cd9e087cfb20e34852777e4fd9a711aac752725a17150dccff",
+          "shared_export_root": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/export",
+          "listen": "10.253.3.139:61231"
+        },
+        "inputs": {
+          "fio": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r3/receipts/fio/randread-4k-qd32-vb-r1.json",
+            "sha256": "08c8d1200ae47dc535094833255ca83f57f1146c6df842be495b6843c225a001"
+          },
+          "metrics": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r3/server-metrics.csv",
+            "sha256": "c5addd1a27be6e31e01b34b0c1620c559b6cd5a1c18e1d640f62aaa3a4e0b482"
+          },
+          "trial_order": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r3/receipts/trial-order.jsonl",
+            "sha256": "479d7f0c9bc6cf78541e1825e0700f7af80ab4a6734e7e5bfdc4773fb96dc093"
+          },
+          "config": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r3/runtime/config.txt",
+            "sha256": "217665466986236bc767b3d150ad85bd336bc07a59e747fda8ea0b444e79ec38"
+          },
+          "server_argv": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r3/runtime/server.argv",
+            "sha256": "37959429996f81fb87b230d3d6cff475ac865746a134a9eebc2cac5fa9996d4d"
+          },
+          "server_hashes": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r3/runtime/server-hashes.txt",
+            "sha256": "21b229760f1177a880ecbd3ed4147beeae4cec4a96e345dea18697029ee5f3fe"
+          }
+        }
+      },
+      "candidate_base_iops_ratio": 3.2667295016420494,
+      "candidate_minus_base_iops": 1634.975116
+    },
+    {
+      "pair": 4,
+      "execution_order": [
+        "candidate",
+        "base"
+      ],
+      "base": {
+        "label": "interleave-read02-base-r4",
+        "arm": "base",
+        "pair": 4,
+        "iops": 2364.625207,
+        "read_fh_requests": 10000,
+        "completed_random_reads": 10000,
+        "iodepth_32_percent": 99.69,
+        "direct_frames": 0,
+        "all_direct_frames": 0,
+        "enqueued": 10061,
+        "non_direct_read_fh_requests": 10000,
+        "pread_handle": {
+          "count": 10000,
+          "total_ns": 16646165956,
+          "min_us": 1544.555,
+          "max_us": 4099.009,
+          "mean_us": 1664.6165956
+        },
+        "read_fh_dispatch": {
+          "count": 10000,
+          "total_ns": 16664004346,
+          "min_us": 1546.454,
+          "max_us": 4100.961,
+          "mean_us": 1666.4004346
+        },
+        "read_fh_worker": {
+          "count": 10000,
+          "total_ns": 16675058145,
+          "min_us": 1548.43,
+          "max_us": 4102.562,
+          "mean_us": 1667.5058145
+        },
+        "direct_send": null,
+        "frontend_read_to_submit": {
+          "count": 10015,
+          "total_ns": 35890218,
+          "min_us": 1.419,
+          "max_us": 54.3,
+          "mean_us": 3.5836463305042434
+        },
+        "response_queue_depth": {
+          "count": 9724,
+          "total": 10058,
+          "mean": 1.0343480049362401
+        },
+        "loadavg": "19.73 8.42 5.61",
+        "server": {
+          "executable": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/base/vbaurfs-server",
+          "sha256": "6a3bbd52fb4a2a84586a726b4f16ed508aea9c00ec0c95effbb6c930b487fa55",
+          "shared_export_root": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/export",
+          "listen": "10.253.3.139:57951"
+        },
+        "inputs": {
+          "fio": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r4/receipts/fio/randread-4k-qd32-vb-r1.json",
+            "sha256": "df3a59093f2863ddf7051a0aa2c846dafcff0822dce7d55ed79650c01312e389"
+          },
+          "metrics": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r4/server-metrics.csv",
+            "sha256": "b4ef705f4ba8eba87fae0d149627950b4a6e4c75f43415e5ae35db47a2904fda"
+          },
+          "trial_order": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r4/receipts/trial-order.jsonl",
+            "sha256": "1aeb40c76abe7d39b0f09ebb176c88dfc535306e0c99fbb0583bd0d253ff81c1"
+          },
+          "config": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r4/runtime/config.txt",
+            "sha256": "2cb26920ba015c28acf98fd28f8fbcf0d252b45e93b0d6a80a0f11f4d7c3d9d9"
+          },
+          "server_argv": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r4/runtime/server.argv",
+            "sha256": "ce2daa5a13eca42c3598347d4334156a68bebbf17c87eb0f320176a79f596c94"
+          },
+          "server_hashes": {
+            "path": "complete-comparison/artifacts/interleave-read02-base-r4/runtime/server-hashes.txt",
+            "sha256": "3cf2e8264eb24d4b4ab9aa7428b7aea950b0831f11fdcda3b979e108c124335d"
+          }
+        }
+      },
+      "candidate": {
+        "label": "interleave-read02-candidate-r4",
+        "arm": "candidate",
+        "pair": 4,
+        "iops": 2341.372044,
+        "read_fh_requests": 10000,
+        "completed_random_reads": 10000,
+        "iodepth_32_percent": 99.69,
+        "direct_frames": 9884,
+        "all_direct_frames": 9945,
+        "enqueued": 116,
+        "non_direct_read_fh_requests": 116,
+        "pread_handle": {
+          "count": 10000,
+          "total_ns": 16756801927,
+          "min_us": 1563.079,
+          "max_us": 11475.97,
+          "mean_us": 1675.6801927
+        },
+        "read_fh_dispatch": {
+          "count": 10000,
+          "total_ns": 16777248705,
+          "min_us": 1564.916,
+          "max_us": 11478.076,
+          "mean_us": 1677.7248705
+        },
+        "read_fh_worker": {
+          "count": 10000,
+          "total_ns": 16789951758,
+          "min_us": 1566.507,
+          "max_us": 11479.996,
+          "mean_us": 1678.9951758000002
+        },
+        "direct_send": {
+          "count": 9945,
+          "total_ns": 189009575,
+          "min_us": 8.5,
+          "max_us": 130.486,
+          "mean_us": 19.005487682252387
+        },
+        "frontend_read_to_submit": {
+          "count": 10033,
+          "total_ns": 32820578,
+          "min_us": 1.268,
+          "max_us": 43.14,
+          "mean_us": 3.2712626333100765
+        },
+        "response_queue_depth": {
+          "count": 9496,
+          "total": 212,
+          "mean": 0.02232518955349621
+        },
+        "loadavg": "11.64 6.44 4.94",
+        "server": {
+          "executable": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/candidate/vbaurfs-server",
+          "sha256": "7aaa46a005b538cd9e087cfb20e34852777e4fd9a711aac752725a17150dccff",
+          "shared_export_root": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-redesign.WCJCCvJq/vbaurfs-direct.b2juHGx7/complete-comparison/export",
+          "listen": "10.253.3.139:34407"
+        },
+        "inputs": {
+          "fio": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r4/receipts/fio/randread-4k-qd32-vb-r1.json",
+            "sha256": "eb27468ff4a157dac98324fe4e26a31d7105f025b5560706dba2fc27fd36193c"
+          },
+          "metrics": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r4/server-metrics.csv",
+            "sha256": "8b33c1627e05766ba2ffb731ac397417756adb1c6634fafdc62131cb3c03d29d"
+          },
+          "trial_order": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r4/receipts/trial-order.jsonl",
+            "sha256": "ac2e7b54d5d99999c84019aeacb522534a75211dc47ea3cdeb8faaa54d748bb8"
+          },
+          "config": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r4/runtime/config.txt",
+            "sha256": "7e1346f5b6d5e7dea6dc06566bb139dfd5b8fe1317dcd78cb565c4252deb1b72"
+          },
+          "server_argv": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r4/runtime/server.argv",
+            "sha256": "34e6f217b07ba5f1a4d042ad2fb559db19f3e6656f578fa8e866c1072a681b4f"
+          },
+          "server_hashes": {
+            "path": "complete-comparison/artifacts/interleave-read02-candidate-r4/runtime/server-hashes.txt",
+            "sha256": "21b229760f1177a880ecbd3ed4147beeae4cec4a96e345dea18697029ee5f3fe"
+          }
+        }
+      },
+      "candidate_base_iops_ratio": 0.9901662373676964,
+      "candidate_minus_base_iops": -23.25316299999986
+    }
+  ],
+  "input_sha256": {
+    "complete-comparison/artifacts/interleave-read02-base-r1/receipts/fio/randread-4k-qd32-vb-r1.json": "4bf040b56489606ab154f261a856dd84b4ffa3d54e8a869376e7de201b9ccbac",
+    "complete-comparison/artifacts/interleave-read02-base-r1/receipts/trial-order.jsonl": "b4979ffb776f9475048d68a26d266a124ef02693877434a8d4ac1c484ec75f4a",
+    "complete-comparison/artifacts/interleave-read02-base-r1/runtime/config.txt": "dbabc6b3d5e268c53d8aaa8204493d97695dff0cbfbd3615b238251ef54c794d",
+    "complete-comparison/artifacts/interleave-read02-base-r1/runtime/server-hashes.txt": "3cf2e8264eb24d4b4ab9aa7428b7aea950b0831f11fdcda3b979e108c124335d",
+    "complete-comparison/artifacts/interleave-read02-base-r1/runtime/server.argv": "27b0c0eac6b206e488640baceeb472adebd6e8a56b6daa0836e85506cbe8bfeb",
+    "complete-comparison/artifacts/interleave-read02-base-r1/server-metrics.csv": "25ec773a745dc399f108cbeb7ece45ea1f267c47d715a66a0fec0657412d9fb6",
+    "complete-comparison/artifacts/interleave-read02-base-r2/receipts/fio/randread-4k-qd32-vb-r1.json": "12f847a85fe6f1dc27acc42c0c4e6ef830d9762c45247e478d7a42a3550c5272",
+    "complete-comparison/artifacts/interleave-read02-base-r2/receipts/trial-order.jsonl": "adb34d586d0007694a6204688d0cd6255735871175ab3fd24bdf04042a548b51",
+    "complete-comparison/artifacts/interleave-read02-base-r2/runtime/config.txt": "b1768ac970f6d557a2b54802ffeb335ec9cb639a8e7695ff262ce3902581b814",
+    "complete-comparison/artifacts/interleave-read02-base-r2/runtime/server-hashes.txt": "3cf2e8264eb24d4b4ab9aa7428b7aea950b0831f11fdcda3b979e108c124335d",
+    "complete-comparison/artifacts/interleave-read02-base-r2/runtime/server.argv": "72340817df8d2df95f13d2a8b3d5ed567e080217e19253e3d163e086847b4522",
+    "complete-comparison/artifacts/interleave-read02-base-r2/server-metrics.csv": "a47b50e4c4847303692288fc65b81c3bec41f10cf3b3ce693bd6d311eb35632b",
+    "complete-comparison/artifacts/interleave-read02-base-r3/receipts/fio/randread-4k-qd32-vb-r1.json": "99344bda4bcbcbbd42e681e27194d3123f8d41cd8148b9e999338999f23a4c67",
+    "complete-comparison/artifacts/interleave-read02-base-r3/receipts/trial-order.jsonl": "a275105047ace8c4d61989cd188c082e8ef3e7032301d4e963ad5a7373f826d3",
+    "complete-comparison/artifacts/interleave-read02-base-r3/runtime/config.txt": "2e3eae74d038456d58bbb4c26bd40dd7065ec1b5052a552a5cbbccde705f9195",
+    "complete-comparison/artifacts/interleave-read02-base-r3/runtime/server-hashes.txt": "3cf2e8264eb24d4b4ab9aa7428b7aea950b0831f11fdcda3b979e108c124335d",
+    "complete-comparison/artifacts/interleave-read02-base-r3/runtime/server.argv": "a07ac6a6926a0ba41e8d4473231b339baacbb0e5c260cc1d1575e557db711a85",
+    "complete-comparison/artifacts/interleave-read02-base-r3/server-metrics.csv": "d9ab24230fc28e22f6a694999ba99b4f23fff57129f80e9960d8c61c6dba3e17",
+    "complete-comparison/artifacts/interleave-read02-base-r4/receipts/fio/randread-4k-qd32-vb-r1.json": "df3a59093f2863ddf7051a0aa2c846dafcff0822dce7d55ed79650c01312e389",
+    "complete-comparison/artifacts/interleave-read02-base-r4/receipts/trial-order.jsonl": "1aeb40c76abe7d39b0f09ebb176c88dfc535306e0c99fbb0583bd0d253ff81c1",
+    "complete-comparison/artifacts/interleave-read02-base-r4/runtime/config.txt": "2cb26920ba015c28acf98fd28f8fbcf0d252b45e93b0d6a80a0f11f4d7c3d9d9",
+    "complete-comparison/artifacts/interleave-read02-base-r4/runtime/server-hashes.txt": "3cf2e8264eb24d4b4ab9aa7428b7aea950b0831f11fdcda3b979e108c124335d",
+    "complete-comparison/artifacts/interleave-read02-base-r4/runtime/server.argv": "ce2daa5a13eca42c3598347d4334156a68bebbf17c87eb0f320176a79f596c94",
+    "complete-comparison/artifacts/interleave-read02-base-r4/server-metrics.csv": "b4ef705f4ba8eba87fae0d149627950b4a6e4c75f43415e5ae35db47a2904fda",
+    "complete-comparison/artifacts/interleave-read02-candidate-r1/receipts/fio/randread-4k-qd32-vb-r1.json": "d83dd96d64f27d2ae3565bb96a01cfbca365b5281d9c2b788c25e4eeda037ca0",
+    "complete-comparison/artifacts/interleave-read02-candidate-r1/receipts/trial-order.jsonl": "ab51ed5bf558dc6c30e72c386d841b7fc4ba29b03dbad0819b081bf0f11cf6fd",
+    "complete-comparison/artifacts/interleave-read02-candidate-r1/runtime/config.txt": "2ae272d20af89ff22ca25a596e3f40fcb59b10562580de78873cd86da76b4631",
+    "complete-comparison/artifacts/interleave-read02-candidate-r1/runtime/server-hashes.txt": "21b229760f1177a880ecbd3ed4147beeae4cec4a96e345dea18697029ee5f3fe",
+    "complete-comparison/artifacts/interleave-read02-candidate-r1/runtime/server.argv": "c3a99743e41d86795b2a4bae702e29f552c1e88a04994e0e105a4deae0264de5",
+    "complete-comparison/artifacts/interleave-read02-candidate-r1/server-metrics.csv": "65eb80bf212d9e8bf6289245b5e0291d4d42a0f6300cdc287776361487417052",
+    "complete-comparison/artifacts/interleave-read02-candidate-r2/receipts/fio/randread-4k-qd32-vb-r1.json": "e9e2867259c55e081de249425c8330eedd2c5389fd78a36af9313e85270749ab",
+    "complete-comparison/artifacts/interleave-read02-candidate-r2/receipts/trial-order.jsonl": "c3101f5c641a89bb830b6c302ffe4ccd135c917d8f3871d1b5d9ed820e48398f",
+    "complete-comparison/artifacts/interleave-read02-candidate-r2/runtime/config.txt": "1759e5eca7ba9670a647f9904b19d59f764da8460c0112e8663ca475a71e589e",
+    "complete-comparison/artifacts/interleave-read02-candidate-r2/runtime/server-hashes.txt": "21b229760f1177a880ecbd3ed4147beeae4cec4a96e345dea18697029ee5f3fe",
+    "complete-comparison/artifacts/interleave-read02-candidate-r2/runtime/server.argv": "53fda59e2df1cf1b18dbcf7e39bc38b6fa7a01fdd925a7233c9b18dd81570d0a",
+    "complete-comparison/artifacts/interleave-read02-candidate-r2/server-metrics.csv": "d10d6f54aafc372f6a2c2877624cce44b12205584bad20da7d930097be9e7643",
+    "complete-comparison/artifacts/interleave-read02-candidate-r3/receipts/fio/randread-4k-qd32-vb-r1.json": "08c8d1200ae47dc535094833255ca83f57f1146c6df842be495b6843c225a001",
+    "complete-comparison/artifacts/interleave-read02-candidate-r3/receipts/trial-order.jsonl": "479d7f0c9bc6cf78541e1825e0700f7af80ab4a6734e7e5bfdc4773fb96dc093",
+    "complete-comparison/artifacts/interleave-read02-candidate-r3/runtime/config.txt": "217665466986236bc767b3d150ad85bd336bc07a59e747fda8ea0b444e79ec38",
+    "complete-comparison/artifacts/interleave-read02-candidate-r3/runtime/server-hashes.txt": "21b229760f1177a880ecbd3ed4147beeae4cec4a96e345dea18697029ee5f3fe",
+    "complete-comparison/artifacts/interleave-read02-candidate-r3/runtime/server.argv": "37959429996f81fb87b230d3d6cff475ac865746a134a9eebc2cac5fa9996d4d",
+    "complete-comparison/artifacts/interleave-read02-candidate-r3/server-metrics.csv": "c5addd1a27be6e31e01b34b0c1620c559b6cd5a1c18e1d640f62aaa3a4e0b482",
+    "complete-comparison/artifacts/interleave-read02-candidate-r4/receipts/fio/randread-4k-qd32-vb-r1.json": "eb27468ff4a157dac98324fe4e26a31d7105f025b5560706dba2fc27fd36193c",
+    "complete-comparison/artifacts/interleave-read02-candidate-r4/receipts/trial-order.jsonl": "ac2e7b54d5d99999c84019aeacb522534a75211dc47ea3cdeb8faaa54d748bb8",
+    "complete-comparison/artifacts/interleave-read02-candidate-r4/runtime/config.txt": "7e1346f5b6d5e7dea6dc06566bb139dfd5b8fe1317dcd78cb565c4252deb1b72",
+    "complete-comparison/artifacts/interleave-read02-candidate-r4/runtime/server-hashes.txt": "21b229760f1177a880ecbd3ed4147beeae4cec4a96e345dea18697029ee5f3fe",
+    "complete-comparison/artifacts/interleave-read02-candidate-r4/runtime/server.argv": "34e6f217b07ba5f1a4d042ad2fb559db19f3e6656f578fa8e866c1072a681b4f",
+    "complete-comparison/artifacts/interleave-read02-candidate-r4/server-metrics.csv": "8b33c1627e05766ba2ffb731ac397417756adb1c6634fafdc62131cb3c03d29d"
+  },
+  "limits": [
+    "This artifact covers only the four interleave-read02 pairs and no earlier pairs.",
+    "Direct-response send cost is compared with measured backend pread time and observed per-pair IOPS; pread means vary widely and QD32 is concurrent.",
+    "Do not add pread and direct-send means to predict serial throughput, and do not infer that direct-send time is necessarily all cryptography.",
+    "The independent tmpfs replay verdict is pending; its artifacts were neither read nor used.",
+    "This is bounded attribution evidence, not proof of completion for the broader 17-metric target."
+  ]
+}

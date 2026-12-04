@@ -1,0 +1,17 @@
+PAIRED_BUILD_PASS baseline
+PAIRED_BUILD_PASS c01
+d08c2b3682d47c891d9b0b80fb03c245e4dda1922de0faa568d7b4e7b048376a  /dev/shm/vbaurfs-improve.bFKr9R/pair-baseline-src/build/vbaurfs-client
+2ff4996f8935f20aa3ca75be2e31ce82cd704125ea93edfea94e65c4e8c44dd9  /dev/shm/vbaurfs-improve.bFKr9R/pair-c01-src/build/vbaurfs-client
+{"algorithm": "SHAKE-256(SEED || uint64le(chunk index) || uint32le(chunk bytes))", "bytes": 2147483648, "chunk_bytes": 1048576, "chunks": 2048, "operation": "write", "path": "vary-offset.0.bin", "seed_id": "vbaurfs-c01-vary-offset-v1", "sha256": "41cac079333349225d61aee71a09622544f36c6d6af8598f9b61b6ec56214ab3"}
+{"algorithm": "SHAKE-256(SEED || uint64le(chunk index) || uint32le(chunk bytes))", "bytes": 2147483648, "chunk_bytes": 1048576, "chunks": 2048, "operation": "verify", "path": "vary-offset.0.bin", "seed_id": "vbaurfs-c01-vary-offset-v1", "sha256": "41cac079333349225d61aee71a09622544f36c6d6af8598f9b61b6ec56214ab3"}
+File "/dev/shm/vbaurfs-improve.bFKr9R/run/allocation-v8-baseline/server-metrics.csv" not found.
+Failed to download '/dev/shm/vbaurfs-improve.bFKr9R/run/allocation-v8-baseline/server-metrics.csv'
+ALLOCATION_COUNT baseline allocation_bytes=1048576 requests=2048
+{"algorithm": "SHAKE-256(SEED || uint64le(chunk index) || uint32le(chunk bytes))", "bytes": 2147483648, "chunk_bytes": 1048576, "chunks": 2048, "operation": "write", "path": "vary-offset.0.bin", "seed_id": "vbaurfs-c01-vary-offset-v1", "sha256": "41cac079333349225d61aee71a09622544f36c6d6af8598f9b61b6ec56214ab3"}
+{"algorithm": "SHAKE-256(SEED || uint64le(chunk index) || uint32le(chunk bytes))", "bytes": 2147483648, "chunk_bytes": 1048576, "chunks": 2048, "operation": "verify", "path": "vary-offset.0.bin", "seed_id": "vbaurfs-c01-vary-offset-v1", "sha256": "41cac079333349225d61aee71a09622544f36c6d6af8598f9b61b6ec56214ab3"}
+File "/dev/shm/vbaurfs-improve.bFKr9R/run/allocation-v8-c01/server-metrics.csv" not found.
+Failed to download '/dev/shm/vbaurfs-improve.bFKr9R/run/allocation-v8-c01/server-metrics.csv'
+ALLOCATION_COUNT c01 allocation_bytes=1048576 requests=4
+ALLOCATION_AB_VALIDATED {'probe': 'allocation-v8', 'baseline_requests': 2048, 'c01_requests': 4, 'reduction_percent': 99.8046875, 'reuse_counter_total': 2045.0}
+PAYLOAD_BYTE_IDENTITY_VALIDATED {'probe': 'allocation-v8', 'bytes': 2147483648, 'sha256': '41cac079333349225d61aee71a09622544f36c6d6af8598f9b61b6ec56214ab3', 'backend_verification': 'every byte compared with the SHAKE-256 stream in both complete files'}
+PAIRED_ALLOCATION_VALIDATION_SCRIPT_COMPLETE

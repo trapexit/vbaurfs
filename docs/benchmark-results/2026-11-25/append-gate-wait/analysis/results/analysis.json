@@ -1,0 +1,6073 @@
+{
+  "adoption_evaluation": {
+    "adopt": false,
+    "candidate_server_append_gate_waits_both_modes": [
+      191,
+      358,
+      41,
+      476,
+      1018,
+      336,
+      1281,
+      25,
+      7
+    ],
+    "decision": "do_not_adopt",
+    "gates": {
+      "integrity_schema_payload_and_cleanup_proofs": true,
+      "positive_wait_engagement_every_candidate_arm": true,
+      "shared_at_least_8_of_9_candidate_pair_deltas_positive": false,
+      "shared_busy_retry_reduction_at_least_90_percent": true,
+      "shared_candidate_median_delta_strictly_exceeds_placebo_max_absolute_delta": false,
+      "shared_pooled_median_relative_gain_at_least_1_5_percent": true,
+      "single_median_delta_within_negative_placebo_max_absolute_bound": true
+    },
+    "shared_candidate_a_pooled_median_mib_per_second": {
+      "decimal": "179.868472772463",
+      "fraction": "142326376800000000/791280287235473"
+    },
+    "shared_candidate_b_pooled_median_mib_per_second": {
+      "decimal": "183.115453545761",
+      "fraction": "2796052488000000000/15269342012695087"
+    },
+    "shared_candidate_median_pair_delta_mib_per_second": {
+      "decimal": "1.105440424296",
+      "fraction": "2857499000325928368894800000000/2584941655399485762463813887231"
+    },
+    "shared_candidate_positive_pair_deltas": 6,
+    "shared_client_busy_retries_candidate_b": 0,
+    "shared_client_busy_retries_control_a": 506,
+    "shared_client_busy_retry_reduction_pct": {
+      "decimal": "100",
+      "fraction": "100"
+    },
+    "shared_placebo_max_absolute_pair_delta_mib_per_second": {
+      "decimal": "24.778558355216",
+      "fraction": "373727244832450696312800000000/15082687195713482212086615673"
+    },
+    "shared_relative_gain_pct": {
+      "decimal": "1.805197277349",
+      "fraction": "1634628793466149484835100/905512551994546389946159"
+    },
+    "single_candidate_median_pair_delta_mib_per_second": {
+      "decimal": "4.263601223133",
+      "fraction": "8567051698256602131612500000/2009346383469219655494048813"
+    },
+    "single_placebo_max_absolute_pair_delta_mib_per_second": {
+      "decimal": "39.366390334468",
+      "fraction": "258805217470095764806507250000000/6574268437395818176915489780227"
+    },
+    "single_safety_lower_bound_mib_per_second": {
+      "decimal": "-39.366390334468",
+      "fraction": "-258805217470095764806507250000000/6574268437395818176915489780227"
+    }
+  },
+  "analysis": "append-wait-paired",
+  "arms": [
+    {
+      "client_retry_before_write": {
+        "shared": 13,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:45:22Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "179.990611280894",
+            "fraction": "4551709120000000/25288591930479"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "177.365798413416",
+                "fraction": "16000000000/90209049"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 180418098,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "182.502307271162",
+                "fraction": "32000000000/175340249"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 175340249,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "181.592687035502",
+                "fraction": "640000000/3524371"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 176218550,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "178.388535526286",
+                "fraction": "1280000000/7175349"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 179383725,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "180.331904702658",
+              "fraction": "16000000000/88725287"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 177450574,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "93.61006367362",
+            "fraction": "170951424000000000/1826207752577087"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "95.323398899488",
+                "fraction": "16000000000/167849659"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 167849659,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "94.842468911646",
+                "fraction": "4000000000/42175199"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 168700796,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "89.871949211025",
+                "fraction": "8000000000/89015539"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 178031078,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "92.377658435594",
+                "fraction": "4000000000/43300513"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 173202052,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "98.508880313896",
+              "fraction": "3200000000/32484381"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 162421905,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 0,
+      "port": 40120,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-00.a",
+      "sequence": 0,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 14380,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 13
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T17:44:48Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 0,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:45:56Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "184.027285384778",
+            "fraction": "55678648160000000/302556482554111"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "189.500215861472",
+                "fraction": "32000000000/168865243"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 168865243,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "188.623108777031",
+                "fraction": "1280000000/6786019"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 169650475,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "179.431461992525",
+                "fraction": "8000000000/44585269"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 178341076,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "176.380251393339",
+                "fraction": "32000000000/181426207"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 181426207,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "178.823510845677",
+              "fraction": "32000000000/178947387"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 178947387,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "94.730493088171",
+            "fraction": "67563454600000000/713217596546391"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "92.821700506896",
+                "fraction": "3200000000/34474697"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 172373485,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "94.061324797441",
+                "fraction": "16000000000/170101793"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 170101793,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "96.573057958961",
+                "fraction": "8000000000/82838839"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 165677678,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "95.399661378902",
+                "fraction": "400000000/4192887"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 167715480,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "96.960772465143",
+              "fraction": "16000000000/165015187"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 165015187,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 0,
+      "port": 40121,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-00.b",
+      "sequence": 1,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 12460,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 191,
+        "server.write.retry_before_write": 0
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T17:45:22Z",
+      "variant": "candidate"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 33,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:47:03Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "179.499513639805",
+            "fraction": "1426458940000000000/7946867994653289"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "185.352230665151",
+                "fraction": "32000000000/172644267"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 172644267,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "181.974676938508",
+                "fraction": "32000000000/175848643"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 175848643,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "177.024350341103",
+                "fraction": "8000000000/45191523"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 180766092,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "175.368527918982",
+                "fraction": "16000000000/91236439"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 182472878,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "181.782019590512",
+              "fraction": "8000000000/44008753"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 176035012,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "95.412410788283",
+            "fraction": "2683096336000000000/28121041212905617"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "94.53230411366",
+                "fraction": "16000000000/169254311"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 169254311,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.311728137223",
+                "fraction": "16000000000/161108867"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 161108867,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "95.569029740144",
+                "fraction": "16000000000/167418253"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 167418253,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "95.255791836423",
+                "fraction": "16000000000/167968789"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 167968789,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "98.778613555974",
+              "fraction": "8000000000/80989191"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 161978382,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 1,
+      "port": 40123,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-01.a",
+      "sequence": 3,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13293,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 33
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T17:46:30Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 0,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:46:29Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "179.992678372577",
+            "fraction": "2845509992000000000/15809031888007769"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "183.281200046029",
+                "fraction": "32000000000/174595103"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 174595103,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "190.059275092781",
+                "fraction": "16000000000/84184263"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 168368526,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "167.777315795948",
+                "fraction": "16000000000/95364501"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 190729002,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "176.704156699126",
+                "fraction": "16000000000/90546823"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 181093646,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "182.428455792548",
+              "fraction": "32000000000/175411231"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 175411231,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "106.12916633943",
+            "fraction": "2412160624000000000/22728536435358817"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "103.951439812552",
+                "fraction": "8000000000/76959011"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 153918022,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "110.397788831648",
+                "fraction": "16000000000/144930439"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 144930439,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "105.967218736228",
+                "fraction": "16000000000/150990091"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 150990091,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "106.291113942633",
+                "fraction": "16000000000/150529987"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 150529987,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "101.203562097196",
+              "fraction": "8000000000/79048601"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 158097202,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 1,
+      "port": 40122,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-01.b",
+      "sequence": 2,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13737,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 358,
+        "server.write.retry_before_write": 0
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T17:45:56Z",
+      "variant": "candidate"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 36,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:47:38Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "177.917573134523",
+            "fraction": "8993662600000000/50549602501603"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "176.310070879734",
+                "fraction": "4000000000/22687303"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 181498424,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "175.764480605277",
+                "fraction": "32000000000/182061813"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 182061813,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "180.253164442878",
+                "fraction": "3200000000/17752809"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 177528090,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "179.525075389311",
+                "fraction": "400000000/2228101"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 178248080,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "176.875287346341",
+              "fraction": "16000000000/90459217"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 180918434,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "94.253606372437",
+            "fraction": "169757152500000000/1801067980669259"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "94.800358532586",
+                "fraction": "16000000000/168775733"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 168775733,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "93.901077480238",
+                "fraction": "16000000000/170392081"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 170392081,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "94.606135264636",
+                "fraction": "1000000000/10570139"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 169122224,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "88.784069922693",
+                "fraction": "16000000000/180212509"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 180212509,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "96.481481959422",
+              "fraction": "4000000000/41458733"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 165834932,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 2,
+      "port": 40124,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-02.a",
+      "sequence": 4,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13291,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 36
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T17:47:04Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 0,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:48:13Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "177.354315055687",
+            "fraction": "1443438296000000/8138726681371"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "185.167722840212",
+                "fraction": "4000000000/21602037"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 172816296,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "177.240102203733",
+                "fraction": "62500000/352629"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 180546048,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "177.389910795825",
+                "fraction": "16000000000/90196787"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 180393574,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "177.31871931555",
+                "fraction": "16000000/90233"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 180466000,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "180.348838839782",
+              "fraction": "4000000000/22179239"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 177433912,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "100.531784123011",
+            "fraction": "318311731000000000/3166279538126091"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "105.588884320263",
+                "fraction": "8000000000/75765551"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 151531102,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.515646154655",
+                "fraction": "8000000000/80389369"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 160778738,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "100.907190964286",
+                "fraction": "2000000000/19820193"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 158561544,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "100.156377281737",
+                "fraction": "16000000000/159750187"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 159750187,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "105.161321608074",
+              "fraction": "8000000000/76073597"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 152147194,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 2,
+      "port": 40125,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-02.b",
+      "sequence": 5,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 14059,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 41,
+        "server.write.retry_before_write": 0
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T17:47:38Z",
+      "variant": "candidate"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 39,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:49:19Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "177.155601147763",
+            "fraction": "5780380576000000000/32628833288644773"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "176.249383271738",
+                "fraction": "32000000000/181560919"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 181560919,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "184.898908601835",
+                "fraction": "4000000000/21633443"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 173067544,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "178.061819023788",
+                "fraction": "32000000000/179712867"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 179712867,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "175.662084118643",
+                "fraction": "1600000000/9108397"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 182167940,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "173.686820170789",
+              "fraction": "4000000000/23029957"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 184239656,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "102.830672106684",
+            "fraction": "1246377236000000000/12120675771786389"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.1320456568",
+                "fraction": "8000000000/80700443"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 161400886,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "97.820556772355",
+                "fraction": "8000000000/81782401"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 163564802,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "111.504732884593",
+                "fraction": "16000000000/143491667"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 143491667,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "106.529298556569",
+                "fraction": "16000000000/150193423"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 150193423,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "105.283526793898",
+              "fraction": "16000000000/151970593"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 151970593,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 3,
+      "port": 40127,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-03.a",
+      "sequence": 7,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13761,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 39
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T17:48:47Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 0,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:48:46Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "182.391988972104",
+            "fraction": "1403570884000000000/7695353792181451"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "182.286769638222",
+                "fraction": "32000000000/175547573"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 175547573,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "182.949707045493",
+                "fraction": "16000000000/87455729"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 174911458,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "182.497208305986",
+                "fraction": "8000000000/43836287"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 175345148,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "179.947589814598",
+                "fraction": "8000000000/44457389"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 177829556,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "174.924451905798",
+              "fraction": "32000000000/182936117"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 182936117,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "128.968134176569",
+            "fraction": "20677166500000000/160327716858267"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "134.761650732182",
+                "fraction": "16000000000/118728139"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 118728139,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "128.543444663525",
+                "fraction": "1000000000/7779471"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 124471536,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "129.392823689613",
+                "fraction": "8000000000/61827231"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 123654462,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "111.752201673778",
+                "fraction": "16000000000/143173913"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 143173913,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "120.789299185393",
+              "fraction": "3200000000/26492413"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 132462065,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 3,
+      "port": 40126,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-03.b",
+      "sequence": 6,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 11472,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 476,
+        "server.write.retry_before_write": 0
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T17:48:13Z",
+      "variant": "candidate"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 160,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:49:52Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "190.455128965859",
+            "fraction": "26884007200000000/141156645903819"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "187.119977598932",
+                "fraction": "16000000000/85506637"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 171013274,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "191.636664549481",
+                "fraction": "1600000000/8349133"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 166982660,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "189.273593382238",
+                "fraction": "3200000000/16906743"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 169067430,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "195.245872822574",
+                "fraction": "3200000000/16389591"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 163895910,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "185.798657299294",
+              "fraction": "32000000000/172229447"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 172229447,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "97.949647000983",
+            "fraction": "261359039200000000/2668299960257913"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "115.689029652552",
+                "fraction": "16000000000/138301791"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 138301791,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "98.04765427299",
+                "fraction": "8000000000/81592977"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 163185954,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "97.851639728977",
+                "fraction": "3200000000/32702569"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 163512845,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "96.521567804652",
+                "fraction": "800000000/8288303"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 165766060,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "113.682757182015",
+              "fraction": "800000000/7037127"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 140742540,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 4,
+      "port": 40128,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-04.a",
+      "sequence": 8,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 12713,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 160
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T17:49:20Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 0,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:50:25Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "186.93144532323",
+            "fraction": "43827471616000000/234457458670029"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "193.911456586994",
+                "fraction": "8000000000/41255943"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 165023772,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "188.699133237067",
+                "fraction": "256000000/1356657"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 169582125,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "185.163757409393",
+                "fraction": "32000000000/172819997"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 172819997,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "184.344968980387",
+                "fraction": "8000000000/43396899"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 173587596,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "208.065204201921",
+              "fraction": "32000000000/153797941"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 153797941,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "105.155494206729",
+            "fraction": "76166406500000000/724321701634169"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "101.524015705791",
+                "fraction": "16000000000/157598179"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 157598179,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "101.569151985946",
+                "fraction": "1000000000/9845509"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 157528144,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "108.741836427512",
+                "fraction": "8000000000/73568741"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 147137482,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "109.354048234239",
+                "fraction": "8000000000/73156871"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 146313742,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "102.705270959036",
+              "fraction": "8000000000/77892789"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 155785578,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 4,
+      "port": 40129,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-04.b",
+      "sequence": 9,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 11939,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 1018,
+        "server.write.retry_before_write": 0
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T17:49:53Z",
+      "variant": "candidate"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 45,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:51:33Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "179.551481489807",
+            "fraction": "1140844179200000000/6353855561279597"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "182.677196423838",
+                "fraction": "1000000000/5474137"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 175172384,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "169.20881048279",
+                "fraction": "4000000000/23639431"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 189115448,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "177.034199715655",
+                "fraction": "6400000000/36151207"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 180756035,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "182.068763263958",
+                "fraction": "32000000000/175757771"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 175757771,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "184.563833097357",
+              "fraction": "8000000000/43345437"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 173381748,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "101.303803434057",
+            "fraction": "126352627600000000/1247264399922051"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "101.341258523774",
+                "fraction": "16000000000/157882389"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 157882389,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "102.225086824718",
+                "fraction": "16000000000/156517353"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 156517353,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "100.952864432474",
+                "fraction": "16000000000/158489807"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 158489807,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "101.26634834434",
+                "fraction": "800000000/7899959"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 157999180,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "100.270897496916",
+              "fraction": "3200000000/31913547"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 159567735,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 5,
+      "port": 40131,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-05.a",
+      "sequence": 11,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13221,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 45
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T17:50:59Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 0,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:50:59Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "186.103360883893",
+            "fraction": "21497920562500000/115516025397909"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "183.414353567116",
+                "fraction": "125000000/681517"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 174468352,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "188.79236820067",
+                "fraction": "32000000000/169498377"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 169498377,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "182.230511483233",
+                "fraction": "4000000000/21950221"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 175601768,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "191.967583202095",
+                "fraction": "32000000000/166694811"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 166694811,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "184.402392759348",
+              "fraction": "1600000000/8676677"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 173533540,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "97.373287816665",
+            "fraction": "2629248080000000000/27001738761767541"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "96.544883683237",
+                "fraction": "16000000000/165726027"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 165726027,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "96.499259570228",
+                "fraction": "16000000000/165804381"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 165804381,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.206848685275",
+                "fraction": "4000000000/40319797"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 161279188,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "98.201691950094",
+                "fraction": "16000000000/162929983"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 162929983,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "96.778791711705",
+              "fraction": "8000000000/82662739"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 165325478,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 5,
+      "port": 40130,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-05.b",
+      "sequence": 10,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 12204,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 336,
+        "server.write.retry_before_write": 0
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T17:50:26Z",
+      "variant": "candidate"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 6,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:52:06Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "188.482498843821",
+            "fraction": "1358286572000000000/7206433384170573"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "190.023215848867",
+                "fraction": "8000000000/42100119"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 168400476,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "180.05668522057",
+                "fraction": "3200000000/17772181"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 177721810,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "189.838320160571",
+                "fraction": "8000000000/42141123"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 168564492,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "187.12667752707",
+                "fraction": "32000000000/171007151"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 171007151,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "190.897353216549",
+              "fraction": "16000000000/83814677"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 167629354,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "99.163373341989",
+            "fraction": "1291807972000000000/13027067640638771"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "96.392253624502",
+                "fraction": "8000000000/82994221"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 165988442,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "95.575415011748",
+                "fraction": "4000000000/41851767"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 167407068,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "103.562384200264",
+                "fraction": "12800000/123597"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 154496250,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "101.934493059475",
+                "fraction": "16000000000/156963551"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 156963551,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "103.192563133839",
+              "fraction": "16000000000/155049933"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 155049933,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 6,
+      "port": 40132,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.a",
+      "sequence": 12,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 14367,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 6
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T17:51:33Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 0,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:52:39Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "183.567295975064",
+            "fraction": "1394584112000000000/7597127280174373"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "183.49995683737",
+                "fraction": "16000000000/87193481"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 174386962,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "182.379383907395",
+                "fraction": "8000000000/43864607"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 175458428,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "184.118121579283",
+                "fraction": "32000000000/173801469"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 173801469,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "183.634635112758",
+                "fraction": "16000000000/87129533"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 174259066,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "188.187633938873",
+              "fraction": "16000000000/85021527"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 170043054,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "98.821518355214",
+            "fraction": "2590544768000000000/26214379328683143"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.066036980646",
+                "fraction": "16000000000/161508429"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 161508429,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "94.036766036356",
+                "fraction": "16000000000/170146217"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 170146217,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "98.576999729782",
+                "fraction": "16000000000/162309667"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 162309667,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.350725621685",
+                "fraction": "4000000000/40261407"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 161045628,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "100.531211318849",
+              "fraction": "16000000000/159154553"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 159154553,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 6,
+      "port": 40133,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b",
+      "sequence": 13,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 11782,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 1281,
+        "server.write.retry_before_write": 0
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T17:52:06Z",
+      "variant": "candidate"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 12,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:53:47Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "178.105081952633",
+            "fraction": "359366536000000000/2017721965370833"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "184.293227295311",
+                "fraction": "8000000000/43409083"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 173636332,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "176.529903580911",
+                "fraction": "8000000000/45318101"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 181272404,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "179.680260324355",
+                "fraction": "8000000000/44523533"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 178094132,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "174.160715159628",
+                "fraction": "1000000000/5741823"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 183738336,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "187.58793257616",
+              "fraction": "16000000000/85293333"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 170586666,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "96.52851445668",
+            "fraction": "530884934400000000/5499773174674207"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "93.651143718397",
+                "fraction": "16000000000/170846819"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 170846819,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.405885194963",
+                "fraction": "3200000000/32191253"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 160956265,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "101.53749792808",
+                "fraction": "16000000000/157577253"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 157577253,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "93.50752093556",
+                "fraction": "16000000000/171109231"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 171109231,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "94.70381801165",
+              "fraction": "8000000000/84473891"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 168947782,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 7,
+      "port": 40135,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-07.a",
+      "sequence": 15,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 14510,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 12
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T17:53:14Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 0,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:53:14Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "187.612651314859",
+            "fraction": "176202812500000/939184064961"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "187.88247514353",
+                "fraction": "16000000000/85159619"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 170319238,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "187.447608393454",
+                "fraction": "125000000/666853"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 170714368,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "187.777694236264",
+                "fraction": "32000000000/170414277"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 170414277,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "176.001609622721",
+                "fraction": "32000000000/181816519"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 181816519,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "185.555749036081",
+              "fraction": "3200000000/17245491"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 172454910,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "97.745899629873",
+            "fraction": "40930191500000000/418740751837029"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "119.000147374245",
+                "fraction": "3200000000/26890723"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 134453615,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "96.400120654391",
+                "fraction": "1000000000/10373431"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 165974896,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "89.368140436671",
+                "fraction": "100000000/1118967"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 179034720,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.091678605356",
+                "fraction": "4000000000/40366659"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 161466636,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "118.557725119113",
+              "fraction": "4000000000/33738839"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 134955356,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 7,
+      "port": 40134,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-07.b",
+      "sequence": 14,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13726,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 25,
+        "server.write.retry_before_write": 0
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T17:52:40Z",
+      "variant": "candidate"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 162,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:54:25Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "177.901111562542",
+            "fraction": "143900605200000000/808879741875089"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "178.210884680878",
+                "fraction": "6400000000/35912509"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 179562545,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "175.715056773919",
+                "fraction": "16000000000/91056511"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 182113022,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "177.591338444205",
+                "fraction": "4000000000/22523621"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 180188968,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "188.404107522766",
+                "fraction": "32000000000/169847677"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 169847677,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "185.202173840611",
+              "fraction": "32000000000/172784149"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 172784149,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "99.399567332556",
+            "fraction": "2012081837500000/20242360117809"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.895689545325",
+                "fraction": "16000000000/160167071"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 160167071,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.343301042787",
+                "fraction": "125000000/1258263"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 161057664,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.455833622325",
+                "fraction": "1600000000/16087543"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 160875430,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "93.361147175096",
+                "fraction": "6400000/68551"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 171377500,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "98.060263192153",
+              "fraction": "16000000000/163164971"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 163164971,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 8,
+      "port": 40136,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-08.a",
+      "sequence": 16,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13314,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 162
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T17:53:48Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 0,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:54:59Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "179.006551986838",
+            "fraction": "572052270400000000/3195705766356879"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "181.528980367091",
+                "fraction": "32000000000/176280393"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 176280393,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "173.621866397952",
+                "fraction": "16000000000/92154291"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 184308582,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "179.594441403873",
+                "fraction": "16000000000/89089617"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 178179234,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "178.418662569802",
+                "fraction": "6400000000/35870687"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 179353435,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "176.800211103872",
+              "fraction": "32000000000/180995259"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 180995259,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "103.663168555689",
+            "fraction": "30870196700000000/297793296598071"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "98.808709703685",
+                "fraction": "3200000000/32385809"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 161929045,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "104.249577658899",
+                "fraction": "200000000/1918473"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 153477840,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "106.251053628612",
+                "fraction": "8000000000/75293371"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 150586742,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "103.076759452479",
+                "fraction": "16000000000/155224127"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 155224127,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "102.981570044917",
+              "fraction": "8000000000/77683803"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 155367606,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 8,
+      "port": 40137,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-08.b",
+      "sequence": 17,
+      "series": "candidate",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13798,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 7,
+        "server.write.retry_before_write": 0
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T17:54:25Z",
+      "variant": "candidate"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 134,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:55:33Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "192.386267390237",
+            "fraction": "2661421704000000000/13833740526820261"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "193.617985736187",
+                "fraction": "16000000000/82636951"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 165273902,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "189.948212459996",
+                "fraction": "32000000000/168466971"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 168466971,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "191.154549044287",
+                "fraction": "32000000000/167403811"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 167403811,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "193.633287876104",
+                "fraction": "32000000000/165260841"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 165260841,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "205.815250737709",
+              "fraction": "16000000000/77739623"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 155479246,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "99.257721515123",
+            "fraction": "103195334400000000/1039670595141323"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "101.416178045634",
+                "fraction": "4000000000/39441439"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 157765756,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "97.577894069621",
+                "fraction": "3200000000/32794313"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 163971565,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "100.937548960626",
+                "fraction": "3200000000/31702771"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 158513855,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "97.065377547858",
+                "fraction": "8000000000/82418677"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 164837354,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "104.087840457177",
+              "fraction": "8000000000/76858161"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 153716322,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 0,
+      "port": 40220,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-00.a",
+      "sequence": 18,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13517,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 134
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T17:55:00Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 446,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:56:06Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "191.675815882849",
+            "fraction": "1335811612000000000/6969119217504399"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "195.698281465145",
+                "fraction": "32000000000/163517021"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 163517021,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "189.198197196598",
+                "fraction": "8000000000/42283701"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 169134804,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "194.1534345691",
+                "fraction": "32000000000/164818099"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 164818099,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "177.223279611382",
+                "fraction": "16000000000/90281593"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 180563186,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "185.580314456796",
+              "fraction": "16000000000/86216041"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 172432082,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "97.224378512213",
+            "fraction": "877701424000000000/9027585852757563"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "96.957675980742",
+                "fraction": "16000000000/165020457"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 165020457,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "90.626991227222",
+                "fraction": "3200000000/35309569"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 176547845,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "97.491081043684",
+                "fraction": "16000000000/164117577"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 164117577,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "122.330049194571",
+                "fraction": "8000000000/65396851"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 130793702,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "101.315131833497",
+              "fraction": "16000000000/157923103"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 157923103,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 0,
+      "port": 40221,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-00.b",
+      "sequence": 19,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13221,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 446
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T17:55:33Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 360,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:57:12Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "185.889986301708",
+            "fraction": "5508750528000000000/29634466264681091"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "189.829116126271",
+                "fraction": "6400000000/33714533"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 168572665,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "186.74294446786",
+                "fraction": "32000000000/171358549"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 171358549,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "185.037028135557",
+                "fraction": "32000000000/172938359"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 172938359,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "176.64638223379",
+                "fraction": "256000000/1449223"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 181152875,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "191.552045962913",
+              "fraction": "1280000000/6682257"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 167056425,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "133.127240384166",
+            "fraction": "60108298750000000/451510138545237"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "130.995431665316",
+                "fraction": "500000000/3816927"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 122141664,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "129.681937379413",
+                "fraction": "8000000000/61689393"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 123378786,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "140.592737399207",
+                "fraction": "16000000000/113803887"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 113803887,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "135.259049103017",
+                "fraction": "16000000000/118291531"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 118291531,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "110.219747935841",
+              "fraction": "16000000000/145164549"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 145164549,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 1,
+      "port": 40223,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-01.a",
+      "sequence": 21,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13120,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 360
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T17:56:40Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 48,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:56:39Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "184.106145265949",
+            "fraction": "2781006360000000000/15105451021109197"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "183.951574839899",
+                "fraction": "16000000000/86979413"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 173958826,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "187.587328862834",
+                "fraction": "6400000000/34117443"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 170587215,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "176.560714365975",
+                "fraction": "32000000000/181240771"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 181240771,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "184.260715691998",
+                "fraction": "32000000000/173666969"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 173666969,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "181.863479257615",
+              "fraction": "32000000000/175956163"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 175956163,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "93.760850049698",
+            "fraction": "1365216292000000000/14560621957633271"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "93.247305777911",
+                "fraction": "16000000000/171586727"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 171586727,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "94.274394321486",
+                "fraction": "8000000000/84858673"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 169717346,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "92.731404743829",
+                "fraction": "16000000000/172541331"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 172541331,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "95.991871984232",
+                "fraction": "16000000000/166680779"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 166680779,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "96.409194364099",
+              "fraction": "640000000/6638371"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 165959275,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 1,
+      "port": 40222,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-01.b",
+      "sequence": 20,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13397,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 48
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T17:56:07Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 27,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:57:45Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "192.029180190195",
+            "fraction": "1066566937600000000/5554192006358723"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "193.973938934519",
+                "fraction": "6400000000/32994123"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 164970615,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "190.560859615274",
+                "fraction": "6400000000/33585071"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 167925355,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "183.55178778036",
+                "fraction": "32000000000/174337719"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 174337719,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "193.497500765116",
+                "fraction": "32000000000/165376813"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 165376813,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "186.379305965516",
+              "fraction": "32000000000/171692881"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 171692881,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "104.339524286856",
+            "fraction": "6133821580000000/58787133849073"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "103.217409215934",
+                "fraction": "1600000000/15501261"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 155012610,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "104.360440087976",
+                "fraction": "40000000/383287"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 153314800,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "104.318608485736",
+                "fraction": "16000000000/153376279"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 153376279,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "104.391486918608",
+                "fraction": "16000000000/153269203"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 153269203,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "106.062162542929",
+              "fraction": "16000000000/150854929"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 150854929,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 2,
+      "port": 40224,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-02.a",
+      "sequence": 22,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 14118,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 27
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T17:57:13Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 62,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:58:19Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "191.038324623058",
+            "fraction": "5360663360000000000/28060669871227419"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "193.546198385833",
+                "fraction": "32000000000/165335203"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 165335203,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "192.850465538915",
+                "fraction": "32000000000/165931671"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 165931671,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "189.226183707201",
+                "fraction": "32000000000/169109789"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 169109789,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "183.900000880421",
+                "fraction": "8000000000/43501903"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 174007612,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "195.528125132134",
+              "fraction": "800000000/4091483"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 163659320,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "102.028483501627",
+            "fraction": "502224214400000000/4922392229734481"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "104.920685044202",
+                "fraction": "3200000000/30499229"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 152496145,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "97.920643507051",
+                "fraction": "16000000000/163397619"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 163397619,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "105.194454151007",
+                "fraction": "16000000000/152099273"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 152099273,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.136281959051",
+                "fraction": "16000000000/161393989"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 161393989,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "104.179601622282",
+              "fraction": "16000000000/153580929"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 153580929,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 2,
+      "port": 40225,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-02.b",
+      "sequence": 23,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 14243,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 62
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T17:57:46Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 282,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:59:25Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "204.156566805243",
+            "fraction": "313491130000000000/1535542720499691"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "205.294924346671",
+                "fraction": "32000000000/155873313"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 155873313,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "205.067011028863",
+                "fraction": "4000000000/19505819"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 156046552,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "203.246122581624",
+                "fraction": "16000000000/78722289"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 157444578,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "192.349275123041",
+                "fraction": "32000000000/166364027"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 166364027,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "200.75541250394",
+              "fraction": "4000000000/19924743"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 159397944,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "101.349940732329",
+            "fraction": "1263197884000000000/12463725926946249"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.932802060994",
+                "fraction": "16000000000/160107589"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 160107589,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "102.767079403665",
+                "fraction": "8000000000/77845941"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 155691882,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.241912737765",
+                "fraction": "3200000000/32244441"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 161222205,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "104.931045612686",
+                "fraction": "250000000/2382517"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 152481088,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "102.327578270445",
+              "fraction": "3200000000/31272117"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 156360585,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 3,
+      "port": 40227,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-03.a",
+      "sequence": 25,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13340,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 282
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T17:58:52Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 43,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:58:52Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "179.378008450027",
+            "fraction": "142715465200000000/795612942930843"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "179.519475731323",
+                "fraction": "800000000/4456341"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 178253640,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "184.218333173639",
+                "fraction": "8000000000/43426731"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 173706924,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "179.236541168732",
+                "fraction": "32000000000/178535023"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 178535023,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "178.548736342242",
+                "fraction": "1280000000/7168911"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 179222775,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "179.373041891004",
+              "fraction": "800000000/4459979"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 178399160,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "103.001018241849",
+            "fraction": "155360243000000000/1508336962603713"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "104.225957393914",
+                "fraction": "8000000000/76756311"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 153512622,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "101.776079089784",
+                "fraction": "2000000000/19650983"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 157207864,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "100.989806776897",
+                "fraction": "16000000000/158431831"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 158431831,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "109.584253915264",
+                "fraction": "8000000000/73003189"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 146006378,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "97.894917258573",
+              "fraction": "16000000000/163440559"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 163440559,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 3,
+      "port": 40226,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-03.b",
+      "sequence": 24,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13561,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 43
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T17:58:19Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 60,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T17:59:58Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "184.911053105493",
+            "fraction": "395577256000000000/2139283992797987"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "181.29698491953",
+                "fraction": "32000000000/176505969"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 176505969,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "191.543751594714",
+                "fraction": "32000000000/167063659"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 167063659,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "186.235006357859",
+                "fraction": "32000000000/171825913"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 171825913,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "183.587099853127",
+                "fraction": "16000000000/87152093"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 174304186,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "189.223132367092",
+              "fraction": "8000000000/42278129"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 169112516,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "98.623261043716",
+            "fraction": "519185820800000000/5264334349782521"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.899546011508",
+                "fraction": "2000000000/20020111"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 160160888,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "96.241802138332",
+                "fraction": "8000000000/83123963"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 166247926,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "97.773791594613",
+                "fraction": "3200000000/32728607"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 163643035,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.472730492818",
+                "fraction": "16000000000/160848103"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 160848103,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "100.015554293984",
+              "fraction": "16000000000/159975117"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 159975117,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 4,
+      "port": 40228,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-04.a",
+      "sequence": 26,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13500,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 60
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T17:59:25Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 22,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T18:00:34Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "183.088531058345",
+            "fraction": "43698559000000000/238674474842307"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "184.807168965776",
+                "fraction": "2000000000/10822091"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 173153456,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "181.369893150915",
+                "fraction": "4000000000/22054377"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 176435016,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "185.598449993105",
+                "fraction": "32000000000/172415233"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 172415233,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "175.893117228118",
+                "fraction": "6400000000/36385733"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 181928665,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "175.666568165298",
+              "fraction": "3200000000/18216329"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 182163290,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "98.387564307473",
+            "fraction": "1300978572000000000/13222998060347251"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "95.240864026071",
+                "fraction": "4000000000/41998779"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 167995116,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "100.528464945859",
+                "fraction": "16000000000/159158901"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 159158901,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "98.479972700367",
+                "fraction": "8000000000/81234791"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 162469582,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "98.295155914578",
+                "fraction": "16000000000/162775061"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 162775061,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "95.308516885822",
+              "fraction": "4000000000/41968967"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 167875868,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 4,
+      "port": 40229,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-04.b",
+      "sequence": 27,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13888,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 22
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T17:59:59Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 63,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T18:01:43Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "179.238324342094",
+            "fraction": "114263783360000000/637496382424979"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "193.416946633164",
+                "fraction": "32000000000/165445689"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 165445689,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "180.07761908125",
+                "fraction": "640000000/3554023"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 177701150,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "175.789048922356",
+                "fraction": "2000000000/11377273"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 182036368,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "178.399029602938",
+                "fraction": "32000000000/179373173"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 179373173,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "184.131433385413",
+              "fraction": "4000000000/21723613"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 173788904,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "89.810149811278",
+            "fraction": "1425431100000000000/15871603632722167"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "90.880421750591",
+                "fraction": "16000000000/176055521"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 176055521,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "88.739877871965",
+                "fraction": "8000000000/90151127"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 180302254,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "91.286574379668",
+                "fraction": "8000000000/87636107"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 175272214,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "86.888972646238",
+                "fraction": "3200000000/36828609"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 184143045,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "93.285021176341",
+              "fraction": "8000000000/85758677"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 171517354,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 5,
+      "port": 40231,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.a",
+      "sequence": 29,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13703,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 63
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T18:01:09Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 58,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T18:01:09Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "170.987381819255",
+            "fraction": "427823560000000000/2502076793317059"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "168.61799578827",
+                "fraction": "32000000000/189778083"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 189778083,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "177.338646894265",
+                "fraction": "32000000000/180445721"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 180445721,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "172.943430495727",
+                "fraction": "16000000000/92515801"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 185031602,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "169.031333142782",
+                "fraction": "32000000000/189314013"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 189314013,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "173.011288894688",
+              "fraction": "32000000000/184959029"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 184959029,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "104.950828769601",
+            "fraction": "610054408000000000/5812764083447617"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "96.728065572052",
+                "fraction": "8000000000/82706089"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 165412178,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "102.847496202774",
+                "fraction": "8000000000/77785073"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 155570146,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "115.092228833879",
+                "fraction": "16000000000/139018943"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 139018943,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "107.054161336429",
+                "fraction": "8000000000/74728529"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 149457058,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "97.849248445302",
+              "fraction": "16000000000/163516841"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 163516841,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 5,
+      "port": 40230,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-05.b",
+      "sequence": 28,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13749,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 58
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T18:00:35Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 31,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T18:02:18Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "193.940166594351",
+            "fraction": "1056019756800000000/5445080177789017"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "194.864035598249",
+                "fraction": "6400000000/32843413"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 164217065,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "187.540063246011",
+                "fraction": "500000000/2666097"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 170630208,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "197.369364887218",
+                "fraction": "16000000000/81066279"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 162132558,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "193.016297590453",
+                "fraction": "32000000000/165789109"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 165789109,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "191.278632804889",
+              "fraction": "6400000000/33459043"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 167295215,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "102.643133688955",
+            "fraction": "623736334000000000/6076746798184713"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "104.812112071949",
+                "fraction": "16000000000/152654113"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 152654113,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "104.556720413265",
+                "fraction": "4000000000/38256747"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 153026988,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "100.729546964644",
+                "fraction": "16000000000/158841179"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 158841179,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "97.773532885529",
+                "fraction": "4000000000/40910867"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 163643468,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "100.594318147475",
+              "fraction": "16000000000/159054709"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 159054709,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 6,
+      "port": 40232,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-06.a",
+      "sequence": 30,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 14194,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 31
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T18:01:43Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 34,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T18:02:51Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "190.036643276997",
+            "fraction": "538845841600000000/2835483895674687"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "191.694058200053",
+                "fraction": "6400000000/33386533"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 166932665,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "189.6360688277",
+                "fraction": "3200000000/16874427"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 168744270,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "186.753741532425",
+                "fraction": "16000000000/85674321"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 171348642,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "190.437217726294",
+                "fraction": "32000000000/168034381"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 168034381,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "195.635475255671",
+              "fraction": "8000000000/40892379"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 163569516,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "124.273063133564",
+            "fraction": "206006271200000000/1657690460068507"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "125.166705427927",
+                "fraction": "16000000000/127829521"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 127829521,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "125.061451093488",
+                "fraction": "3200000000/25587421"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 127937105,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "123.484675173639",
+                "fraction": "8000000000/64785367"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 129570734,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "123.406429635412",
+                "fraction": "2000000000/16206611"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 129652888,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "108.429039750052",
+              "fraction": "3200000000/29512389"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 147561945,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 6,
+      "port": 40233,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-06.b",
+      "sequence": 31,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 14023,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 34
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T18:02:18Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 441,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T18:03:59Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "187.827274133184",
+            "fraction": "5452119520000000000/29027304714724369"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "189.225478768402",
+                "fraction": "32000000000/169110419"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 169110419,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "186.429069497966",
+                "fraction": "32000000000/171647051"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 171647051,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "196.441064948757",
+                "fraction": "3200000000/16289873"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 162898730,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "179.708564599068",
+                "fraction": "16000000000/89033041"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 178066082,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "175.383249806787",
+              "fraction": "32000000000/182457561"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 182457561,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "96.972283229305",
+            "fraction": "75444931200000000/778005102979783"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "95.459055108447",
+                "fraction": "16000000000/167611129"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 167611129,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "92.904032932714",
+                "fraction": "8000000000/86110363"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 172220726,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "98.485511350163",
+                "fraction": "3200000000/32492089"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 162460445,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "99.709370243532",
+                "fraction": "16000000000/160466363"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 160466363,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "101.94450997211",
+              "fraction": "500000000/4904629"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 156948128,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 7,
+      "port": 40235,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-07.a",
+      "sequence": 33,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13036,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 441
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T18:03:26Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 585,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T18:03:26Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "198.281006432426",
+            "fraction": "26354032000000000/132912538997937"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "194.20863891127",
+                "fraction": "32000000000/164771249"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 164771249,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "195.518665745432",
+                "fraction": "16000000000/81833619"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 163667238,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "201.04334711942",
+                "fraction": "16000000000/79584827"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 159169654,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "202.233929066879",
+                "fraction": "16000000000/79116299"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 158232598,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "193.33409184742",
+              "fraction": "2000000000/10344787"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 165516592,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "95.853980819081",
+            "fraction": "247369700000000/2580693027939"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "94.130374039102",
+                "fraction": "3200000000/33995403"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 169977015,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "97.57758759906",
+                "fraction": "200000000/2049651"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 163972080,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "98.580722251415",
+                "fraction": "8000000000/81151769"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 162303538,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "93.699672112638",
+                "fraction": "3200000000/34151667"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 170758335,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "93.801400052729",
+              "fraction": "16000000000/170573147"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 170573147,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 7,
+      "port": 40234,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-07.b",
+      "sequence": 32,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13299,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 585
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T18:02:52Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 22,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T18:04:36Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "182.967568414214",
+            "fraction": "5597007744000000000/30590163013639343"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "181.445185157242",
+                "fraction": "32000000000/176361803"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 176361803,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "184.489951671185",
+                "fraction": "32000000000/173451181"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 173451181,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "180.312460081216",
+                "fraction": "3200000000/17746971"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 177469710,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "195.090648687015",
+                "fraction": "16000000000/82013157"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 164026314,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "181.451630966077",
+              "fraction": "16000000000/88177769"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 176355538,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "101.334556147281",
+            "fraction": "63157291400000000/623255223106777"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "101.173874942717",
+                "fraction": "2000000000/19767949"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 158143592,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "101.495237351846",
+                "fraction": "3200000000/31528573"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 157642865,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "106.437870658243",
+                "fraction": "4000000000/37580609"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 150322436,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "98.520650245405",
+                "fraction": "16000000000/162402501"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 162402501,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "105.930296448119",
+              "fraction": "16000000000/151042719"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 151042719,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 8,
+      "port": 40236,
+      "position_in_pair": 0,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-08.a",
+      "sequence": 34,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 14187,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 22
+      },
+      "side": "a",
+      "started_utc": "2026-11-25T18:03:59Z",
+      "variant": "baseline"
+    },
+    {
+      "client_retry_before_write": {
+        "shared": 399,
+        "single": 0
+      },
+      "ended_utc": "2026-11-25T18:05:12Z",
+      "modes": {
+        "shared": {
+          "median_mib_per_second": {
+            "decimal": "195.515992306235",
+            "fraction": "5240632000000000000/26804109158455179"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "222.20941431848",
+                "fraction": "320000000/1440083"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 144008300,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "200.353923954454",
+                "fraction": "32000000000/159717361"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 159717361,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "190.345433360549",
+                "fraction": "32000000000/168115407"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 168115407,
+              "writers": 2
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "190.678060658016",
+                "fraction": "32000000000/167822139"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 167822139,
+              "writers": 2
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "190.095047642631",
+              "fraction": "16000000000/84168421"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 168336842,
+            "writers": 2
+          },
+          "writers": 2
+        },
+        "single": {
+          "median_mib_per_second": {
+            "decimal": "94.936403850468",
+            "fraction": "26965960000000000/284042357897541"
+          },
+          "records_per_writer": 1024,
+          "trials": [
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "95.365063034191",
+                "fraction": "16000000000/167776327"
+              },
+              "records_per_writer": 1024,
+              "rep": 0,
+              "wall_ns": 167776327,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "95.3612531613",
+                "fraction": "1600000000/16778303"
+              },
+              "records_per_writer": 1024,
+              "rep": 1,
+              "wall_ns": 167783030,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "94.511554539635",
+                "fraction": "1600000000/16929147"
+              },
+              "records_per_writer": 1024,
+              "rep": 2,
+              "wall_ns": 169291470,
+              "writers": 1
+            },
+            {
+              "recomputed_mib_per_second": {
+                "decimal": "94.437694182344",
+                "fraction": "8000000000/84711937"
+              },
+              "records_per_writer": 1024,
+              "rep": 3,
+              "wall_ns": 169423874,
+              "writers": 1
+            }
+          ],
+          "warmup": {
+            "recomputed_mib_per_second": {
+              "decimal": "97.541306762106",
+              "fraction": "1600000000/16403307"
+            },
+            "records_per_writer": 1024,
+            "wall_ns": 164033070,
+            "writers": 1
+          },
+          "writers": 1
+        }
+      },
+      "pair": 8,
+      "port": 40237,
+      "position_in_pair": 1,
+      "runtime": "/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-placebo.pair-08.b",
+      "sequence": 35,
+      "series": "placebo",
+      "server_counters_both_modes": {
+        "server.frontend.inline_requests": 13364,
+        "server.write.append_gate.timeouts": 0,
+        "server.write.append_gate.waits": 0,
+        "server.write.retry_before_write": 399
+      },
+      "side": "b",
+      "started_utc": "2026-11-25T18:04:37Z",
+      "variant": "baseline"
+    }
+  ],
+  "binary_identities": {
+    "baseline": {
+      "client_sha256": "2deefb07a67824174266d2f96c53ad40e8d6083e45fbbc14d0980fd260f7879d",
+      "server_sha256": "596b10073be5cba5a357f0239cf4109cef0148af6943ddc522cd108565f2bdd1"
+    },
+    "candidate": {
+      "client_sha256": "2deefb07a67824174266d2f96c53ad40e8d6083e45fbbc14d0980fd260f7879d",
+      "server_sha256": "737bb35ea940b7bf1d9cfe89038a4430941bd6736e6b6ffba1fd563ef05de06c"
+    }
+  },
+  "calculation": {
+    "arm_median": "median of four trial rates (mean of middle two)",
+    "pair_delta": "B-arm median minus A-arm median, using logical sides",
+    "pair_delta_median_samples": 9,
+    "pooled_median_samples_per_side_mode": 36,
+    "rate_arithmetic": "exact fractions; helper mib_per_second is never used",
+    "rate_formula": "writers * 1024 * 16384 / 1048576 * 1e9 / wall_ns"
+  },
+  "integrity": {
+    "all_control_shared_retry_counts_positive": true,
+    "all_end_load_capture_exit_codes_zero": true,
+    "all_negative_controls_rejected": true,
+    "all_owned_servers_stopped": true,
+    "all_payload_backend_verifications_present": true,
+    "all_runner_exit_codes_zero": true,
+    "arms_completed": 36,
+    "candidate_pairs": 9,
+    "driver_complete": true,
+    "loadavg_not_exclusive_host_proof": true,
+    "placebo_pairs": 9,
+    "schema_version": 2,
+    "sequence_values": "0..35 exactly once",
+    "unique_fresh_runtimes": 36,
+    "unique_ports": 36
+  },
+  "pair_comparisons": [
+    {
+      "pair": 0,
+      "series": "candidate",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "179.990611280894",
+          "fraction": "4551709120000000/25288591930479"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "184.027285384778",
+          "fraction": "55678648160000000/302556482554111"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "4.036674103884",
+          "fraction": "30885511602287489076320000000/7651227423232001778067649169"
+        },
+        "delta_positive": true
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "93.61006367362",
+          "fraction": "170951424000000000/1826207752577087"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "94.730493088171",
+          "fraction": "67563454600000000/713217596546391"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "1.120429414551",
+          "fraction": "1459340829947027013966200000000/1302483504087416274961199143017"
+        },
+        "delta_positive": true
+      }
+    },
+    {
+      "pair": 1,
+      "series": "candidate",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "179.499513639805",
+          "fraction": "1426458940000000000/7946867994653289"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "179.992678372577",
+          "fraction": "2845509992000000000/15809031888007769"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "0.493164732772",
+          "fraction": "61957414497175545658828000000000/125632289537262198522530093402241"
+        },
+        "delta_positive": true
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "95.412410788283",
+          "fraction": "2683096336000000000/28121041212905617"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "106.12916633943",
+          "fraction": "2412160624000000000/22728536435358817"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "10.716755551147",
+          "fraction": "6849615487298387217830496000000000/639150109807752215845546549775089"
+        },
+        "delta_positive": true
+      }
+    },
+    {
+      "pair": 2,
+      "series": "candidate",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "177.917573134523",
+          "fraction": "8993662600000000/50549602501603"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "177.354315055687",
+          "fraction": "1443438296000000/8138726681371"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-0.563258078835",
+          "fraction": "-231729667477307836112000000/411409398612494583897737713"
+        },
+        "delta_positive": false
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "94.253606372437",
+          "fraction": "169757152500000000/1801067980669259"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "100.531784123011",
+          "fraction": "318311731000000000/3166279538126091"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "6.278177750574",
+          "fraction": "35802468164205976661451500000000/5702684693967152780072909536569"
+        },
+        "delta_positive": true
+      }
+    },
+    {
+      "pair": 3,
+      "series": "candidate",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "177.155601147763",
+          "fraction": "5780380576000000000/32628833288644773"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "182.391988972104",
+          "fraction": "1403570884000000000/7695353792181451"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "5.236387824341",
+          "fraction": "1314806797058171173693556000000000/251090415982228918875587098705623"
+        },
+        "delta_positive": true
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "102.830672106684",
+          "fraction": "1246377236000000000/12120675771786389"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "128.968134176569",
+          "fraction": "20677166500000000/160327716858267"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "26.137462069885",
+          "fraction": "50792414433745740576756500000000/1943280273269825020881312727863"
+        },
+        "delta_positive": true
+      }
+    },
+    {
+      "pair": 4,
+      "series": "candidate",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "190.455128965859",
+          "fraction": "26884007200000000/141156645903819"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "186.93144532323",
+          "fraction": "43827471616000000/234457458670029"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-3.523683642629",
+          "fraction": "-793313708975320895968000000/225137608659826949186339733"
+        },
+        "delta_positive": false
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "97.949647000983",
+          "fraction": "261359039200000000/2668299960257913"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "105.155494206729",
+          "fraction": "76166406500000000/724321701634169"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "7.205847205746",
+          "fraction": "13926795426122566669209700000000/1932707567684397060366813429297"
+        },
+        "delta_positive": true
+      }
+    },
+    {
+      "pair": 5,
+      "series": "candidate",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "179.551481489807",
+          "fraction": "1140844179200000000/6353855561279597"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "186.103360883893",
+          "fraction": "21497920562500000/115516025397909"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "6.551879394086",
+          "fraction": "4808896942463780656720512500000/733972140391419271575128162673"
+        },
+        "delta_positive": true
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "101.303803434057",
+          "fraction": "126352627600000000/1247264399922051"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "97.373287816665",
+          "fraction": "2629248080000000000/27001738761767541"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-3.930515617391",
+          "fraction": "-44124371190231494776217200000000/11226102497849325476699793982197"
+        },
+        "delta_positive": false
+      }
+    },
+    {
+      "pair": 6,
+      "series": "candidate",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "188.482498843821",
+          "fraction": "1358286572000000000/7206433384170573"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "183.567295975064",
+          "fraction": "1394584112000000000/7597127280174373"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-4.915202868757",
+          "fraction": "-269098468685059260683180000000000/54748191655641587720029415325729"
+        },
+        "delta_positive": false
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "99.163373341989",
+          "fraction": "1291807972000000000/13027067640638771"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "98.821518355214",
+          "fraction": "2590544768000000000/26214379328683143"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-0.341854986775",
+          "fraction": "-116742278986019997415868000000000/341496492672118081286954779937253"
+        },
+        "delta_positive": false
+      }
+    },
+    {
+      "pair": 7,
+      "series": "candidate",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "178.105081952633",
+          "fraction": "359366536000000000/2017721965370833"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "187.612651314859",
+          "fraction": "176202812500000/939184064961"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "9.507569362226",
+          "fraction": "18016961049934834971812500000/1895012317398077012726682513"
+        },
+        "delta_positive": true
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "96.52851445668",
+          "fraction": "530884934400000000/5499773174674207"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "97.745899629873",
+          "fraction": "40930191500000000/418740751837029"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "1.217385173193",
+          "fraction": "2803612676370422464742900000000/2302979154096201260133833811003"
+        },
+        "delta_positive": true
+      }
+    },
+    {
+      "pair": 8,
+      "series": "candidate",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "177.901111562542",
+          "fraction": "143900605200000000/808879741875089"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "179.006551986838",
+          "fraction": "572052270400000000/3195705766356879"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "1.105440424296",
+          "fraction": "2857499000325928368894800000000/2584941655399485762463813887231"
+        },
+        "delta_positive": true
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "99.399567332556",
+          "fraction": "2012081837500000/20242360117809"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "103.663168555689",
+          "fraction": "30870196700000000/297793296598071"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "4.263601223133",
+          "fraction": "8567051698256602131612500000/2009346383469219655494048813"
+        },
+        "delta_positive": true
+      }
+    },
+    {
+      "pair": 0,
+      "series": "placebo",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "192.386267390237",
+          "fraction": "2661421704000000000/13833740526820261"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "191.675815882849",
+          "fraction": "1335811612000000000/6969119217504399"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-0.710451507388",
+          "fraction": "-68493910108202133405164000000000/96408986955432509728043249828139"
+        },
+        "delta_positive": false
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "99.257721515123",
+          "fraction": "103195334400000000/1039670595141323"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "97.224378512213",
+          "fraction": "877701424000000000/9027585852757563"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-2.03334300291",
+          "fraction": "-19084379053559197570115200000000/9385715556225843430429242075849"
+        },
+        "delta_positive": false
+      }
+    },
+    {
+      "pair": 1,
+      "series": "placebo",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "185.889986301708",
+          "fraction": "5508750528000000000/29634466264681091"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "184.106145265949",
+          "fraction": "2781006360000000000/15105451021109197"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-1.78384103576",
+          "fraction": "-798522130929870676667256000000000/447641978697853037098048292093927"
+        },
+        "delta_positive": false
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "133.127240384166",
+          "fraction": "60108298750000000/451510138545237"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "93.760850049698",
+          "fraction": "1365216292000000000/14560621957633271"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-39.366390334468",
+          "fraction": "-258805217470095764806507250000000/6574268437395818176915489780227"
+        },
+        "delta_positive": false
+      }
+    },
+    {
+      "pair": 2,
+      "series": "placebo",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "192.029180190195",
+          "fraction": "1066566937600000000/5554192006358723"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "191.038324623058",
+          "fraction": "5360663360000000000/28060669871227419"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-0.990855567137",
+          "fraction": "-154429148667521233492774400000000/155854348291842387696028827425937"
+        },
+        "delta_positive": false
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "104.339524286856",
+          "fraction": "6133821580000000/58787133849073"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "102.028483501627",
+          "fraction": "502224214400000000/4922392229734481"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-2.311040785229",
+          "fraction": "-668753569791341634648780000000/289373330867037826910317986113"
+        },
+        "delta_positive": false
+      }
+    },
+    {
+      "pair": 3,
+      "series": "placebo",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "204.156566805243",
+          "fraction": "313491130000000000/1535542720499691"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "179.378008450027",
+          "fraction": "142715465200000000/795612942930843"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-24.778558355216",
+          "fraction": "-373727244832450696312800000000/15082687195713482212086615673"
+        },
+        "delta_positive": false
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "101.349940732329",
+          "fraction": "1263197884000000000/12463725926946249"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "103.001018241849",
+          "fraction": "155360243000000000/1508336962603713"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "1.651077509519",
+          "fraction": "3448825463974677826135000000000/2088833167486139169387782091393"
+        },
+        "delta_positive": true
+      }
+    },
+    {
+      "pair": 4,
+      "series": "placebo",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "184.911053105493",
+          "fraction": "395577256000000000/2139283992797987"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "183.088531058345",
+          "fraction": "43698559000000000/238674474842307"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-1.822522047148",
+          "fraction": "-132938008331775109837000000000/72941783359944745372218862287"
+        },
+        "delta_positive": false
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "98.623261043716",
+          "fraction": "519185820800000000/5264334349782521"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "98.387564307473",
+          "fraction": "1300978572000000000/13222998060347251"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-0.235696736243",
+          "fraction": "-16406916487582762318608800000000/69610282896193681972205590199771"
+        },
+        "delta_positive": false
+      }
+    },
+    {
+      "pair": 5,
+      "series": "placebo",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "179.238324342094",
+          "fraction": "114263783360000000/637496382424979"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "170.987381819255",
+          "fraction": "427823560000000000/2502076793317059"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-8.250942522839",
+          "fraction": "-1880112692212568094728320000000/227866414898445283561089773823"
+        },
+        "delta_positive": false
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "89.810149811278",
+          "fraction": "1425431100000000000/15871603632722167"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "104.950828769601",
+          "fraction": "610054408000000000/5812764083447617"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "15.140678958324",
+          "fraction": "1396847056661742524973436000000000/92257887543004135458796059226039"
+        },
+        "delta_positive": true
+      }
+    },
+    {
+      "pair": 6,
+      "series": "placebo",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "193.940166594351",
+          "fraction": "1056019756800000000/5445080177789017"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "190.036643276997",
+          "fraction": "538845841600000000/2835483895674687"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-3.903523317354",
+          "fraction": "-60268202940499045054414400000000/15439437154778219221293153512679"
+        },
+        "delta_positive": false
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "102.643133688955",
+          "fraction": "623736334000000000/6076746798184713"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "124.273063133564",
+          "fraction": "206006271200000000/1657690460068507"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "21.629929444609",
+          "fraction": "217886178450667708938827600000000/10073365195602643750841220133491"
+        },
+        "delta_positive": true
+      }
+    },
+    {
+      "pair": 7,
+      "series": "placebo",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "187.827274133184",
+          "fraction": "5452119520000000000/29027304714724369"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "198.281006432426",
+          "fraction": "26354032000000000/132912538997937"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "10.453732299242",
+          "fraction": "40331469002183334375568000000000/3858092769900803239336414626753"
+        },
+        "delta_positive": true
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "96.972283229305",
+          "fraction": "75444931200000000/778005102979783"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "95.853980819081",
+          "fraction": "247369700000000/2580693027939"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-1.118302410224",
+          "fraction": "-2245319018599506021700000000/2007792344960889701771157237"
+        },
+        "delta_positive": false
+      }
+    },
+    {
+      "pair": 8,
+      "series": "placebo",
+      "shared": {
+        "a_median_mib_per_second": {
+          "decimal": "182.967568414214",
+          "fraction": "5597007744000000000/30590163013639343"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "195.515992306235",
+          "fraction": "5240632000000000000/26804109158455179"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "12.548423892021",
+          "fraction": "10288980643599817444869824000000000/819942068592527192425788536507397"
+        },
+        "delta_positive": true
+      },
+      "single": {
+        "a_median_mib_per_second": {
+          "decimal": "101.334556147281",
+          "fraction": "63157291400000000/623255223106777"
+        },
+        "b_median_mib_per_second": {
+          "decimal": "94.936403850468",
+          "fraction": "26965960000000000/284042357897541"
+        },
+        "delta_b_minus_a_mib_per_second": {
+          "decimal": "-6.398152296814",
+          "fraction": "-1132670551589663969527400000000/177030883143206917955868735357"
+        },
+        "delta_positive": false
+      }
+    }
+  ],
+  "raw_root": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-pairs/paired-confirmation-raw",
+  "schema_version": 1,
+  "scope_limits": [
+    "All paired arms enabled metrics; these are metrics-enabled paired results.",
+    "Server counters are one final snapshot covering both modes and are not split by mode.",
+    "Loadavg and unique runtime receipts are freshness evidence, not exclusive-host proof.",
+    "Single safety is a smoking-gun bound and carries no statistical significance claim.",
+    "No general, WAN, durable, O_SYNC, or single-client-launch claim follows.",
+    "If adopted, production metrics-off A/B measurement remains required."
+  ],
+  "series_summaries": {
+    "candidate": {
+      "shared": {
+        "max_absolute_pair_delta_mib_per_second": {
+          "decimal": "9.507569362226",
+          "fraction": "18016961049934834971812500000/1895012317398077012726682513"
+        },
+        "median_pair_delta_mib_per_second": {
+          "decimal": "1.105440424296",
+          "fraction": "2857499000325928368894800000000/2584941655399485762463813887231"
+        },
+        "pair_deltas_b_minus_a_mib_per_second": [
+          {
+            "decimal": "4.036674103884",
+            "fraction": "30885511602287489076320000000/7651227423232001778067649169"
+          },
+          {
+            "decimal": "0.493164732772",
+            "fraction": "61957414497175545658828000000000/125632289537262198522530093402241"
+          },
+          {
+            "decimal": "-0.563258078835",
+            "fraction": "-231729667477307836112000000/411409398612494583897737713"
+          },
+          {
+            "decimal": "5.236387824341",
+            "fraction": "1314806797058171173693556000000000/251090415982228918875587098705623"
+          },
+          {
+            "decimal": "-3.523683642629",
+            "fraction": "-793313708975320895968000000/225137608659826949186339733"
+          },
+          {
+            "decimal": "6.551879394086",
+            "fraction": "4808896942463780656720512500000/733972140391419271575128162673"
+          },
+          {
+            "decimal": "-4.915202868757",
+            "fraction": "-269098468685059260683180000000000/54748191655641587720029415325729"
+          },
+          {
+            "decimal": "9.507569362226",
+            "fraction": "18016961049934834971812500000/1895012317398077012726682513"
+          },
+          {
+            "decimal": "1.105440424296",
+            "fraction": "2857499000325928368894800000000/2584941655399485762463813887231"
+          }
+        ],
+        "pooled_a_median_mib_per_second": {
+          "decimal": "179.868472772463",
+          "fraction": "142326376800000000/791280287235473"
+        },
+        "pooled_b_median_mib_per_second": {
+          "decimal": "183.115453545761",
+          "fraction": "2796052488000000000/15269342012695087"
+        },
+        "positive_pair_delta_count": 6
+      },
+      "single": {
+        "max_absolute_pair_delta_mib_per_second": {
+          "decimal": "26.137462069885",
+          "fraction": "50792414433745740576756500000000/1943280273269825020881312727863"
+        },
+        "median_pair_delta_mib_per_second": {
+          "decimal": "4.263601223133",
+          "fraction": "8567051698256602131612500000/2009346383469219655494048813"
+        },
+        "pair_deltas_b_minus_a_mib_per_second": [
+          {
+            "decimal": "1.120429414551",
+            "fraction": "1459340829947027013966200000000/1302483504087416274961199143017"
+          },
+          {
+            "decimal": "10.716755551147",
+            "fraction": "6849615487298387217830496000000000/639150109807752215845546549775089"
+          },
+          {
+            "decimal": "6.278177750574",
+            "fraction": "35802468164205976661451500000000/5702684693967152780072909536569"
+          },
+          {
+            "decimal": "26.137462069885",
+            "fraction": "50792414433745740576756500000000/1943280273269825020881312727863"
+          },
+          {
+            "decimal": "7.205847205746",
+            "fraction": "13926795426122566669209700000000/1932707567684397060366813429297"
+          },
+          {
+            "decimal": "-3.930515617391",
+            "fraction": "-44124371190231494776217200000000/11226102497849325476699793982197"
+          },
+          {
+            "decimal": "-0.341854986775",
+            "fraction": "-116742278986019997415868000000000/341496492672118081286954779937253"
+          },
+          {
+            "decimal": "1.217385173193",
+            "fraction": "2803612676370422464742900000000/2302979154096201260133833811003"
+          },
+          {
+            "decimal": "4.263601223133",
+            "fraction": "8567051698256602131612500000/2009346383469219655494048813"
+          }
+        ],
+        "pooled_a_median_mib_per_second": {
+          "decimal": "97.836098250666",
+          "fraction": "261662117600000000/2674494611688169"
+        },
+        "pooled_b_median_mib_per_second": {
+          "decimal": "100.531784123011",
+          "fraction": "318311731000000000/3166279538126091"
+        },
+        "positive_pair_delta_count": 7
+      }
+    },
+    "placebo": {
+      "shared": {
+        "max_absolute_pair_delta_mib_per_second": {
+          "decimal": "24.778558355216",
+          "fraction": "373727244832450696312800000000/15082687195713482212086615673"
+        },
+        "median_pair_delta_mib_per_second": {
+          "decimal": "-1.78384103576",
+          "fraction": "-798522130929870676667256000000000/447641978697853037098048292093927"
+        },
+        "pair_deltas_b_minus_a_mib_per_second": [
+          {
+            "decimal": "-0.710451507388",
+            "fraction": "-68493910108202133405164000000000/96408986955432509728043249828139"
+          },
+          {
+            "decimal": "-1.78384103576",
+            "fraction": "-798522130929870676667256000000000/447641978697853037098048292093927"
+          },
+          {
+            "decimal": "-0.990855567137",
+            "fraction": "-154429148667521233492774400000000/155854348291842387696028827425937"
+          },
+          {
+            "decimal": "-24.778558355216",
+            "fraction": "-373727244832450696312800000000/15082687195713482212086615673"
+          },
+          {
+            "decimal": "-1.822522047148",
+            "fraction": "-132938008331775109837000000000/72941783359944745372218862287"
+          },
+          {
+            "decimal": "-8.250942522839",
+            "fraction": "-1880112692212568094728320000000/227866414898445283561089773823"
+          },
+          {
+            "decimal": "-3.903523317354",
+            "fraction": "-60268202940499045054414400000000/15439437154778219221293153512679"
+          },
+          {
+            "decimal": "10.453732299242",
+            "fraction": "40331469002183334375568000000000/3858092769900803239336414626753"
+          },
+          {
+            "decimal": "12.548423892021",
+            "fraction": "10288980643599817444869824000000000/819942068592527192425788536507397"
+          }
+        ],
+        "pooled_a_median_mib_per_second": {
+          "decimal": "189.888664293134",
+          "fraction": "1078526835200000000/5679785253189543"
+        },
+        "pooled_b_median_mib_per_second": {
+          "decimal": "187.17053519763",
+          "fraction": "20262865600000000/108258843084489"
+        },
+        "positive_pair_delta_count": 2
+      },
+      "single": {
+        "max_absolute_pair_delta_mib_per_second": {
+          "decimal": "39.366390334468",
+          "fraction": "258805217470095764806507250000000/6574268437395818176915489780227"
+        },
+        "median_pair_delta_mib_per_second": {
+          "decimal": "-1.118302410224",
+          "fraction": "-2245319018599506021700000000/2007792344960889701771157237"
+        },
+        "pair_deltas_b_minus_a_mib_per_second": [
+          {
+            "decimal": "-2.03334300291",
+            "fraction": "-19084379053559197570115200000000/9385715556225843430429242075849"
+          },
+          {
+            "decimal": "-39.366390334468",
+            "fraction": "-258805217470095764806507250000000/6574268437395818176915489780227"
+          },
+          {
+            "decimal": "-2.311040785229",
+            "fraction": "-668753569791341634648780000000/289373330867037826910317986113"
+          },
+          {
+            "decimal": "1.651077509519",
+            "fraction": "3448825463974677826135000000000/2088833167486139169387782091393"
+          },
+          {
+            "decimal": "-0.235696736243",
+            "fraction": "-16406916487582762318608800000000/69610282896193681972205590199771"
+          },
+          {
+            "decimal": "15.140678958324",
+            "fraction": "1396847056661742524973436000000000/92257887543004135458796059226039"
+          },
+          {
+            "decimal": "21.629929444609",
+            "fraction": "217886178450667708938827600000000/10073365195602643750841220133491"
+          },
+          {
+            "decimal": "-1.118302410224",
+            "fraction": "-2245319018599506021700000000/2007792344960889701771157237"
+          },
+          {
+            "decimal": "-6.398152296814",
+            "fraction": "-1132670551589663969527400000000/177030883143206917955868735357"
+          }
+        ],
+        "pooled_a_median_mib_per_second": {
+          "decimal": "100.331174512819",
+          "fraction": "2551590144000000000/25431678203607431"
+        },
+        "pooled_b_median_mib_per_second": {
+          "decimal": "98.387564307473",
+          "fraction": "1300978572000000000/13222998060347251"
+        },
+        "positive_pair_delta_count": 3
+      }
+    }
+  }
+}

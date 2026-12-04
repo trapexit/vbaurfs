@@ -1,0 +1,26 @@
+--- a/test-loopback.sh
++++ b/test-loopback.sh
+@@ -42,7 +42,8 @@
+ done
+ 
+ PORT=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')
+-OUT_DIR=$(mktemp -d /tmp/vbaurfs-loopback.XXXXXX)
++OUT_DIR=$(mktemp -d "${VBAURFS_TEST_ROOT:?}/loopback.XXXXXXXX")
++chmod 711 "$OUT_DIR"
+ SERVER_PID=""
+ CLIENT_PID=""
+ CLIENT2_PID=""
+@@ -70,11 +71,12 @@
+   fi
+   if [ "${LEG_FAILED:-0}" != "1" ]; then
+     rm -rf "$OUT_DIR"
++    rm -rf "$EXPORT"
+   fi
+ }
+ trap cleanup EXIT
+ 
+-EXPORT="$OUT_DIR/export"
++EXPORT=$(mktemp -d "${REVIEW_TMPFS_EXPORTS:?}/export.XXXXXXXX")
+ MOUNT="$OUT_DIR/mnt"
+ mkdir -p "$EXPORT" "$MOUNT"
+ 

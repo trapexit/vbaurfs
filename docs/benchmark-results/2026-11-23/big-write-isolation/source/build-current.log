@@ -1,0 +1,36 @@
+make: Entering directory '/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-write-cause.pGQ5UvOk/current'
+mkdir -p build/.objs
+mkdir -p build/.objs/tests
+make -C vendored/libfuse NDEBUG=1 LTO=1 build/libfuse.a
+make[1]: Entering directory '/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-write-cause.pGQ5UvOk/current/vendored/libfuse'
+libfuse MAKEFLAGS: w
+mkdir -p build/.objs/
+touch build/stamp
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/cpu.cpp -o build/.objs/cpu.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/debug.cpp -o build/.objs/debug.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/format.cpp -o build/.objs/format.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/fuse.cpp -o build/.objs/fuse.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/fuse_cfg.cpp -o build/.objs/fuse_cfg.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/fuse_dirents.cpp -o build/.objs/fuse_dirents.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/fuse_loop.cpp -o build/.objs/fuse_loop.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/fuse_lowlevel.cpp -o build/.objs/fuse_lowlevel.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/fuse_msgbuf.cpp -o build/.objs/fuse_msgbuf.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/fuse_opt.cpp -o build/.objs/fuse_opt.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/fuse_req.cpp -o build/.objs/fuse_req.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/fuse_session.cpp -o build/.objs/fuse_session.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/fuse_signals.cpp -o build/.objs/fuse_signals.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/helper.cpp -o build/.objs/helper.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/maintenance_thread.cpp -o build/.objs/maintenance_thread.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/mount.cpp -o build/.objs/mount.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/node.cpp -o build/.objs/node.cpp.o
+g++ -O2 -DNDEBUG -flto  -Wall -pipe -std=c++17 -MMD -MP -Iinclude -I.. -Ibuild -D_REENTRANT -D_FILE_OFFSET_BITS=64 -DFUSERMOUNT_DIR=\"/usr/local/bin\" -c lib/pin_threads.cpp -o build/.objs/pin_threads.cpp.o
+g++  -D_FILE_OFFSET_BITS=64 -DVBAURFS_VERSION=\"2.0.0\" -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe -Isrc -Ivendored -Ivendored/libfuse/include -c src/common.cpp -o build/.objs/common.o
+g++  -D_FILE_OFFSET_BITS=64 -DVBAURFS_VERSION=\"2.0.0\" -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe -Isrc -Ivendored -Ivendored/libfuse/include -c src/connection_pool.cpp -o build/.objs/connection_pool.o
+g++  -D_FILE_OFFSET_BITS=64 -DVBAURFS_VERSION=\"2.0.0\" -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe -Isrc -Ivendored -Ivendored/libfuse/include -c src/metrics.cpp -o build/.objs/metrics.o
+g++  -D_FILE_OFFSET_BITS=64 -DVBAURFS_VERSION=\"2.0.0\" -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe -Isrc -Ivendored -Ivendored/libfuse/include -c src/client.cpp -o build/.objs/client.o
+g++  -D_FILE_OFFSET_BITS=64 -DVBAURFS_VERSION=\"2.0.0\" -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe -Isrc -Ivendored -Ivendored/libfuse/include -c src/server.cpp -o build/.objs/server.o
+ar rcs build/libfuse.a build/.objs/cpu.cpp.o build/.objs/debug.cpp.o build/.objs/format.cpp.o build/.objs/fuse.cpp.o build/.objs/fuse_cfg.cpp.o build/.objs/fuse_dirents.cpp.o build/.objs/fuse_loop.cpp.o build/.objs/fuse_lowlevel.cpp.o build/.objs/fuse_msgbuf.cpp.o build/.objs/fuse_opt.cpp.o build/.objs/fuse_req.cpp.o build/.objs/fuse_session.cpp.o build/.objs/fuse_signals.cpp.o build/.objs/helper.cpp.o build/.objs/maintenance_thread.cpp.o build/.objs/mount.cpp.o build/.objs/node.cpp.o build/.objs/pin_threads.cpp.o
+make[1]: Leaving directory '/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-write-cause.pGQ5UvOk/current/vendored/libfuse'
+g++ -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe build/.objs/common.o build/.objs/connection_pool.o build/.objs/metrics.o build/.objs/client.o -o build/vbaurfs-client  -Wl,-O1 -Wl,--as-needed -Wl,--gc-sections /usr/lib64/libatomic.so.1 -lrt -pthread vendored/libfuse/build/libfuse.a
+g++ -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe build/.objs/common.o build/.objs/connection_pool.o build/.objs/metrics.o build/.objs/server.o -o build/vbaurfs-server  -Wl,-O1 -Wl,--as-needed -Wl,--gc-sections /usr/lib64/libatomic.so.1 -lrt -pthread
+make: Leaving directory '/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-write-cause.pGQ5UvOk/current'

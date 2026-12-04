@@ -1,0 +1,125 @@
+Mount a vbaurfs export through FUSE
+
+
+/dev/shm/vbaurfs-cwrite-inx29h-current/build/vbaurfs-client [OPTIONS]
+
+
+OPTIONS:
+  -h,     --help              Print this help message and exit
+          --config PATH (Env:VBAURFS_CLIENT_CONFIG) 
+                              Read client options from an INI/TOML config file
+          --server HOST:PORT REQUIRED (Env:VBAURFS_CLIENT_SERVER) 
+                              Remote server endpoint
+          --auth-token TOKEN (Env:VBAURFS_CLIENT_AUTH_TOKEN) 
+                              Shared secret sent immediately after TCP connect (visible in
+                              process args; prefer --auth-token-file)
+          --auth-token-file PATH (Env:VBAURFS_CLIENT_AUTH_TOKEN_FILE) 
+                              Read the shared secret from a regular file readable only by its
+                              owner
+          --mount PATH:DIR (Env:VBAURFS_CLIENT_MOUNT) 
+                              Local mountpoint; required unless --benchmark is set
+          --read-only{true}, --read-write{false} (Env:VBAURFS_CLIENT_READ_ONLY) 
+                              Mount the filesystem read-only: the kernel refuses every mutating
+                              syscall locally with EROFS and never sends mutating requests (the
+                              server's --read-only is the enforcing boundary; docs/posix.md
+                              P-15)
+          --min-connections N [2]  (Env:VBAURFS_CLIENT_MIN_CONNECTIONS) 
+                              Minimum warm TCP connections
+          --max-connections N [16]  (Env:VBAURFS_CLIENT_MAX_CONNECTIONS) 
+                              Maximum TCP connections
+          --idle-connection-timeout SECONDS [60]  (Env:VBAURFS_CLIENT_IDLE_CONNECTION_TIMEOUT) 
+                              Seconds an idle extra TCP connection can remain open above the
+                              minimum; 0 disables idle pruning
+          --request-deadline-ms MS [0]  (Env:VBAURFS_CLIENT_REQUEST_DEADLINE_MS) 
+                              Fail a steady-state RPC with EIO after this many milliseconds
+                              without a response; 0 waits indefinitely (trusted-server default)
+          --io-timeout-ms MS [0]  (Env:VBAURFS_CLIENT_IO_TIMEOUT_MS) 
+                              Tear the connection down (EIO) when a socket send/recv stalls
+                              this long while any request is outstanding (mid read or blocked
+                              send); only a fully idle header wait retries; also bounds
+                              response latency; 0 disables (trusted-server default)
+          --tcp-send-buffer BYTES [4194304]  (Env:VBAURFS_CLIENT_TCP_SEND_BUFFER) 
+                              TCP SO_SNDBUF bytes for each socket; 0 leaves the OS
+                              default/autotuning
+          --tcp-recv-buffer BYTES [4194304]  (Env:VBAURFS_CLIENT_TCP_RECV_BUFFER) 
+                              TCP SO_RCVBUF bytes for each socket; 0 leaves the OS
+                              default/autotuning
+          --attr-timeout SECONDS [1]  (Env:VBAURFS_CLIENT_ATTR_TIMEOUT) 
+                              Seconds the kernel may cache file attributes
+          --eof-trust-timeout SECONDS (Env:VBAURFS_CLIENT_EOF_TRUST_TIMEOUT) 
+                              Seconds a short server read (EOF) may be remembered so later
+                              reads past the old end are answered locally without an RPC;
+                              defaults to the --attr-timeout value unless set explicitly; 0
+                              disables
+          --entry-timeout SECONDS [1]  (Env:VBAURFS_CLIENT_ENTRY_TIMEOUT) 
+                              Seconds the kernel may cache directory entries
+          --readdir-cache BOOL [1]  (Env:VBAURFS_CLIENT_READDIR_CACHE) 
+                              Allow the kernel to cache entries returned by readdir
+          --metadata-cache-timeout SECONDS [0]  (Env:VBAURFS_CLIENT_METADATA_CACHE_TIMEOUT) 
+                              Seconds to keep vbaurfs client-side metadata cache entries after
+                              a kernel FUSE cache miss; 0 disables
+          --read-ahead-size BYTES [4194304]  (Env:VBAURFS_CLIENT_READ_AHEAD_SIZE) 
+                              Bytes requested for buffered sequential read-ahead RPCs
+          --read-prefetch-depth N [2]  (Env:VBAURFS_CLIENT_READ_PREFETCH_DEPTH) 
+                              Maximum asynchronous buffered read-ahead RPCs per file handle; 0
+                              disables prefetch
+          --write-coalesce-size BYTES [1048576]  (Env:VBAURFS_CLIENT_WRITE_COALESCE_SIZE) 
+                              Maximum bytes coalesced into one write RPC
+          --write-max-in-flight N [16]  (Env:VBAURFS_CLIENT_WRITE_MAX_IN_FLIGHT) 
+                              Maximum asynchronous write RPCs per file handle
+          --fuse-max-pages PAGES [512]  (Env:VBAURFS_CLIENT_FUSE_MAX_PAGES) 
+                              FUSE max_pages request size
+          --fuse-max-background N [256]  (Env:VBAURFS_CLIENT_FUSE_MAX_BACKGROUND) 
+                              Kernel FUSE max_background requests; 0 keeps libfuse default
+          --fuse-congestion-threshold N [192]  (Env:VBAURFS_CLIENT_FUSE_CONGESTION_THRESHOLD) 
+                              Kernel FUSE congestion threshold; 0 keeps libfuse default
+          --fuse-read-threads N [8]  (Env:VBAURFS_CLIENT_FUSE_READ_THREADS) 
+                              FUSE reader thread count; 0 keeps libfuse default
+          --fuse-read-spin-us US [50]  (Env:VBAURFS_CLIENT_FUSE_READ_SPIN_US) 
+                              Microseconds a FUSE reader polls for the next request before
+                              sleeping, so synchronous request streams stay on a hot thread; 0
+                              disables
+          --fuse-process-threads N [-1]  (Env:VBAURFS_CLIENT_FUSE_PROCESS_THREADS) 
+                              FUSE worker thread count; -1 keeps libfuse default
+          --fuse-process-thread-queue-depth N [2]  (Env:VBAURFS_CLIENT_FUSE_PROCESS_THREAD_QUEUE_DEPTH) 
+                              FUSE worker queue depth per process thread
+          --benchmark MODE (Env:VBAURFS_CLIENT_BENCHMARK) 
+                              Run a synthetic vbaurfs RPC benchmark instead of mounting; mode
+                              is upload or download
+          --benchmark-mib MIB [256]  (Env:VBAURFS_CLIENT_BENCHMARK_MIB) 
+                              MiB to transfer in synthetic benchmark mode
+          --benchmark-chunk BYTES [8388608]  (Env:VBAURFS_CLIENT_BENCHMARK_CHUNK) 
+                              Bytes per synthetic benchmark RPC
+          --keep-cache, --no-keep-cache{false} (Env:VBAURFS_CLIENT_KEEP_CACHE) 
+                              Keep regular-file data cached across close/open on trusted
+                              single-writer mounts
+          --direct-read{true}, --no-direct-read{false} [1]  (Env:VBAURFS_CLIENT_DIRECT_READ) 
+                              Receive file read replies directly into the FUSE read buffer,
+                              bypassing client read-ahead/cache copies (default on; use
+                              --no-direct-read to restore the client read-ahead/cache copy
+                              path)
+          --direct-write{true}, --no-direct-write{false} [1]  (Env:VBAURFS_CLIENT_DIRECT_WRITE) 
+                              Open write-only file handles in direct-IO mode with parallel
+                              writes (default on; bypasses the kernel writeback cache so
+                              concurrent writers don't collapse against the per-mount BDI
+                              writeback worker). Read-capable handles keep the writeback cache.
+                              Use --no-direct-write to restore single-stream kernel-side write
+                              merging at the cost of high-concurrency scalability.
+          --kernel-writeback-cache{true}, --no-kernel-writeback-cache{false} [1]  (Env:VBAURFS_CLIENT_KERNEL_WRITEBACK_CACHE) 
+                              Request FUSE writeback cache support from the kernel (major write
+                              throughput win; default on; auto-disabled when --direct-write is
+                              on and this flag was not set explicitly - see docs/posix.md P-13)
+          --clone-fd{true}, --no-clone-fd{false} [1]  (Env:VBAURFS_CLIENT_CLONE_FD) 
+                              Clone the /dev/fuse fd per read thread (FUSE_DEV_IOC_CLONE) so
+                              each FUSE reader gets its own kernel processing queue, removing
+                              the per-connection lock contention that caps multi-threaded reads
+                              (default on). The number of /dev/fuse fds tracks
+                              --fuse-read-threads; inert at 1 read thread. Falls back to the
+                              shared fd on kernels without the ioctl. Use --no-clone-fd to
+                              force the single shared fd.
+          --foreground{true}, --no-foreground{false} (Env:VBAURFS_CLIENT_FOREGROUND) 
+                              Run in the foreground (default; the only supported mode).
+                              Accepted as a no-op for backward compatibility: daemon mode is
+                              unsupported because the connection pool's sender/reader threads
+                              cannot survive libfuse's daemonize fork.
+          --dump-config       Print the resolved client config as INI and exit

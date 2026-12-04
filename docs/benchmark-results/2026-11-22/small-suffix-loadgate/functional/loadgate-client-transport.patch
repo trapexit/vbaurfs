@@ -1,0 +1,59 @@
+--- a/src/connection_pool.cpp
++++ b/src/connection_pool.cpp
+@@ -58,6 +58,7 @@
+ {
+ constexpr uint64_t kNsPerSecond = 1000ULL * 1000ULL * 1000ULL;
+ constexpr size_t kThreadLocalConnectionMaxLoad = 4;
++constexpr size_t kMaxDirectPayloadSuffixSize = 64U * 1024U;
+ constexpr int kRequestCompletionSpinCount = 128;
+ 
+ uint64_t
+@@ -554,10 +555,17 @@
+         // already fully on the wire, so this caller can write its own frame
+         // and skip the sender-thread wake (a futex round trip on the
+         // latency-critical small-RPC path). _sending keeps the sender and
+-        // other callers off _fd until this write finishes. Bulk requests
+-        // (payload suffix) stay on the sender so write-behind callers keep
+-        // returning as soon as their frame is queued.
+-        if(!_sending && _outbox.empty() && (payload_suffix_size == 0))
++        // other callers off _fd until this write finishes. Large bulk
++        // requests stay on the sender so a partial write cannot copy a large
++        // unsent suffix on the caller thread. A non-empty suffix also uses
++        // the sender when other requests are outstanding, preserving its
++        // batching opportunity under concurrency; zero-payload sends retain
++        // their direct path. The in-flight count is only a send heuristic,
++        // never a wire-ordering condition.
++        if(!_sending && _outbox.empty() &&
++           (payload_suffix_size <= kMaxDirectPayloadSuffixSize) &&
++           ((payload_suffix_size == 0) ||
++            (_in_flight.load(std::memory_order_relaxed) == 1)))
+           {
+             _sending = true;
+             send_directly = true;
+@@ -612,7 +620,12 @@
+       bool failed = false;
+       try
+         {
+-          result = try_send_message(_fd,request_id,opcode,payload_prefix,credentials,&unsent);
++          if(payload_suffix_size == 0)
++            result = try_send_message(_fd,request_id,opcode,payload_prefix,credentials,&unsent);
++          else
++            result = try_send_message(_fd,request_id,opcode,0,payload_prefix,
++                                      payload_suffix_data,payload_suffix_size,
++                                      credentials,&unsent);
+         }
+       catch(const std::exception &error)
+         {
+@@ -635,9 +648,9 @@
+                 request_id,
+                 opcode,
+                 tail ? std::move(unsent) : std::move(payload_prefix),
+-                nullptr,
+-                0,
+-                nullptr,
++                tail ? nullptr : payload_suffix_data,
++                tail ? 0 : payload_suffix_size,
++                tail ? nullptr : std::move(payload_suffix_owner),
+                 credentials,
+                 tail,
+               });

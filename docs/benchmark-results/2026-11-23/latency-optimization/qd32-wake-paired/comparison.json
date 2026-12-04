@@ -1,0 +1,299 @@
+{
+  "aggregate": {
+    "iops_ratio": {
+      "maximum": 1.0517241379376603,
+      "median": 0.988304093573873,
+      "minimum": 0.9270833333257312
+    },
+    "mean_clat_ratio": {
+      "maximum": 1.0801160472993108,
+      "median": 1.016388505873644,
+      "minimum": 0.9490002655126194
+    },
+    "p95_clat_ratio": {
+      "maximum": 1.2138364779874213,
+      "median": 1.0509554140127388,
+      "minimum": 0.8095238095238095
+    }
+  },
+  "basis": "FIO clat_ns",
+  "orders": [
+    {
+      "label": "wake1-p1-base",
+      "pair": 1,
+      "variant": "base"
+    },
+    {
+      "label": "wake1-p1-cand",
+      "pair": 1,
+      "variant": "cand"
+    },
+    {
+      "label": "wake1-p2-cand",
+      "pair": 2,
+      "variant": "cand"
+    },
+    {
+      "label": "wake1-p2-base",
+      "pair": 2,
+      "variant": "base"
+    },
+    {
+      "label": "wake1-p3-base",
+      "pair": 3,
+      "variant": "base"
+    },
+    {
+      "label": "wake1-p3-cand",
+      "pair": 3,
+      "variant": "cand"
+    },
+    {
+      "label": "wake1-p4-cand",
+      "pair": 4,
+      "variant": "cand"
+    },
+    {
+      "label": "wake1-p4-base",
+      "pair": 4,
+      "variant": "base"
+    },
+    {
+      "label": "wake1-p5-base",
+      "pair": 5,
+      "variant": "base"
+    },
+    {
+      "label": "wake1-p5-cand",
+      "pair": 5,
+      "variant": "cand"
+    }
+  ],
+  "pairs": [
+    {
+      "base": {
+        "case": "pair-1-base",
+        "checks": {
+          "no_short_or_drop": true,
+          "no_writes": true,
+          "one_ten_thousand_reads": true,
+          "ten_thousand_completion_samples": true,
+          "zero_job_error": true
+        },
+        "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+        "iops": 59171.597633,
+        "mean_clat_us": 533.4146546000001,
+        "p95_clat_us": 610.304,
+        "pair": 1,
+        "receipt_sha256": "f420b2ae5b8109ea049746535835de58cf19bfafaeeffa0c62f58f47502c7807",
+        "server_sha256": "7aaa46a005b538cd9e087cfb20e34852777e4fd9a711aac752725a17150dccff",
+        "variant": "base"
+      },
+      "cand": {
+        "case": "pair-1-cand",
+        "checks": {
+          "no_short_or_drop": true,
+          "no_writes": true,
+          "one_ten_thousand_reads": true,
+          "ten_thousand_completion_samples": true,
+          "zero_job_error": true
+        },
+        "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+        "iops": 58479.532164,
+        "mean_clat_us": 542.1565238,
+        "p95_clat_us": 626.688,
+        "pair": 1,
+        "receipt_sha256": "1c19759d0dcf9bb5bda2a6c2a1b12d194b2dadd452c1875ee1472e9f39e6612b",
+        "server_sha256": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979",
+        "variant": "cand"
+      },
+      "iops_ratio": 0.988304093573873,
+      "mean_clat_ratio": 1.016388505873644,
+      "p95_clat_ratio": 1.0268456375838926,
+      "pair": 1
+    },
+    {
+      "base": {
+        "case": "pair-2-base",
+        "checks": {
+          "no_short_or_drop": true,
+          "no_writes": true,
+          "one_ten_thousand_reads": true,
+          "ten_thousand_completion_samples": true,
+          "zero_job_error": true
+        },
+        "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+        "iops": 54644.808743,
+        "mean_clat_us": 578.6866186000001,
+        "p95_clat_us": 774.144,
+        "pair": 2,
+        "receipt_sha256": "6c7f402df95e666416adc691c43a3966e008341eeb3cf9445c97cec73050e5da",
+        "server_sha256": "7aaa46a005b538cd9e087cfb20e34852777e4fd9a711aac752725a17150dccff",
+        "variant": "base"
+      },
+      "cand": {
+        "case": "pair-2-cand",
+        "checks": {
+          "no_short_or_drop": true,
+          "no_writes": true,
+          "one_ten_thousand_reads": true,
+          "ten_thousand_completion_samples": true,
+          "zero_job_error": true
+        },
+        "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+        "iops": 57471.264368,
+        "mean_clat_us": 549.1737547,
+        "p95_clat_us": 626.688,
+        "pair": 2,
+        "receipt_sha256": "4c57f77fde35b616ba0cce2b0c731982ca0954658416f52173d05dda6dd18ee1",
+        "server_sha256": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979",
+        "variant": "cand"
+      },
+      "iops_ratio": 1.0517241379376603,
+      "mean_clat_ratio": 0.9490002655126194,
+      "p95_clat_ratio": 0.8095238095238095,
+      "pair": 2
+    },
+    {
+      "base": {
+        "case": "pair-3-base",
+        "checks": {
+          "no_short_or_drop": true,
+          "no_writes": true,
+          "one_ten_thousand_reads": true,
+          "ten_thousand_completion_samples": true,
+          "zero_job_error": true
+        },
+        "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+        "iops": 56818.181818,
+        "mean_clat_us": 556.0080211999999,
+        "p95_clat_us": 651.264,
+        "pair": 3,
+        "receipt_sha256": "6c48222a62774ef7130ff7d30af546293a35b2e346fe3bba13de477836e21324",
+        "server_sha256": "7aaa46a005b538cd9e087cfb20e34852777e4fd9a711aac752725a17150dccff",
+        "variant": "base"
+      },
+      "cand": {
+        "case": "pair-3-cand",
+        "checks": {
+          "no_short_or_drop": true,
+          "no_writes": true,
+          "one_ten_thousand_reads": true,
+          "ten_thousand_completion_samples": true,
+          "zero_job_error": true
+        },
+        "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+        "iops": 54945.054945,
+        "mean_clat_us": 575.9243111000001,
+        "p95_clat_us": 765.952,
+        "pair": 3,
+        "receipt_sha256": "41f83f2b80acef6621224e3842737e212e27bfa131f6f9f3bae0b8b5f80004bb",
+        "server_sha256": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979",
+        "variant": "cand"
+      },
+      "iops_ratio": 0.9670329670350946,
+      "mean_clat_ratio": 1.0358201485241454,
+      "p95_clat_ratio": 1.1761006289308176,
+      "pair": 3
+    },
+    {
+      "base": {
+        "case": "pair-4-base",
+        "checks": {
+          "no_short_or_drop": true,
+          "no_writes": true,
+          "one_ten_thousand_reads": true,
+          "ten_thousand_completion_samples": true,
+          "zero_job_error": true
+        },
+        "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+        "iops": 56179.775281,
+        "mean_clat_us": 563.095224,
+        "p95_clat_us": 651.264,
+        "pair": 4,
+        "receipt_sha256": "4851d890f5e8125d663325e6ed8e7cedf83d4fb9313b8433a18369758a1dcd3b",
+        "server_sha256": "7aaa46a005b538cd9e087cfb20e34852777e4fd9a711aac752725a17150dccff",
+        "variant": "base"
+      },
+      "cand": {
+        "case": "pair-4-cand",
+        "checks": {
+          "no_short_or_drop": true,
+          "no_writes": true,
+          "one_ten_thousand_reads": true,
+          "ten_thousand_completion_samples": true,
+          "zero_job_error": true
+        },
+        "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+        "iops": 52083.333333,
+        "mean_clat_us": 608.2081876,
+        "p95_clat_us": 790.528,
+        "pair": 4,
+        "receipt_sha256": "308affc25bbf3dca18ef7423546435cd69139d343c4195d1911dcddd24075c15",
+        "server_sha256": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979",
+        "variant": "cand"
+      },
+      "iops_ratio": 0.9270833333257312,
+      "mean_clat_ratio": 1.0801160472993108,
+      "p95_clat_ratio": 1.2138364779874213,
+      "pair": 4
+    },
+    {
+      "base": {
+        "case": "pair-5-base",
+        "checks": {
+          "no_short_or_drop": true,
+          "no_writes": true,
+          "one_ten_thousand_reads": true,
+          "ten_thousand_completion_samples": true,
+          "zero_job_error": true
+        },
+        "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+        "iops": 56179.775281,
+        "mean_clat_us": 562.9825668000001,
+        "p95_clat_us": 643.072,
+        "pair": 5,
+        "receipt_sha256": "5503f6ae622f68c6a00c5893679f2d172bf1479f0a838d171e97b21ea3b73d77",
+        "server_sha256": "7aaa46a005b538cd9e087cfb20e34852777e4fd9a711aac752725a17150dccff",
+        "variant": "base"
+      },
+      "cand": {
+        "case": "pair-5-cand",
+        "checks": {
+          "no_short_or_drop": true,
+          "no_writes": true,
+          "one_ten_thousand_reads": true,
+          "ten_thousand_completion_samples": true,
+          "zero_job_error": true
+        },
+        "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+        "iops": 55865.921788,
+        "mean_clat_us": 564.8452802,
+        "p95_clat_us": 675.84,
+        "pair": 5,
+        "receipt_sha256": "0dac6f24875ab25db8b66573314236ad7dbd6ec4ec86e457e3cb24d6207a53ca",
+        "server_sha256": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979",
+        "variant": "cand"
+      },
+      "iops_ratio": 0.99441340782461,
+      "mean_clat_ratio": 1.0033086520078014,
+      "p95_clat_ratio": 1.0509554140127388,
+      "pair": 5
+    }
+  ],
+  "rendered": [
+    "| Pair | Base IOPS | Candidate IOPS | IOPS cand/base | Base mean clat us | Candidate mean clat us | Mean cand/base | Base p95 clat us | Candidate p95 clat us | P95 cand/base |",
+    "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    "| 1 | 59171.598 | 58479.532 | 0.9883 | 533.415 | 542.157 | 1.0164 | 610.304 | 626.688 | 1.0268 |",
+    "| 2 | 54644.809 | 57471.264 | 1.0517 | 578.687 | 549.174 | 0.9490 | 774.144 | 626.688 | 0.8095 |",
+    "| 3 | 56818.182 | 54945.055 | 0.9670 | 556.008 | 575.924 | 1.0358 | 651.264 | 765.952 | 1.1761 |",
+    "| 4 | 56179.775 | 52083.333 | 0.9271 | 563.095 | 608.208 | 1.0801 | 651.264 | 790.528 | 1.2138 |",
+    "| 5 | 56179.775 | 55865.922 | 0.9944 | 562.983 | 564.845 | 1.0033 | 643.072 | 675.840 | 1.0510 |",
+    "",
+    "Median paired ratios over five pairs: IOPS 0.9883, mean clat 1.0164, p95 clat 1.0510.",
+    "Values below 1.0 favor the candidate for latency; values above 1.0 favor it for IOPS. Ratios compare the two members of each chronological pair. They are not comparisons to unrelated repetitions or to SSHFS.",
+    "PASS: ten validated QD32 trials, 10,000 reads and 10,000 completion samples per trial, metrics disabled, one alternating five-pair comparison."
+  ],
+  "schema": 1,
+  "workload": "randread-4k-qd32"
+}

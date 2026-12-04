@@ -1,0 +1,59 @@
+{
+  "client_host": "iml310.nyp-lab.ms.com",
+  "delta_convention": "B-arm median minus A-arm median",
+  "driver": "run-paired-confirmation.sh",
+  "execution_order": {
+    "even_pair": [
+      "a",
+      "b"
+    ],
+    "odd_pair": [
+      "b",
+      "a"
+    ]
+  },
+  "measured_repetitions_per_arm": 4,
+  "pair_index_base": 0,
+  "pairs_per_series": 9,
+  "port_scheme": {
+    "base": 39741,
+    "placebo_offset": 100,
+    "unique_port_per_arm": true
+  },
+  "promotion_criterion_fixed_before_results": {
+    "candidate_median_delta_strictly_greater_than_placebo_max_absolute_delta": true,
+    "candidate_median_relative_gain_pct_minimum": 20.0,
+    "candidate_pair_wins_required": 9
+  },
+  "runner": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/run-baseline.sh",
+  "runner_environment": {
+    "VBAURFS_BENCH_MODES": "shared",
+    "VBAURFS_BENCH_REPS": 4
+  },
+  "runner_sha256": "2398a25c0ce8767bb9594938aaa0590f79bbbaf6303b5e0d7e853d19b7eee8c2",
+  "schema_version": 1,
+  "series": {
+    "candidate": {
+      "a": "baseline",
+      "b": "candidate"
+    },
+    "placebo": {
+      "a": "baseline",
+      "b": "baseline"
+    }
+  },
+  "server_host": "iml39.nyp-lab.ms.com",
+  "sources": {
+    "baseline": {
+      "client_sha256": "3b1d1f9b15eb198f1f94de20228b3761a7f161eac62715093dcc3fb4fa7d1749",
+      "path": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-append-base.b35006f5/source",
+      "server_sha256": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+    },
+    "candidate": {
+      "client_sha256": "b91dde79ed72b0f19780561e2bdc307732fe6350c9b01284c52d4facc16ee4ca",
+      "path": "/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-concurrent-append.kges0i/control-client-build",
+      "server_sha256": "ec44bd24a6b5daa8aadec32250fdc3a32912a689c11339d9a80cd8cd7ac1d979"
+    }
+  },
+  "warmups_per_arm": 1
+}

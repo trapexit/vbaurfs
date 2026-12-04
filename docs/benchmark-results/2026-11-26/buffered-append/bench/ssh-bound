@@ -1,0 +1,51 @@
+#!/bin/bash
+# Run one owned process group and tear it down if the SSH session disappears.
+set -u
+STOP_TIMEOUT="${SSH_BOUND_STOP_TIMEOUT:-20}"
+[ "$#" -gt 0 ] || { echo "usage: ssh-bound COMMAND [ARG ...]" >&2; exit 2; }
+proc_field() {
+    local stat idx=$2
+    read -r stat 2>/dev/null < "/proc/$1/stat" || return 1
+    stat=${stat##*) }
+    set -- $stat
+    shift "$((idx - 1))" 2>/dev/null || return 1
+    echo "$1"
+}
+sshd_pid=
+p=$PPID
+while [ "${p:-0}" -gt 1 ]; do
+    read -r comm 2>/dev/null < "/proc/$p/comm" || break
+    case $comm in sshd|sshd-session) sshd_pid=$p; break ;; esac
+    p=$(proc_field "$p" 2)
+done
+watch_pid=
+if [ -n "$sshd_pid" ]; then
+    sshd_start=$(proc_field "$sshd_pid" 20)
+    (
+        while [ "$(proc_field "$sshd_pid" 20)" = "$sshd_start" ]; do sleep 2; done
+        kill -TERM $$
+    ) &
+    watch_pid=$!
+fi
+child=
+shutdown() {
+    trap '' HUP INT TERM EXIT
+    [ -z "$watch_pid" ] || kill "$watch_pid" 2>/dev/null
+    [ -z "$child" ] || {
+        kill -TERM "$child" 2>/dev/null
+        for ((i = 0; i < STOP_TIMEOUT * 10; i++)); do
+            kill -0 "$child" 2>/dev/null || break
+            sleep 0.1
+        done
+        sleep 0.5
+        kill -KILL -- "-$child" 2>/dev/null
+        wait "$child" 2>/dev/null
+    }
+}
+trap shutdown EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
+setsid "$@" &
+child=$!
+wait "$child"

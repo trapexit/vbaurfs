@@ -1,0 +1,252 @@
+2deefb07a67824174266d2f96c53ad40e8d6083e45fbbc14d0980fd260f7879d  /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/candidate/build/vbaurfs-client
+737bb35ea940b7bf1d9cfe89038a4430941bd6736e6b6ffba1fd563ef05de06c  /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/candidate/build/vbaurfs-server
+SERVER_READY pid=1422209 port=40133 owned_listener=yes
+1ddfef40433c11ad648b8a41057630adcf0b39d1838c3b23db840a6f90dfe13b  /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.server/append-probe
+737bb35ea940b7bf1d9cfe89038a4430941bd6736e6b6ffba1fd563ef05de06c  /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.server/vbaurfs-server
+25.93 28.60 27.40 17/11605 1422328
+PHASE_START shared
++ set -euo pipefail
++ '[' 10 '!=' 10 ']'
++ client=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/vbaurfs-client
++ probe=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe
++ host=iml39.nyp-lab.ms.com
++ port=40133
++ work=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared
++ out=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/results
++ token=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/auth.token
++ mode=shared
++ records=1024
++ reps=4
++ mkdir -p /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/results
++ mount_a=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-a
++ mount_b=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-b
++ mkdir -p /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-b
++ pid_a=
++ pid_b=
++ cleaned=0
++ trap cleanup EXIT
++ trap 'exit 129' HUP
++ trap 'exit 130' INT
++ trap 'exit 143' TERM
++ pid_a=563071
++ env -u VBAURFS_METRICS_FILE -u VBAURFS_METRICS_INTERVAL_SECONDS VBAURFS_METRICS=1 /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:40133 --mount /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-a --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ pid_b=563072
++ wait_count=0
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-a
++ env -u VBAURFS_METRICS_FILE -u VBAURFS_METRICS_INTERVAL_SECONDS VBAURFS_METRICS=1 /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:40133 --mount /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-b --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ kill -0 563071
++ kill -0 563072
++ wait_count=1
++ '[' 1 = 200 ']'
++ sleep 0.1
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-a
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-b
++ stat -c %d /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-a
++ stat -c %d /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-b
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-a
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-b
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-b vbaurfs-probe-shared-warm 1024 shared --keep
++ :
++ (( rep=0 ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-b vbaurfs-probe-shared-0 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 0 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":174386962,"mib_per_second":183.499957}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-b vbaurfs-probe-shared-1 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 1 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":175458428,"mib_per_second":182.379384}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-b vbaurfs-probe-shared-2 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 2 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":173801469,"mib_per_second":184.118122}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-b vbaurfs-probe-shared-3 1024 shared --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' shared 3 '{"mode":"shared","writers":2,"records_per_writer":1024,"wall_ns":174259066,"mib_per_second":183.634635}'
++ (( ++rep ))
++ (( rep<reps ))
++ rm -f /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/results/trial.json
+++ wc -l
++ '[' 4 = 4 ']'
++ cleaned=1
++ timeout 60 fusermount3 -u /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-b
++ reap_client 563072
++ local pid=563072
++ local ticks
++ local wait_rc=0
++ '[' -n 563072 ']'
++ for ticks in {1..50}
++ kill -0 563072
++ sleep 0.1
++ for ticks in {1..50}
++ kill -0 563072
++ break
++ kill -0 563072
++ kill -0 563072
++ wait 563072
++ return 0
++ pid_b=
++ timeout 60 fusermount3 -u /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared/mount-a
++ reap_client 563071
++ local pid=563071
++ local ticks
++ local wait_rc=0
++ '[' -n 563071 ']'
++ for ticks in {1..50}
++ kill -0 563071
++ break
++ kill -0 563071
++ kill -0 563071
++ wait 563071
++ return 0
++ pid_a=
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/results/shared-client-a.log
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/results/shared-client-b.log
++ find /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared -mindepth 1 -maxdepth 1 -type d -empty -delete
++ rmdir /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared
+PHASE_COMPLETE shared
++ echo 'PHASE_COMPLETE shared'
++ cleanup
++ local rc=0
++ local mount pid
++ trap - EXIT
++ '[' 1 = 0 ']'
++ '[' 0 = 0 ']'
++ '[' -e /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-shared ']'
++ exit 0
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.server/export/vbaurfs-probe-shared-warm
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.server/export/vbaurfs-probe-shared-0
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.server/export/vbaurfs-probe-shared-1
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.server/export/vbaurfs-probe-shared-2
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.server/export/vbaurfs-probe-shared-3
+PHASE_START single
++ set -euo pipefail
++ '[' 10 '!=' 10 ']'
++ client=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/vbaurfs-client
++ probe=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe
++ host=iml39.nyp-lab.ms.com
++ port=40133
++ work=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single
++ out=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/results
++ token=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/auth.token
++ mode=single
++ records=1024
++ reps=4
++ mkdir -p /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/results
++ mount_a=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-a
++ mount_b=/dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-b
++ mkdir -p /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-b
++ pid_a=
++ pid_b=
++ cleaned=0
++ trap cleanup EXIT
++ trap 'exit 129' HUP
++ trap 'exit 130' INT
++ trap 'exit 143' TERM
++ pid_a=563481
++ env -u VBAURFS_METRICS_FILE -u VBAURFS_METRICS_INTERVAL_SECONDS VBAURFS_METRICS=1 /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:40133 --mount /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-a --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ pid_b=563482
++ wait_count=0
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-a
++ env -u VBAURFS_METRICS_FILE -u VBAURFS_METRICS_INTERVAL_SECONDS VBAURFS_METRICS=1 /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/vbaurfs-client --foreground --server iml39.nyp-lab.ms.com:40133 --mount /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-b --auth-token-file /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/auth.token --min-connections 1 --max-connections 1 --idle-connection-timeout 0 --attr-timeout 0 --entry-timeout 0 --metadata-cache-timeout 0 --readdir-cache false --direct-write
++ kill -0 563481
++ kill -0 563482
++ wait_count=1
++ '[' 1 = 200 ']'
++ sleep 0.1
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-a
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-b
++ stat -c %d /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-a
++ stat -c %d /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-b
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-a
++ mountpoint -q /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-b
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-b vbaurfs-probe-single-warm 1024 single --keep
++ :
++ (( rep=0 ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-b vbaurfs-probe-single-0 1024 single --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' single 0 '{"mode":"single","writers":1,"records_per_writer":1024,"wall_ns":161508429,"mib_per_second":99.066037}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-b vbaurfs-probe-single-1 1024 single --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' single 1 '{"mode":"single","writers":1,"records_per_writer":1024,"wall_ns":170146217,"mib_per_second":94.036766}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-b vbaurfs-probe-single-2 1024 single --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' single 2 '{"mode":"single","writers":1,"records_per_writer":1024,"wall_ns":162309667,"mib_per_second":98.577000}'
++ (( ++rep ))
++ (( rep<reps ))
++ /v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness/append-probe --run /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-a /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-b vbaurfs-probe-single-3 1024 single --keep
+++ tr -d '\n'
++ printf '{"phase":"%s","rep":%s,"trial":%s}\n' single 3 '{"mode":"single","writers":1,"records_per_writer":1024,"wall_ns":161045628,"mib_per_second":99.350726}'
++ (( ++rep ))
++ (( rep<reps ))
++ rm -f /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/results/trial.json
+++ wc -l
++ '[' 4 = 4 ']'
++ cleaned=1
++ timeout 60 fusermount3 -u /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-b
++ reap_client 563482
++ local pid=563482
++ local ticks
++ local wait_rc=0
++ '[' -n 563482 ']'
++ for ticks in {1..50}
++ kill -0 563482
++ sleep 0.1
++ for ticks in {1..50}
++ kill -0 563482
++ break
++ kill -0 563482
++ kill -0 563482
++ wait 563482
++ return 0
++ pid_b=
++ timeout 60 fusermount3 -u /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single/mount-a
++ reap_client 563481
++ local pid=563481
++ local ticks
++ local wait_rc=0
++ '[' -n 563481 ']'
++ for ticks in {1..50}
++ kill -0 563481
++ break
++ kill -0 563481
++ kill -0 563481
++ wait 563481
++ return 0
++ pid_a=
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/results/single-client-a.log
++ for metrics in "$out/$mode-client-a.log" "$out/$mode-client-b.log"
++ test -r /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/results/single-client-b.log
++ find /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single -mindepth 1 -maxdepth 1 -type d -empty -delete
++ rmdir /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single
+PHASE_COMPLETE single
++ echo 'PHASE_COMPLETE single'
++ cleanup
++ local rc=0
++ local mount pid
++ trap - EXIT
++ '[' 1 = 0 ']'
++ '[' 0 = 0 ']'
++ '[' -e /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.client/mounts-single ']'
++ exit 0
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.server/export/vbaurfs-probe-single-warm
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.server/export/vbaurfs-probe-single-0
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.server/export/vbaurfs-probe-single-1
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.server/export/vbaurfs-probe-single-2
+VERIFY_OK /dev/shm/append-wait.20261125T174448Z.4171621.23926.series-candidate.pair-06.b.server/export/vbaurfs-probe-single-3
+NEGATIVE_CONTROL_REJECTED expected payload-byte mismatch
+RETRY_TOTALS mode=shared retries=0
+RETRY_TOTALS mode=single retries=0
+CONCURRENT_BASELINE_COMPLETE root=/v/global/user/m/mu/musumeci/tmp/omp/vbaurfs-next-perf.hoKe9L/append-harness

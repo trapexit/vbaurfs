@@ -1,0 +1,19 @@
+# Final landed tree (protocol 17, with --fast-write-only); make check log is correctness/make-check-fuse-required.txt
+332ec412ca12a343dc083f0e4c911f54b4ea80fb321ffa1790f2af229e1ed27d  landed/build/vbaurfs-client
+3e3f0eafbcc84adcbe7031d3e6d48e7d42147d13b21f75b11467d7c614bf2918  landed/build/vbaurfs-server
+b784b36ac0d983941b3dcd6b7a78ea2643f056c8aa1b669a0f4d5c2a6a4a12f8  landed/src/client.cpp
+3a980312e38d03d854db67c379db1d8608d39acf812e225f2b0467f9b2e55e2f  landed/src/server.cpp
+41b531cb53b360413ec27ab7c51d67c9e88cdbf252652aceb438640e409c1422  landed/src/common.hpp
+2c2d0e1563483c0425296ee737a61031655723e570a80a47b228d0f4961c42bd  landed/vendored/libfuse/lib/fuse.cpp
+6faef789381db1525de6feee0d01098ad13c70e963f6dd5ff4a2f56769b44439  landed/vendored/libfuse/include/fuse.h
+548cb23335dd22901d0c93145f151abf5f5245eabab869077489be171dfe0686  landed/vendored/libfuse/lib/name_aliases.hpp
+5c4369bd30f4e6c08d292014b37b02797c7e2b09b12feb0599e30ba74d687348  landed/tools/test-hardlink-visibility.py
+b4c339b072d2fcbe34b300b7dfcc1c94dd6106455b090e4d93ef8e96ce9b1294  landed/tools/append_fixture.py
+b50351d6e65bbf1667b21723dd601c76014ab0c95d5cd7240bc507b833c3e1b3  landed/tools/test-buffered-append.py
+d1cde6004cfde6e79dea821e292dfc22a7c7f61111099efec60facc270f0cf6a  landed/Makefile
+# Timed candidate (protocol 17) used for timing/ and the original gate; differs from landed only by --fast-write-only and test/doc edits
+cbf1c6da8d46fb64900d2277883f77f4cc0cbdaf77d15776d7d93761b6198363  candidate/build/vbaurfs-client
+3e3f0eafbcc84adcbe7031d3e6d48e7d42147d13b21f75b11467d7c614bf2918  candidate/build/vbaurfs-server
+# Frozen protocol-16 reference (rebuilt byte-for-byte, see frozen-v16-rebuild.txt)
+57db1de6a75bd13c7cace2a86ab7e5bce9c4233b694a31360a6f4a37cad548ca  frozen-v16/build/vbaurfs-client
+00a2613a09a497e0c0c094ff2bddba6833a7cc9017fd408c10d489b2ebe79b0d  frozen-v16/build/vbaurfs-server

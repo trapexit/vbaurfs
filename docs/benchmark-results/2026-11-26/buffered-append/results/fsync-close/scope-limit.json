@@ -1,0 +1,12 @@
+{
+  "timing_status": "VALID FOR THE EXACT SERIAL O_APPEND WORKLOAD MEASURED HERE",
+  "adoption_approved": false,
+  "performance_pass_is_not_overall_pass": true,
+  "scope": "one writer per fresh file, direct application 16 KiB O_APPEND writes, final fsync and close, exact backend tagged order and whole-file SHA-256 on every trial",
+  "correctness_limit_reported_by_parent": "a previously primed kernel-cached hardlink on the same mount returned the old 4096 bytes immediately after an accepted 4096 append while the server was paused",
+  "consequence": "these measurements do not certify same-mount read coherence, multi-hardlink behavior, concurrent-reader behavior, general POSIX behavior, or product adoption",
+  "frozen_candidate_sha256": "7b2cfaa6150b79bd56d890d84e60ccc8ef307f1b0b43e63c2f5906cc4b3039d4",
+  "candidate_behavior_rebuilt_or_changed_during_timing": false,
+  "metrics_enabled_for_timing": false,
+  "resampling_or_second_main_run": false
+}

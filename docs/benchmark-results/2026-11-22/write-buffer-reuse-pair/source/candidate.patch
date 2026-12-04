@@ -1,0 +1,99 @@
+--- a/src/client.cpp
++++ b/src/client.cpp
+@@ -322,7 +322,8 @@
+ //                        8-writer aggregate 2.89 either way.)
+ // write() returns once its data is coalesced or in flight; the window is
+ // retired by the next write that needs a slot, by any other operation's
+-// settle pass, or by close. 16 x 1 MiB bounds per-handle write memory.
++// settle pass, or by close. 16 x 1 MiB bounds in-flight payload memory;
++// one active coalescing buffer and at most one spare are held in addition.
+ constexpr uint32_t kClientReadAheadSize = 4U * 1024U * 1024U;
+ constexpr uint32_t kClientWriteCoalesceSize = 1024U * 1024U;
+ constexpr size_t kClientReadPrefetchMaxDepth = 2;
+@@ -612,6 +613,11 @@
+   uint64_t write_offset = 0;
+   RequestCredentials write_credentials;
+   RawByteBuffer write_buffer;
++  // One empty completed coalescing buffer may be retained for reuse. Keeping
++  // this separate from write_buffer preserves bytes being coalesced while an
++  // older RPC completes. Ownership is exclusive by construction: only
++  // _retain_write_spare_locked populates it after use_count() reaches one.
++  RawByteBuffer write_spare_buffer;
+   std::deque<PendingWrite> write_inflights;
+   // No-drain write window: a non-O_APPEND write_fh returns once its data is
+   // queued as async WriteFH RPCs (at most --write-max-in-flight per handle)
+@@ -3846,6 +3852,7 @@
+         if(!has_pending_write_data_locked(handle))
+           invalidate_read_buffers_after_remote_mutation_locked(handle,lock);
+         finish_read_cache_mutation_if_drained_locked(handle,lock);
++        _retain_write_spare_locked(handle,inflight.payload);
+         return;
+       }
+     catch(...)
+@@ -3902,6 +3909,7 @@
+         throw RpcError(EIO,"short remote write");
+       }
+     finish_read_cache_mutation_if_drained_locked(handle,lock);
++    _retain_write_spare_locked(handle,inflight.payload);
+   }
+ 
+   bool can_start_async_write_locked(const RemoteHandle *handle) const
+@@ -3936,16 +3944,43 @@
+     return true;
+   }
+ 
++  // Retain at most one empty payload allocation after its successful RPC.
++  // The pending entry and the outbound suffix sender both own this buffer;
++  // use_count()==1 proves that the sender has released its reference. Reuse
++  // must remain contingent on that check because the suffix is a raw pointer.
++  static void _retain_write_spare_locked(
++    RemoteHandle *handle,const std::shared_ptr<RawByteBuffer> &payload)
++  {
++    if((payload == nullptr) || (payload.use_count() != 1))
++      return;
++    if(handle->write_spare_buffer.capacity() >= payload->capacity())
++      return;
++    payload->clear();
++    handle->write_spare_buffer = std::move(*payload);
++  }
++
++  // Supply the next coalescing buffer without discarding the one just queued
++  // for asynchronous transmission. Only an actually retained allocation is
++  // counted as a reuse; the initial empty spare is not a hit.
++  static void _reuse_write_spare_locked(RemoteHandle *handle)
++  {
++    if(handle->write_spare_buffer.capacity() == 0)
++      return;
++    handle->write_buffer.swap(handle->write_spare_buffer);
++    metric_count("client.write.spare_buffer_reuses",1);
++  }
++
+   void start_async_write_locked(RemoteHandle *handle)
+   {
+     if(!can_start_async_write_locked(handle))
+       return;
+ 
+     // Take ownership of the populated write buffer so the sender thread can
+-    // safely consume it after we drop the handle mutex. The handle gets a
+-    // fresh empty buffer for subsequent coalescing.
++    // safely consume it after we drop the handle mutex. The handle then takes
++    // an available empty allocation for subsequent coalescing.
+     auto owned = std::make_shared<RawByteBuffer>();
+     owned->swap(handle->write_buffer);
++    _reuse_write_spare_locked(handle);
+     const uint8_t *write_data = owned->data();
+     const size_t write_size = owned->size();
+     const RequestCredentials write_credentials = handle->write_credentials;
+@@ -3993,9 +4028,11 @@
+       return;
+ 
+     // Detach state under the lock, then run the synchronous RPC chain
+-    // unlocked so other writers can coalesce into a fresh buffer in parallel.
++    // unlocked so other writers can coalesce into an available empty buffer
++    // in parallel. The spare is empty and exclusively owned by this handle.
+     RawByteBuffer staged;
+     staged.swap(handle->write_buffer);
++    _reuse_write_spare_locked(handle);
+     const uint64_t offset = handle->write_offset;
+     const uint64_t remote_fh = handle->remote_fh;
+     const RequestCredentials write_credentials = handle->write_credentials;

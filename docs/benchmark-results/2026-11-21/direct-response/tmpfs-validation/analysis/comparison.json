@@ -1,0 +1,433 @@
+{
+  "all_17_win": true,
+  "baseline_wins": 17,
+  "candidate_wins": 17,
+  "engagement_direct_frames": {
+    "server.response.Chmod.direct_frames": 2000,
+    "server.response.Create.direct_frames": 2000,
+    "server.response.GetAttr.direct_frames": 16574,
+    "server.response.Hello.direct_frames": 2,
+    "server.response.Mkdir.direct_frames": 41,
+    "server.response.Open.direct_frames": 41,
+    "server.response.OpenReadFH.direct_frames": 1999,
+    "server.response.ReadDirFH.direct_frames": 41,
+    "server.response.ReadDirPlusFH.direct_frames": 41,
+    "server.response.Release.direct_frames": 4040,
+    "server.response.Rename.direct_frames": 2000,
+    "server.response.Rmdir.direct_frames": 41,
+    "server.response.Unlink.direct_frames": 2000,
+    "server.response.WriteFH.direct_frames": 2000
+  },
+  "metric_count": 17,
+  "repetitions": 5,
+  "schema": 1,
+  "table": [
+    {
+      "baseline": 1464.9499282836914,
+      "baseline_values": [
+        1498.1711769104004,
+        1368.983956336975,
+        1482.9833450317383,
+        1464.9499282836914,
+        1434.1736688613892
+      ],
+      "candidate": 1593.7743186950684,
+      "candidate_over_baseline": 1.0879377430751542,
+      "candidate_over_sshfs": 1.9984435804477345,
+      "candidate_values": [
+        1427.1777000427246,
+        1557.4144477844238,
+        1593.7743186950684,
+        1732.6565141677856,
+        1620.2531642913818
+      ],
+      "strongest_sshfs": 797.5077877044678,
+      "strongest_sshfs_arm": "ssh377",
+      "workload": "write-buffered-1m"
+    },
+    {
+      "baseline": 873.7201356887817,
+      "baseline_values": [
+        807.8895454406738,
+        879.3473587036133,
+        873.7201356887817,
+        807.2526597976685,
+        878.2161226272583
+      ],
+      "candidate": 848.0331258773804,
+      "candidate_over_baseline": 0.9706004145238665,
+      "candidate_over_sshfs": 1.1006211181246635,
+      "candidate_values": [
+        771.9562749862671,
+        848.0331258773804,
+        846.630838394165,
+        871.1186723709106,
+        887.3483533859253
+      ],
+      "strongest_sshfs": 770.5041379928589,
+      "strongest_sshfs_arm": "ssh373",
+      "workload": "read-buffered-1m"
+    },
+    {
+      "baseline": 1419.2654190063477,
+      "baseline_values": [
+        1384.719404220581,
+        1444.2877283096313,
+        1424.2002773284912,
+        1419.2654190063477,
+        1415.3420867919922
+      ],
+      "candidate": 1386.5944480895996,
+      "candidate_over_baseline": 0.9769803657024058,
+      "candidate_over_sshfs": 2.9722410325870516,
+      "candidate_values": [
+        1480.838755607605,
+        1365.333333015442,
+        1283.2080192565918,
+        1386.5944480895996,
+        1421.235252380371
+      ],
+      "strongest_sshfs": 466.5148057937622,
+      "strongest_sshfs_arm": "ssh377x4",
+      "workload": "read-direct-1m"
+    },
+    {
+      "baseline": 1464.9499282836914,
+      "baseline_values": [
+        1289.6725435256958,
+        1391.304347038269,
+        1464.9499282836914,
+        1549.16792678833,
+        1544.4947204589844
+      ],
+      "candidate": 1477.6334772109985,
+      "candidate_over_baseline": 1.0086580084973737,
+      "candidate_over_sshfs": 1.8744588751239961,
+      "candidate_values": [
+        1389.4165534973145,
+        1477.6334772109985,
+        1432.1678314208984,
+        1558.5996952056885,
+        1490.5385732650757
+      ],
+      "strongest_sshfs": 788.2986907958984,
+      "strongest_sshfs_arm": "ssh377",
+      "workload": "write-fsync-1m"
+    },
+    {
+      "baseline": 28.244757652282715,
+      "baseline_values": [
+        27.25924587249756,
+        28.97811508178711,
+        27.92172908782959,
+        28.956634521484375,
+        28.244757652282715
+      ],
+      "candidate": 31.026607513427734,
+      "candidate_over_baseline": 1.0984908383846654,
+      "candidate_over_sshfs": 1.7466242986929263,
+      "candidate_values": [
+        31.680859565734863,
+        31.001983642578125,
+        31.026607513427734,
+        30.782111167907715,
+        32.09737014770508
+      ],
+      "strongest_sshfs": 17.763755798339844,
+      "strongest_sshfs_arm": "ssh377",
+      "workload": "randread-4k-qd1"
+    },
+    {
+      "baseline": 215.81491661071777,
+      "baseline_values": [
+        211.14864826202393,
+        215.81491661071777,
+        221.9460220336914,
+        211.14864826202393,
+        225.79479694366455
+      ],
+      "candidate": 255.31045722961426,
+      "candidate_over_baseline": 1.1830065374495762,
+      "candidate_over_sshfs": 1.653594771443685,
+      "candidate_values": [
+        255.31045722961426,
+        255.31045722961426,
+        235.31626415252686,
+        239.64723873138428,
+        256.9901313781738
+      ],
+      "strongest_sshfs": 154.39723300933838,
+      "strongest_sshfs_arm": "ssh373",
+      "workload": "randread-4k-qd32"
+    },
+    {
+      "baseline": 2873.2004737854004,
+      "baseline_values": [
+        2879.962495803833,
+        2812.8890352249146,
+        2814.4926986694336,
+        2969.9680099487305,
+        2873.2004737854004
+      ],
+      "candidate": 2927.7307710647583,
+      "candidate_over_baseline": 1.0189789392619426,
+      "candidate_over_sshfs": 2.286216884344833,
+      "candidate_values": [
+        3043.6168899536133,
+        2890.077444076538,
+        2927.7307710647583,
+        2878.7315015792847,
+        3098.127592086792
+      ],
+      "strongest_sshfs": 1280.600625038147,
+      "strongest_sshfs_arm": "ssh373",
+      "workload": "multi-read-1m-x4"
+    },
+    {
+      "baseline": 2830.2134742736816,
+      "baseline_values": [
+        2818.4383907318115,
+        2836.952395439148,
+        2851.3753299713135,
+        2830.2134742736816,
+        2827.177836418152
+      ],
+      "candidate": 2834.611946105957,
+      "candidate_over_baseline": 1.0015541130986256,
+      "candidate_over_sshfs": 1.1090759086639883,
+      "candidate_values": [
+        2832.6046209335327,
+        2836.981381416321,
+        2834.611946105957,
+        2830.4543714523315,
+        2845.390733718872
+      ],
+      "strongest_sshfs": 2555.832223892212,
+      "strongest_sshfs_arm": "ssh377x4",
+      "workload": "multi-write-1m-x4"
+    },
+    {
+      "baseline": 1459.685404952311,
+      "baseline_values": [
+        1459.685404952311,
+        1585.1853648395265,
+        1443.9777428158677,
+        1549.3229478084613,
+        1440.1851847717987
+      ],
+      "candidate": 1612.037080882953,
+      "candidate_over_baseline": 1.1043729528388477,
+      "candidate_over_sshfs": 1.280839589212651,
+      "candidate_values": [
+        1616.7777554662448,
+        1612.037080882953,
+        1492.6261469665824,
+        1649.157220878182,
+        1523.3380144241069
+      ],
+      "strongest_sshfs": 1258.5784312568708,
+      "strongest_sshfs_arm": "ssh373",
+      "workload": "metadata.mkdir"
+    },
+    {
+      "baseline": 1323.1817234868145,
+      "baseline_values": [
+        1323.1817234868145,
+        1354.0858032014103,
+        1325.9428628374408,
+        1316.8671206296985,
+        1318.221689834079
+      ],
+      "candidate": 1414.9721514378473,
+      "candidate_over_baseline": 1.0693709913927385,
+      "candidate_over_sshfs": 1.595387567876391,
+      "candidate_values": [
+        1440.7459562464385,
+        1396.6573151031985,
+        1414.9721514378473,
+        1456.9294541711488,
+        1389.4045374370307
+      ],
+      "strongest_sshfs": 886.9143648407056,
+      "strongest_sshfs_arm": "ssh373",
+      "workload": "metadata.create_write_close"
+    },
+    {
+      "baseline": 5620.731955153652,
+      "baseline_values": [
+        5802.265381373983,
+        5714.526606072988,
+        5620.731955153652,
+        5529.9802570856855,
+        5612.483694822838
+      ],
+      "candidate": 6371.688843175703,
+      "candidate_over_baseline": 1.1336048212250183,
+      "candidate_over_sshfs": 1.3753747313660145,
+      "candidate_values": [
+        6420.894927640688,
+        6060.561891965605,
+        6299.071816650045,
+        6413.020627692478,
+        6371.688843175703
+      ],
+      "strongest_sshfs": 4632.692965681707,
+      "strongest_sshfs_arm": "ssh373",
+      "workload": "metadata.stat"
+    },
+    {
+      "baseline": 3426.283921994637,
+      "baseline_values": [
+        3650.373604330986,
+        3444.3850194264783,
+        3426.283921994637,
+        3386.3285339514205,
+        3270.1636742916785
+      ],
+      "candidate": 3763.33303263048,
+      "candidate_over_baseline": 1.0983716231081129,
+      "candidate_over_sshfs": 1.8460260608780312,
+      "candidate_values": [
+        3763.33303263048,
+        3374.558042358678,
+        3752.596696062639,
+        3843.5902453753774,
+        3807.371694486535
+      ],
+      "strongest_sshfs": 2038.613166078768,
+      "strongest_sshfs_arm": "ssh373",
+      "workload": "metadata.open_read_close"
+    },
+    {
+      "baseline": 4777.764505678843,
+      "baseline_values": [
+        4697.289716912715,
+        4886.756276957195,
+        4777.764505678843,
+        4812.225099836587,
+        4574.265483832056
+      ],
+      "candidate": 4823.702000701072,
+      "candidate_over_baseline": 1.0096148512484506,
+      "candidate_over_sshfs": 2.1157048350794256,
+      "candidate_values": [
+        4907.646316628629,
+        5144.589008481663,
+        4716.824809381554,
+        4823.702000701072,
+        4741.661581254378
+      ],
+      "strongest_sshfs": 2279.950360145576,
+      "strongest_sshfs_arm": "ssh373",
+      "workload": "metadata.chmod"
+    },
+    {
+      "baseline": 1409.4947706024427,
+      "baseline_values": [
+        1416.1599769593038,
+        1414.0215408223671,
+        1409.4947706024427,
+        1397.6663920389644,
+        1330.9913635218038
+      ],
+      "candidate": 1519.841807994939,
+      "candidate_over_baseline": 1.0782883623933788,
+      "candidate_over_sshfs": 1.1089397234211789,
+      "candidate_values": [
+        1519.841807994939,
+        1515.1591471917952,
+        1516.0239938509944,
+        1528.322712597241,
+        1535.897226899236
+      ],
+      "strongest_sshfs": 1370.5359956861228,
+      "strongest_sshfs_arm": "ssh373",
+      "workload": "metadata.rename"
+    },
+    {
+      "baseline": 688.7924728758564,
+      "baseline_values": [
+        688.7924728758564,
+        677.6143696952607,
+        696.3711183849244,
+        706.6454976357882,
+        681.7230126809792
+      ],
+      "candidate": 745.4978656577935,
+      "candidate_over_baseline": 1.082325802059334,
+      "candidate_over_sshfs": 1.1549173111950288,
+      "candidate_values": [
+        745.9864880741051,
+        755.655997596498,
+        744.7942650260289,
+        745.4978656577935,
+        743.1861117294762
+      ],
+      "strongest_sshfs": 645.4989101223218,
+      "strongest_sshfs_arm": "ssh373",
+      "workload": "metadata.readdir"
+    },
+    {
+      "baseline": 2179.6270305051225,
+      "baseline_values": [
+        2241.71966117165,
+        2221.6535406284197,
+        2179.6270305051225,
+        2164.0430899282765,
+        2172.2593142680657
+      ],
+      "candidate": 2406.077191814183,
+      "candidate_over_baseline": 1.1038939956881437,
+      "candidate_over_sshfs": 1.158357912083544,
+      "candidate_values": [
+        2412.98669535962,
+        2417.081178162036,
+        2374.535179841067,
+        2406.077191814183,
+        2393.8940256940546
+      ],
+      "strongest_sshfs": 2077.1448675015827,
+      "strongest_sshfs_arm": "ssh373",
+      "workload": "metadata.unlink"
+    },
+    {
+      "baseline": 2670.919126037869,
+      "baseline_values": [
+        2812.9274550931955,
+        2670.919126037869,
+        2670.305046302422,
+        2648.5188390138214,
+        2688.8641364007
+      ],
+      "candidate": 3000.7432090743073,
+      "candidate_over_baseline": 1.1234871096698875,
+      "candidate_over_sshfs": 1.2801284558152939,
+      "candidate_values": [
+        3062.8134023813986,
+        3000.7432090743073,
+        3057.699321290126,
+        3000.2986797335675,
+        2941.317697092368
+      ],
+      "strongest_sshfs": 2344.095387804797,
+      "strongest_sshfs_arm": "ssh377",
+      "workload": "metadata.rmdir"
+    }
+  ],
+  "uncached_metadata_all_win": true,
+  "uncached_metadata_over_ssh377_uncached": {
+    "chmod": 1.6699160221322111,
+    "create_write_close": 1.61394519608738,
+    "mkdir": 1.503658507740685,
+    "open_read_close": 1.8213144690769787,
+    "readdir": 1.5153691796166142,
+    "rename": 1.5256343140562576,
+    "rmdir": 1.5457727620950776,
+    "stat": 1.5603537942893697,
+    "unlink": 1.4637606893606805
+  },
+  "units": {
+    "fio": "MiB/s aggregate (sum of per-job bw; fallback bw*1024)",
+    "metadata": "operations/s"
+  }
+}

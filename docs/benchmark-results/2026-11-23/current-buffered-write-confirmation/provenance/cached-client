@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+exec /dev/shm/vbaurfs-cwrite-inx29h-current/build/vbaurfs-client \
+  --no-direct-write "$@"

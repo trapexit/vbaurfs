@@ -1,0 +1,156 @@
+{
+  "higher_speedup_means": "other arm faster",
+  "note": "Noise bands are descriptive placebo ranges, not significance tests. Metrics are fresh-process cumulative count/total/min/max, never percentiles.",
+  "schema": 1,
+  "status": "complete",
+  "workloads": {
+    "append-microprobe": {
+      "candidate_vs_baseline": {
+        "equal_pairs": 0,
+        "faster_pairs": 8,
+        "max_absolute_placebo_log_speedup": 0.11837885979142042,
+        "max_speedup": 1.1256705018826827,
+        "median_speedup": 1.086876947186378,
+        "median_time_or_rate_by_repetition": {
+          "1": 1.0588832396642125,
+          "2": 1.0928378908457455,
+          "3": 1.1256705018826827,
+          "4": 1.1073478128903937,
+          "5": 1.04323245760767,
+          "6": 0.9691098688698138,
+          "7": 1.1103511359024627,
+          "8": 1.086876947186378,
+          "9": 1.0688922707351323
+        },
+        "min_speedup": 0.9691098688698138,
+        "n_pairs": 9,
+        "slower_pairs": 1
+      },
+      "noise_analysis": {
+        "candidate_median_outside_placebo_range": true,
+        "candidate_pairs_exceeding_placebo_max_absolute_log": 7,
+        "placebo_descriptive_log_noise_band": [
+          -0.05627882615075804,
+          0.05627882615075804
+        ]
+      },
+      "placebo_vs_baseline": {
+        "equal_pairs": 0,
+        "faster_pairs": 6,
+        "max_absolute_placebo_log_speedup": 0.05627882615075804,
+        "max_speedup": 1.0578926107425883,
+        "median_speedup": 1.0191904242653427,
+        "median_time_or_rate_by_repetition": {
+          "1": 1.0191904242653427,
+          "2": 1.0578926107425883,
+          "3": 0.9824893364388881,
+          "4": 0.9772473089623451,
+          "5": 1.015496595240961,
+          "6": 0.9723135980972987,
+          "7": 1.022001709685869,
+          "8": 1.0309500010491282,
+          "9": 1.0319942690388093
+        },
+        "min_speedup": 0.9723135980972987,
+        "n_pairs": 9,
+        "slower_pairs": 3
+      }
+    },
+    "randwrite-4k-qd1": {
+      "candidate_vs_baseline": {
+        "equal_pairs": 0,
+        "faster_pairs": 2,
+        "max_absolute_placebo_log_speedup": 0.22853439994908623,
+        "max_speedup": 1.1563981042654028,
+        "median_speedup": 0.9301470588235294,
+        "median_time_or_rate_by_repetition": {
+          "1": 0.9479553903345725,
+          "2": 1.0434782608695652,
+          "3": 0.7956989247311828,
+          "4": 0.8674242424242424,
+          "5": 0.9448818897637795,
+          "6": 0.9301470588235294,
+          "7": 0.9253731343283582,
+          "8": 0.8872180451127819,
+          "9": 1.1563981042654028
+        },
+        "min_speedup": 0.7956989247311828,
+        "n_pairs": 9,
+        "slower_pairs": 7
+      },
+      "noise_analysis": {
+        "candidate_median_outside_placebo_range": true,
+        "candidate_pairs_exceeding_placebo_max_absolute_log": 0,
+        "placebo_descriptive_log_noise_band": [
+          -0.23662690165149675,
+          0.23662690165149675
+        ]
+      },
+      "placebo_vs_baseline": {
+        "equal_pairs": 1,
+        "faster_pairs": 3,
+        "max_absolute_placebo_log_speedup": 0.23662690165149675,
+        "max_speedup": 1.2669683257918551,
+        "median_speedup": 0.9879032258064516,
+        "median_time_or_rate_by_repetition": {
+          "1": 1.2669683257918551,
+          "2": 1.1274900398406376,
+          "3": 1.0170648464163823,
+          "4": 1.0,
+          "5": 0.9545454545454546,
+          "6": 0.9540229885057471,
+          "7": 0.9879032258064516,
+          "8": 0.981203007518797,
+          "9": 0.9418604651162791
+        },
+        "min_speedup": 0.9418604651162791,
+        "n_pairs": 9,
+        "slower_pairs": 5
+      }
+    },
+    "randwrite-4k-qd32": {
+      "candidate_vs_baseline": {
+        "equal_pairs": 0,
+        "faster_pairs": 0,
+        "max_absolute_placebo_log_speedup": 0.13651894907225168,
+        "max_speedup": 0.9626086965358186,
+        "median_speedup": 0.948782534799448,
+        "median_time_or_rate_by_repetition": {
+          "1": 0.9094046598328216,
+          "2": 0.948782534799448,
+          "3": 0.9626086965358186,
+          "4": 0.9549999988528809,
+          "5": 0.872389789125852
+        },
+        "min_speedup": 0.872389789125852,
+        "n_pairs": 5,
+        "slower_pairs": 5
+      },
+      "noise_analysis": {
+        "candidate_median_outside_placebo_range": true,
+        "candidate_pairs_exceeding_placebo_max_absolute_log": 0,
+        "placebo_descriptive_log_noise_band": [
+          -0.2595380711222809,
+          0.2595380711222809
+        ]
+      },
+      "placebo_vs_baseline": {
+        "equal_pairs": 0,
+        "faster_pairs": 4,
+        "max_absolute_placebo_log_speedup": 0.2595380711222809,
+        "max_speedup": 1.296331135553416,
+        "median_speedup": 1.0215827297824864,
+        "median_time_or_rate_by_repetition": {
+          "1": 1.296331135553416,
+          "2": 0.9739442921072166,
+          "3": 1.017825315262819,
+          "4": 1.0215827297824864,
+          "5": 1.0656192232124122
+        },
+        "min_speedup": 0.9739442921072166,
+        "n_pairs": 5,
+        "slower_pairs": 1
+      }
+    }
+  }
+}

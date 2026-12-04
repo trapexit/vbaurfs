@@ -1,0 +1,56 @@
+Export a local directory over the vbaurfs TCP protocol
+
+
+/dev/shm/vbaurfs-fresh-sshfs.Y4I3IMc4/bin/vbaurfs-server [OPTIONS]
+
+
+OPTIONS:
+  -h,     --help              Print this help message and exit
+          --config PATH (Env:VBAURFS_SERVER_CONFIG) 
+                              Read server options from an INI/TOML config file
+          --export PATH:DIR REQUIRED (Env:VBAURFS_SERVER_EXPORT) 
+                              Directory to export
+          --listen HOST:PORT [127.0.0.1:9900]  (Env:VBAURFS_SERVER_LISTEN) 
+                              Listen endpoint
+          --workers COUNT [16]  (Env:VBAURFS_SERVER_WORKERS) 
+                              Server request worker threads
+          --read-only{true}, --read-write{false} (Env:VBAURFS_SERVER_READ_ONLY) 
+                              Reject every mutating operation server-side with EROFS (writes,
+                              creates, metadata changes, locks; docs/posix.md P-15)
+          --tcp-send-buffer BYTES [4194304]  (Env:VBAURFS_SERVER_TCP_SEND_BUFFER) 
+                              TCP SO_SNDBUF bytes for each client socket; 0 leaves the OS
+                              default/autotuning
+          --tcp-recv-buffer BYTES [4194304]  (Env:VBAURFS_SERVER_TCP_RECV_BUFFER) 
+                              TCP SO_RCVBUF bytes for each client socket; 0 leaves the OS
+                              default/autotuning
+          --max-queued-responses COUNT [512]  (Env:VBAURFS_SERVER_MAX_QUEUED_RESPONSES) 
+                              Maximum queued responses per client session before workers
+                              backpressure
+          --max-send-batch-messages COUNT [32]  (Env:VBAURFS_SERVER_MAX_SEND_BATCH_MESSAGES) 
+                              Maximum response messages sent in one socket batch
+          --max-send-batch-payload-bytes BYTES [8388608]  (Env:VBAURFS_SERVER_MAX_SEND_BATCH_PAYLOAD_BYTES) 
+                              Maximum queued payload bytes targeted for one response socket
+                              batch
+          --max-pending-handshakes COUNT [128]  (Env:VBAURFS_SERVER_MAX_PENDING_HANDSHAKES) 
+                              Maximum accepted sockets that may be waiting for auth handshakes
+          --max-sessions COUNT [4096]  (Env:VBAURFS_SERVER_MAX_SESSIONS) 
+                              Maximum concurrent authenticated client sessions; new connections
+                              over this cap are closed
+          --max-handles-per-session COUNT [4096]  (Env:VBAURFS_SERVER_MAX_HANDLES_PER_SESSION) 
+                              Maximum simultaneously-open file handles per client owner; opens
+                              over this cap fail with EMFILE. 0 disables the per-owner bound
+                              (the OS fd limit still caps the total). Bounds a buggy/leaky
+                              client from starving all others via the global fd limit.
+          --auth-token TOKEN (Env:VBAURFS_SERVER_AUTH_TOKEN) 
+                              Require clients to present this token on every new connection.
+                              Required unless --insecure-no-auth is set. Visible in process
+                              args; prefer --auth-token-file.
+          --auth-token-file PATH (Env:VBAURFS_SERVER_AUTH_TOKEN_FILE) 
+                              Read the required client token from a regular file readable only
+                              by its owner
+          --insecure-no-auth (Env:VBAURFS_SERVER_INSECURE_NO_AUTH) 
+                              Allow listening without an auth token. WARNING: this disables the
+                              shared-secret connection gate and exposes the server to
+                              unauthenticated file access and eavesdropping. Only use in fully
+                              trusted environments.
+          --dump-config       Print the resolved server config as INI and exit

@@ -1,0 +1,21 @@
+{
+  "backend_combined_open_einval": true,
+  "backend_opens": [
+    "openat2(3</v/global/user/m/mu/musumeci/tmp/omp/buffered-append-review.xjnZyThp/fixtures/vbaurfs-buffered-nfs-open.tmudj3g1/export>, \"mounted-append\", {flags=O_WRONLY|O_CREAT|O_EXCL|O_APPEND|O_NONBLOCK|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC, mode=0600, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_BENEATH}, 24) = 13</v/global/user/m/mu/musumeci/tmp/omp/buffered-append-review.xjnZyThp/fixtures/vbaurfs-buffered-nfs-open.tmudj3g1/export/mounted-append>",
+    "openat2(3</v/global/user/m/mu/musumeci/tmp/omp/buffered-append-review.xjnZyThp/fixtures/vbaurfs-buffered-nfs-open.tmudj3g1/export>, \"mounted-direct\", {flags=O_WRONLY|O_CREAT|O_EXCL|O_NONBLOCK|O_DIRECT|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC, mode=0600, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_BENEATH}, 24) = 13</v/global/user/m/mu/musumeci/tmp/omp/buffered-append-review.xjnZyThp/fixtures/vbaurfs-buffered-nfs-open.tmudj3g1/export/mounted-direct>",
+    "openat2(3</v/global/user/m/mu/musumeci/tmp/omp/buffered-append-review.xjnZyThp/fixtures/vbaurfs-buffered-nfs-open.tmudj3g1/export>, \"mounted-both\", {flags=O_WRONLY|O_CREAT|O_EXCL|O_APPEND|O_NONBLOCK|O_DIRECT|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC, mode=0600, resolve=RESOLVE_NO_MAGICLINKS|RESOLVE_BENEATH}, 24) = -1 EINVAL (Invalid argument)"
+  ],
+  "client_sha256": "7b2cfaa6150b79bd56d890d84e60ccc8ef307f1b0b43e63c2f5906cc4b3039d4",
+  "export_fs": "nfs",
+  "mounted_open_errno": {
+    "append": 0,
+    "both": 22,
+    "direct": 0
+  },
+  "native_open_errno": {
+    "append": 0,
+    "both": 22,
+    "direct": 0
+  },
+  "server_sha256": "00a2613a09a497e0c0c094ff2bddba6833a7cc9017fd408c10d489b2ebe79b0d"
+}

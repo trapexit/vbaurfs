@@ -1,0 +1,14 @@
+primed hardlink read via ordinary open                                 PASS
+same-size overwrite exact at write-return and after flush              PASS
+partial-page EOF appends (crossing and same-page, positional)          PASS
+same-page O_APPEND append                                              FAIL same-page O_APPEND append at write-return via primed alias fd: returned bytes differ (byte 4093: expected 0x80 got 0x00)
+EOF growth through a hole from a partial page                          PASS
+primed MAP_SHARED observes writes through the other name               PASS
+dirty existing MAP_SHARED vs writes over disjoint ranges               PASS
+server-paused appends and the primed alias visibility barrier          PASS
+same-inode rename(a, b) no-op and survivor rename                      PASS
+directory/file rename, unlink survivor, fd-only write                  PASS
+unrelated inode over removed names                                     PASS
+replacement rename and renameat2 exchange                              PASS
+NOTE backend export has no user-xattr support; xattr routing via B verified only as EOPNOTSUPP
+out-of-band canonical loss (backend rename under the mount)            PASS

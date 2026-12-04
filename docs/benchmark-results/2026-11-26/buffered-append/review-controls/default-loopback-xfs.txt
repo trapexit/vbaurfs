@@ -1,0 +1,11 @@
+PASS: errno translation (ENOENT, EEXIST, ENOTEMPTY observed via mount)
+PASS: 9 MiB write+read round trip md5-identical (read+write split loops)
+   flock round trip via /usr/bin/flock
+PASS: CT-035 handler families (symlink/readlink, link, mkfifo/Mknod, chmod, chown, utimens, setxattr/getxattr/removexattr, statfs, truncate, flock, cp round trip - StatX*/CopyFileRange NOT dispatched)
+PASS: concurrent positioned writes completed with intact disjoint regions
+PASS: loopback integration (mount, write/readback md5, mkdir, create, unlink, rmdir, rename, getattr, delete)
+PASS: concurrent positioned writes and active append-transaction exclusion
+PASS: clean unmount and exit 0 on both processes
+PASS: CT-035 server-side dispatch counters nonzero for every driven opcode (measured set; no directory-listing or StatX* opcode reached the server - see the MEASURED note)
+PASS: positioned-only concurrent writes completed without append-gate retries
+PASS: cached cross-mount appends and unlinked mixed mmap/append bytes are exact

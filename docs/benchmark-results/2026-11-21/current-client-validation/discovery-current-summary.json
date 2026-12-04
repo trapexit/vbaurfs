@@ -1,0 +1,662 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "label": "current-client-fixed",
+  "source_archive_sha256": "ccacfb0e0938209f7989ce5452587dab5fe0ade2ea7047e7e58fc226645119ed",
+  "client_sha256": "a214bc6aec1cfc376d47af614f321f9ea6a0a12de83d1d247323609ff189b3dd",
+  "server_sha256": "8c25c8c4b168210b729e4712a3499f4a4adff8dcd37cb3805303df4d5fc1ec38",
+  "configuration": {
+    "discovery_reps": "3",
+    "discovery_runtime_seconds": "5",
+    "append_bytes": "16384",
+    "append_iterations": "4096",
+    "arms": "vb vb-uncached ssh377x4 ssh377 ssh373 ssh377-uncached local "
+  },
+  "counts": {
+    "total_trials": 189,
+    "measured_trials": 147,
+    "prewarm_trials": 21,
+    "capability_trials": 21,
+    "failed": 0,
+    "skipped": 0
+  },
+  "reference_rule": "Maximum of the three-trial medians across all four SSHFS arms: ssh373, ssh377, ssh377x4, ssh377-uncached. The default cached vb arm is used for vbaurfs; vb-uncached is retained separately.",
+  "qd1_qd32_receipts_verified": 42,
+  "all_qd1_qd32_single_job": true,
+  "qd1_direct_sync_depth_one_10000_ios": true,
+  "qd32_direct_external_libaio_depth_32_five_second_runtime": true,
+  "time_based_invocation_verified_in_recorded_harness": true,
+  "report_units": "MiB/s (1048576 bytes), median over three trials; range is observed minimum and maximum, not a confidence interval",
+  "rows": [
+    {
+      "workload": "append",
+      "unit": "MiB/s",
+      "vbaurfs_median": 79.61967403507232,
+      "vbaurfs_values": [
+        79.61967403507232,
+        85.3645854215622,
+        79.31103917980194
+      ],
+      "vbaurfs_range": [
+        79.31103917980194,
+        85.3645854215622
+      ],
+      "uncached_vbaurfs_median": 80.37298126792908,
+      "uncached_vbaurfs_values": [
+        82.19033851528168,
+        77.221618019104,
+        80.37298126792908
+      ],
+      "uncached_vbaurfs_range": [
+        77.221618019104,
+        82.19033851528168
+      ],
+      "maximum_sshfs_arm": "ssh377-uncached",
+      "maximum_sshfs_median": 358.6453510065079,
+      "maximum_sshfs_values": [
+        369.26067153358457,
+        337.28343353557585,
+        358.6453510065079
+      ],
+      "maximum_sshfs_range": [
+        337.28343353557585,
+        369.26067153358457
+      ],
+      "all_sshfs_arms": {
+        "ssh373": {
+          "median": 334.3631474466324,
+          "values": [
+            334.3631474466324,
+            313.11374575042726,
+            347.54640842819214
+          ],
+          "range": [
+            313.11374575042726,
+            347.54640842819214
+          ]
+        },
+        "ssh377": {
+          "median": 330.60102946853635,
+          "values": [
+            332.59825826931,
+            330.60102946853635,
+            327.7086277866363
+          ],
+          "range": [
+            327.7086277866363,
+            332.59825826931
+          ]
+        },
+        "ssh377x4": {
+          "median": 329.55070231246947,
+          "values": [
+            367.2044791278839,
+            329.55070231246947,
+            321.0461078748703
+          ],
+          "range": [
+            321.0461078748703,
+            367.2044791278839
+          ]
+        },
+        "ssh377-uncached": {
+          "median": 358.6453510065079,
+          "values": [
+            369.26067153358457,
+            337.28343353557585,
+            358.6453510065079
+          ],
+          "range": [
+            337.28343353557585,
+            369.26067153358457
+          ]
+        }
+      },
+      "vbaurfs_over_maximum_sshfs": 0.2220011323487853,
+      "vbaurfs_median_exceeds_maximum": false,
+      "vbaurfs_median_exceeds_reference_repetitions": 0,
+      "previous_vbaurfs_median": 76.37283342361451,
+      "vbaurfs_median_change_ratio_since_previous": 1.0425130306931087
+    },
+    {
+      "workload": "append-reopen",
+      "unit": "MiB/s",
+      "vbaurfs_median": 29.892641056060793,
+      "vbaurfs_values": [
+        29.978303334236145,
+        29.892641056060793,
+        29.294313437461852
+      ],
+      "vbaurfs_range": [
+        29.294313437461852,
+        29.978303334236145
+      ],
+      "uncached_vbaurfs_median": 14.875681243896484,
+      "uncached_vbaurfs_values": [
+        14.110772658348084,
+        14.875681243896484,
+        14.94352180480957
+      ],
+      "uncached_vbaurfs_range": [
+        14.110772658348084,
+        14.94352180480957
+      ],
+      "maximum_sshfs_arm": "ssh373",
+      "maximum_sshfs_median": 19.420307947158815,
+      "maximum_sshfs_values": [
+        17.065396045684814,
+        19.420307947158815,
+        20.146990319252016
+      ],
+      "maximum_sshfs_range": [
+        17.065396045684814,
+        20.146990319252016
+      ],
+      "all_sshfs_arms": {
+        "ssh373": {
+          "median": 19.420307947158815,
+          "values": [
+            17.065396045684814,
+            19.420307947158815,
+            20.146990319252016
+          ],
+          "range": [
+            17.065396045684814,
+            20.146990319252016
+          ]
+        },
+        "ssh377": {
+          "median": 18.261490058898925,
+          "values": [
+            18.383697682380678,
+            17.803676592826843,
+            18.261490058898925
+          ],
+          "range": [
+            17.803676592826843,
+            18.383697682380678
+          ]
+        },
+        "ssh377x4": {
+          "median": 18.089139390945434,
+          "values": [
+            18.85413788509369,
+            18.089139390945434,
+            15.56550329208374
+          ],
+          "range": [
+            15.56550329208374,
+            18.85413788509369
+          ]
+        },
+        "ssh377-uncached": {
+          "median": 9.21551012134552,
+          "values": [
+            9.21551012134552,
+            10.087994446754456,
+            9.15698481273651
+          ],
+          "range": [
+            9.15698481273651,
+            10.087994446754456
+          ]
+        }
+      },
+      "vbaurfs_over_maximum_sshfs": 1.5392465010027854,
+      "vbaurfs_median_exceeds_maximum": true,
+      "vbaurfs_median_exceeds_reference_repetitions": 3,
+      "previous_vbaurfs_median": 28.967770141601562,
+      "vbaurfs_median_change_ratio_since_previous": 1.0319275839989834
+    },
+    {
+      "workload": "mmap-read",
+      "unit": "MiB/s",
+      "vbaurfs_median": 9118.976203918457,
+      "vbaurfs_values": [
+        9108.978203773499,
+        9118.976203918457,
+        9269.746049880981
+      ],
+      "vbaurfs_range": [
+        9108.978203773499,
+        9269.746049880981
+      ],
+      "uncached_vbaurfs_median": 8835.03299331665,
+      "uncached_vbaurfs_values": [
+        9128.774244308472,
+        8331.733653068542,
+        8835.03299331665
+      ],
+      "uncached_vbaurfs_range": [
+        8331.733653068542,
+        9128.774244308472
+      ],
+      "maximum_sshfs_arm": "ssh373",
+      "maximum_sshfs_median": 8288.342330932617,
+      "maximum_sshfs_values": [
+        8288.342330932617,
+        8019.996000289917,
+        8743.051389694214
+      ],
+      "maximum_sshfs_range": [
+        8019.996000289917,
+        8743.051389694214
+      ],
+      "all_sshfs_arms": {
+        "ssh373": {
+          "median": 8288.342330932617,
+          "values": [
+            8288.342330932617,
+            8019.996000289917,
+            8743.051389694214
+          ],
+          "range": [
+            8019.996000289917,
+            8743.051389694214
+          ]
+        },
+        "ssh377": {
+          "median": 8272.945410728455,
+          "values": [
+            8689.66206741333,
+            7948.8102378845215,
+            8272.945410728455
+          ],
+          "range": [
+            7948.8102378845215,
+            8689.66206741333
+          ]
+        },
+        "ssh377x4": {
+          "median": 8022.395520210266,
+          "values": [
+            8022.395520210266,
+            8585.082983016968,
+            5218.356328010559
+          ],
+          "range": [
+            5218.356328010559,
+            8585.082983016968
+          ]
+        },
+        "ssh377-uncached": {
+          "median": 8154.969005584717,
+          "values": [
+            8154.969005584717,
+            8002.999399185181,
+            8516.496700286865
+          ],
+          "range": [
+            8002.999399185181,
+            8516.496700286865
+          ]
+        }
+      },
+      "vbaurfs_over_maximum_sshfs": 1.1002171290495402,
+      "vbaurfs_median_exceeds_maximum": true,
+      "vbaurfs_median_exceeds_reference_repetitions": 3,
+      "previous_vbaurfs_median": 9386.522694587708,
+      "vbaurfs_median_change_ratio_since_previous": 0.9714967406595076
+    },
+    {
+      "workload": "randwrite-4k-qd1",
+      "unit": "MiB/s",
+      "vbaurfs_median": 29.172889709472656,
+      "vbaurfs_values": [
+        29.682750701904297,
+        29.172889709472656,
+        28.491975784301758
+      ],
+      "vbaurfs_range": [
+        28.491975784301758,
+        29.682750701904297
+      ],
+      "uncached_vbaurfs_median": 29.172889709472656,
+      "uncached_vbaurfs_values": [
+        29.26029872894287,
+        29.172889709472656,
+        27.567042350769043
+      ],
+      "uncached_vbaurfs_range": [
+        27.567042350769043,
+        29.26029872894287
+      ],
+      "maximum_sshfs_arm": "ssh377",
+      "maximum_sshfs_median": 121.3121109008789,
+      "maximum_sshfs_values": [
+        38.109755516052246,
+        132.4152536392212,
+        121.3121109008789
+      ],
+      "maximum_sshfs_range": [
+        38.109755516052246,
+        132.4152536392212
+      ],
+      "all_sshfs_arms": {
+        "ssh373": {
+          "median": 104.44518661499023,
+          "values": [
+            40.146453857421875,
+            108.50694370269775,
+            104.44518661499023
+          ],
+          "range": [
+            40.146453857421875,
+            108.50694370269775
+          ]
+        },
+        "ssh377": {
+          "median": 121.3121109008789,
+          "values": [
+            38.109755516052246,
+            132.4152536392212,
+            121.3121109008789
+          ],
+          "range": [
+            38.109755516052246,
+            132.4152536392212
+          ]
+        },
+        "ssh377x4": {
+          "median": 112.89739799499512,
+          "values": [
+            112.89739799499512,
+            131.08221435546875,
+            106.72814178466797
+          ],
+          "range": [
+            106.72814178466797,
+            131.08221435546875
+          ]
+        },
+        "ssh377-uncached": {
+          "median": 108.80919170379639,
+          "values": [
+            44.23839092254639,
+            109.41876697540283,
+            108.80919170379639
+          ],
+          "range": [
+            44.23839092254639,
+            109.41876697540283
+          ]
+        }
+      },
+      "vbaurfs_over_maximum_sshfs": 0.24047796623792242,
+      "vbaurfs_median_exceeds_maximum": false,
+      "vbaurfs_median_exceeds_reference_repetitions": 0,
+      "previous_vbaurfs_median": 29.151119232177734,
+      "vbaurfs_median_change_ratio_since_previous": 1.000746814457501
+    },
+    {
+      "workload": "randwrite-4k-qd32",
+      "unit": "MiB/s",
+      "vbaurfs_median": 27.920516967773438,
+      "vbaurfs_values": [
+        27.920516967773438,
+        28.150754928588867,
+        27.49984359741211
+      ],
+      "vbaurfs_range": [
+        27.49984359741211,
+        28.150754928588867
+      ],
+      "uncached_vbaurfs_median": 27.753496170043945,
+      "uncached_vbaurfs_values": [
+        27.753496170043945,
+        27.634864807128906,
+        27.863542556762695
+      ],
+      "uncached_vbaurfs_range": [
+        27.634864807128906,
+        27.863542556762695
+      ],
+      "maximum_sshfs_arm": "ssh373",
+      "maximum_sshfs_median": 443.7634153366089,
+      "maximum_sshfs_values": [
+        477.11629486083984,
+        443.7634153366089,
+        7.434248924255371
+      ],
+      "maximum_sshfs_range": [
+        7.434248924255371,
+        477.11629486083984
+      ],
+      "all_sshfs_arms": {
+        "ssh373": {
+          "median": 443.7634153366089,
+          "values": [
+            477.11629486083984,
+            443.7634153366089,
+            7.434248924255371
+          ],
+          "range": [
+            7.434248924255371,
+            477.11629486083984
+          ]
+        },
+        "ssh377": {
+          "median": 9.64863109588623,
+          "values": [
+            6.622557640075684,
+            9.64863109588623,
+            12.054037094116211
+          ],
+          "range": [
+            6.622557640075684,
+            12.054037094116211
+          ]
+        },
+        "ssh377x4": {
+          "median": 10.69692325592041,
+          "values": [
+            237.25049877166748,
+            8.044245719909668,
+            10.69692325592041
+          ],
+          "range": [
+            8.044245719909668,
+            237.25049877166748
+          ]
+        },
+        "ssh377-uncached": {
+          "median": 9.742683410644531,
+          "values": [
+            439.39966201782227,
+            6.884590148925781,
+            9.742683410644531
+          ],
+          "range": [
+            6.884590148925781,
+            439.39966201782227
+          ]
+        }
+      },
+      "vbaurfs_over_maximum_sshfs": 0.06291757274897215,
+      "vbaurfs_median_exceeds_maximum": false,
+      "vbaurfs_median_exceeds_reference_repetitions": 0,
+      "previous_vbaurfs_median": 28.29514217376709,
+      "vbaurfs_median_change_ratio_since_previous": 0.986760087519865
+    },
+    {
+      "workload": "sync-write",
+      "unit": "MiB/s",
+      "vbaurfs_median": 49.340609511375426,
+      "vbaurfs_values": [
+        52.55896981143952,
+        49.340609511375426,
+        49.10487355136871
+      ],
+      "vbaurfs_range": [
+        49.10487355136871,
+        52.55896981143952
+      ],
+      "uncached_vbaurfs_median": 49.25277336215973,
+      "uncached_vbaurfs_values": [
+        48.65472583389282,
+        49.25277336215973,
+        50.73513474178314
+      ],
+      "uncached_vbaurfs_range": [
+        48.65472583389282,
+        50.73513474178314
+      ],
+      "maximum_sshfs_arm": "ssh377",
+      "maximum_sshfs_median": 30.25090898990631,
+      "maximum_sshfs_values": [
+        30.25090898990631,
+        29.479688739776613,
+        30.382545236587525
+      ],
+      "maximum_sshfs_range": [
+        29.479688739776613,
+        30.382545236587525
+      ],
+      "all_sshfs_arms": {
+        "ssh373": {
+          "median": 30.071606283187865,
+          "values": [
+            28.577844297409058,
+            30.071606283187865,
+            33.76774362468719
+          ],
+          "range": [
+            28.577844297409058,
+            33.76774362468719
+          ]
+        },
+        "ssh377": {
+          "median": 30.25090898990631,
+          "values": [
+            30.25090898990631,
+            29.479688739776613,
+            30.382545236587525
+          ],
+          "range": [
+            29.479688739776613,
+            30.382545236587525
+          ]
+        },
+        "ssh377x4": {
+          "median": 29.137758527755736,
+          "values": [
+            30.450022017478943,
+            27.897338797569276,
+            29.137758527755736
+          ],
+          "range": [
+            27.897338797569276,
+            30.450022017478943
+          ]
+        },
+        "ssh377-uncached": {
+          "median": 29.16705499076843,
+          "values": [
+            28.518569504737854,
+            33.049396262168884,
+            29.16705499076843
+          ],
+          "range": [
+            28.518569504737854,
+            33.049396262168884
+          ]
+        }
+      },
+      "vbaurfs_over_maximum_sshfs": 1.631045517602089,
+      "vbaurfs_median_exceeds_maximum": true,
+      "vbaurfs_median_exceeds_reference_repetitions": 3,
+      "previous_vbaurfs_median": 50.05610025691986,
+      "vbaurfs_median_change_ratio_since_previous": 0.9857062227805986
+    },
+    {
+      "workload": "warm-reread",
+      "unit": "MiB/s",
+      "vbaurfs_median": 4564.087182044983,
+      "vbaurfs_values": [
+        4340.131973266602,
+        4624.875024795532,
+        4564.087182044983
+      ],
+      "vbaurfs_range": [
+        4340.131973266602,
+        4624.875024795532
+      ],
+      "uncached_vbaurfs_median": 4466.106778144836,
+      "uncached_vbaurfs_values": [
+        4466.106778144836,
+        4374.325134277344,
+        4508.898220062256
+      ],
+      "uncached_vbaurfs_range": [
+        4374.325134277344,
+        4508.898220062256
+      ],
+      "maximum_sshfs_arm": "ssh377",
+      "maximum_sshfs_median": 4279.344130516052,
+      "maximum_sshfs_values": [
+        4294.541090965271,
+        4279.344130516052,
+        3907.6184759140015
+      ],
+      "maximum_sshfs_range": [
+        3907.6184759140015,
+        4294.541090965271
+      ],
+      "all_sshfs_arms": {
+        "ssh373": {
+          "median": 4109.178163528442,
+          "values": [
+            4275.344930648804,
+            3689.66206741333,
+            4109.178163528442
+          ],
+          "range": [
+            3689.66206741333,
+            4275.344930648804
+          ]
+        },
+        "ssh377": {
+          "median": 4279.344130516052,
+          "values": [
+            4294.541090965271,
+            4279.344130516052,
+            3907.6184759140015
+          ],
+          "range": [
+            3907.6184759140015,
+            4294.541090965271
+          ]
+        },
+        "ssh377x4": {
+          "median": 3716.656668663025,
+          "values": [
+            3716.656668663025,
+            3927.4145164489746,
+            3436.1127767562866
+          ],
+          "range": [
+            3436.1127767562866,
+            3927.4145164489746
+          ]
+        },
+        "ssh377-uncached": {
+          "median": 1327.5344924926758,
+          "values": [
+            1068.9862022399902,
+            1327.5344924926758,
+            1392.7214555740356
+          ],
+          "range": [
+            1068.9862022399902,
+            1392.7214555740356
+          ]
+        }
+      },
+      "vbaurfs_over_maximum_sshfs": 1.066538946820945,
+      "vbaurfs_median_exceeds_maximum": true,
+      "vbaurfs_median_exceeds_reference_repetitions": 3,
+      "previous_vbaurfs_median": 4571.085782051086,
+      "vbaurfs_median_change_ratio_since_previous": 0.998468941441969
+    }
+  ]
+}

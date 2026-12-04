@@ -1,0 +1,153 @@
+{
+  "aggregates": [
+    {
+      "arm": "ssh377",
+      "coefficient_of_variation": 0.33654509551080447,
+      "maximum": 132.865234375,
+      "mean": 113.4822265625,
+      "median": 129.345703125,
+      "minimum": 45.2109375,
+      "repetitions": [
+        45.2109375,
+        130.6435546875,
+        129.345703125,
+        129.345703125,
+        132.865234375
+      ],
+      "unit": "MiB/s",
+      "workload": "randwrite-4k-qd1"
+    },
+    {
+      "arm": "ssh377-uncached",
+      "coefficient_of_variation": 0.3640598532665334,
+      "maximum": 133.318359375,
+      "mean": 113.0318359375,
+      "median": 130.2080078125,
+      "minimum": 39.45703125,
+      "repetitions": [
+        39.45703125,
+        130.2080078125,
+        133.318359375,
+        130.2080078125,
+        131.9677734375
+      ],
+      "unit": "MiB/s",
+      "workload": "randwrite-4k-qd1"
+    },
+    {
+      "arm": "vb",
+      "coefficient_of_variation": 0.039372010759751226,
+      "maximum": 22.3974609375,
+      "mean": 21.1931640625,
+      "median": 20.93359375,
+      "minimum": 20.1767578125,
+      "repetitions": [
+        22.3974609375,
+        20.888671875,
+        20.1767578125,
+        20.93359375,
+        21.5693359375
+      ],
+      "unit": "MiB/s",
+      "workload": "randwrite-4k-qd1"
+    },
+    {
+      "arm": "ssh377",
+      "coefficient_of_variation": 0.036372716502809585,
+      "maximum": 139.4501953125,
+      "mean": 133.183203125,
+      "median": 132.9482421875,
+      "minimum": 125.9990234375,
+      "repetitions": [
+        132.9482421875,
+        139.4501953125,
+        132.6962890625,
+        125.9990234375,
+        134.822265625
+      ],
+      "unit": "MiB/s",
+      "workload": "randwrite-4k-qd32"
+    },
+    {
+      "arm": "ssh377-uncached",
+      "coefficient_of_variation": 0.028059044818342992,
+      "maximum": 136.322265625,
+      "mean": 132.86484375,
+      "median": 134.2978515625,
+      "minimum": 127.173828125,
+      "repetitions": [
+        131.158203125,
+        127.173828125,
+        134.2978515625,
+        135.3720703125,
+        136.322265625
+      ],
+      "unit": "MiB/s",
+      "workload": "randwrite-4k-qd32"
+    },
+    {
+      "arm": "vb",
+      "coefficient_of_variation": 0.05317544251119858,
+      "maximum": 23.0185546875,
+      "mean": 21.593359375,
+      "median": 21.748046875,
+      "minimum": 20.3935546875,
+      "repetitions": [
+        22.3271484375,
+        21.748046875,
+        20.3935546875,
+        20.4794921875,
+        23.0185546875
+      ],
+      "unit": "MiB/s",
+      "workload": "randwrite-4k-qd32"
+    }
+  ],
+  "comparisons": {
+    "randwrite-4k-qd1": {
+      "ratio_to_ssh377_default": 0.16184220460551152,
+      "ratio_to_uncached_ssh377": 0.1607704019260048,
+      "ssh377_default_median": 33112.5,
+      "uncached_ssh377_median": 33333.25,
+      "unit": "IOPS",
+      "vbaurfs_median": 5359.0
+    },
+    "randwrite-4k-qd32": {
+      "ratio_to_ssh377_default": 0.16358280874694248,
+      "ratio_to_uncached_ssh377": 0.16193890387649887,
+      "ssh377_default_median": 34034.75,
+      "uncached_ssh377_median": 34380.25,
+      "unit": "IOPS",
+      "vbaurfs_median": 5567.5
+    }
+  },
+  "measurement_validation": {
+    "failed_fio_jobs": 0,
+    "fio_receipt_count": 30,
+    "metadata_payloads_verified_per_arm_rep": 2000,
+    "metadata_receipt_count": 0,
+    "missing_or_extra_receipts": 0,
+    "mode": "random-write",
+    "payload_audit_scope": "All metadata helper payloads are verified. Large-transfer FIO workloads are validated for successful completion and exact/positive I/O counts, not byte-for-byte content equivalence.",
+    "scalar_sample_count": 30,
+    "short_or_dropped_ios": 0,
+    "timing_caveat": "Five alternating repetitions on shared hosts are reported as medians and ranges. No causal attribution or universal performance ranking is inferred.",
+    "trial_order_count": 30,
+    "unexpected_trial_count": 0,
+    "write_semantics": "write-buffered and random-write measurements have explicit end_fsync=0 and fsync_on_close=0. They measure successful write completion, not an explicit fsync-mediated stable-storage barrier. The tmpfs backend excludes rotating-disk latency; this is a server-reply protocol comparison."
+  },
+  "mode": "random-write",
+  "repetitions_per_measurement": 5,
+  "schema": 1,
+  "source": {
+    "async_io_engine": "posixaio",
+    "cxx_version": "14.2.1",
+    "measurement_scope": "latest committed source at study launch; working-tree-only changes excluded",
+    "schema": 1,
+    "session_root": "/dev/shm/vbaurfs-fresh-sshfs.Y4I3IMc4",
+    "source_archive_sha256": "3640a4c72fbb71f4334e85914e1a313dd267c4ec40562eeb7389dfb50122e936",
+    "source_commit": "2206802faff498577bf7a0dddc5e817b6339a5db",
+    "vbaurfs_client_sha256": "a72edf61e6fde9120367a11d7c84081b3d44adb918752d43a62ff216cf120460",
+    "vbaurfs_server_sha256": "f5e27b91915313b31825ab4047c4d57ae5cb3afe66351896804e117452ead17f"
+  }
+}

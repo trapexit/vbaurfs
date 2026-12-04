@@ -1,0 +1,10 @@
+make: Entering directory '/dev/shm/vbaurfs-opt-VBZDcw/probe-late'
+mkdir -p build/.objs
+mkdir -p build/.objs/tests
+g++ -DVBAURFS_EARLY_PUBLISH=0 -DVBAURFS_EARLY_PUBLISH_TEST_DELAY_NS=150000000 -D_FILE_OFFSET_BITS=64 -DVBAURFS_VERSION=\"2.0.0\" -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe -Isrc -Ivendored -Ivendored/libfuse/include -c src/common.cpp -o build/.objs/common.o
+g++ -DVBAURFS_EARLY_PUBLISH=0 -DVBAURFS_EARLY_PUBLISH_TEST_DELAY_NS=150000000 -D_FILE_OFFSET_BITS=64 -DVBAURFS_VERSION=\"2.0.0\" -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe -Isrc -Ivendored -Ivendored/libfuse/include -c src/connection_pool.cpp -o build/.objs/connection_pool.o
+g++ -DVBAURFS_EARLY_PUBLISH=0 -DVBAURFS_EARLY_PUBLISH_TEST_DELAY_NS=150000000 -D_FILE_OFFSET_BITS=64 -DVBAURFS_VERSION=\"2.0.0\" -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe -Isrc -Ivendored -Ivendored/libfuse/include -c src/metrics.cpp -o build/.objs/metrics.o
+g++ -DVBAURFS_EARLY_PUBLISH=0 -DVBAURFS_EARLY_PUBLISH_TEST_DELAY_NS=150000000 -D_FILE_OFFSET_BITS=64 -DVBAURFS_VERSION=\"2.0.0\" -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe -Isrc -Ivendored -Ivendored/libfuse/include -c src/server.cpp -o build/.objs/server.o
+g++ -O3 -flto=auto -fno-plt -fomit-frame-pointer -fvisibility=hidden -ffunction-sections -fdata-sections -std=c++17 -Wall -Wextra -Wpedantic -MMD -MP -pipe build/.objs/common.o build/.objs/connection_pool.o build/.objs/metrics.o build/.objs/server.o -o build/vbaurfs-server  -Wl,-O1 -Wl,--as-needed -Wl,--gc-sections /usr/lib64/libatomic.so.1 -lrt -pthread
+make: Leaving directory '/dev/shm/vbaurfs-opt-VBZDcw/probe-late'
+74bba3666443b96f78dfed7e68136ca4787702647b60c45f6b612eb61abc425a  /dev/shm/vbaurfs-opt-VBZDcw/probe-late/build/vbaurfs-server
